@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { createClient } from '@/lib/supabase/client';
+import { subscribeEmail } from '@/lib/supabase/client';
 
 export default function NewsletterInline() {
   const [email, setEmail] = useState('');
@@ -11,8 +11,7 @@ export default function NewsletterInline() {
     e.preventDefault();
     if (!email) return;
     setStatus('loading');
-    const supabase = createClient();
-    const { error } = await supabase.from('newsletter_subscribers').insert({ email });
+    const { error } = await subscribeEmail(email);
     setStatus(error ? 'error' : 'done');
   }
 

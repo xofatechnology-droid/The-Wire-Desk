@@ -1,26 +1,10 @@
 import { notFound } from 'next/navigation';
-import { createClient } from '@/lib/supabase/server';
-import { getTrendingPosts, getCategories, getSiteSettings } from '@/lib/queries';
+import { getPostsByTag, getTrendingPosts, getCategories, getSiteSettings } from '@/lib/queries';
 import PostCard from '@/components/PostCard';
 import Sidebar from '@/components/Sidebar';
 import Breadcrumbs from '@/components/Breadcrumbs';
 
 export const revalidate = 60;
-
-async function getPostsByTag(slug: string) {
-  const supabase = createClient();
-  const { data: tag } = await supabase.from('tags').select('*').eq('slug', slug).single();
-  if (!tag) return { tag: null, posts: [] as any[] };
-  const { data } = await supabase
-    .from('post_tags')
-    .select('post:posts(*, category:categories(*), author:profiles(*))')
-    .eq('tag_id', tag.id);
-  const posts = (data ?? [])
-    .map((row: any) => row.post)
-    .filter((p: any) => p && p.status === 'published')
-    .sort((a: any, b: any) => (b.published_at || '').localeCompare(a.published_at || ''));
-  return { tag, posts };
-}
 
 export default async function TagPage({ params }: { params: { slug: string } }) {
   const { tag, posts } = await getPostsByTag(params.slug);

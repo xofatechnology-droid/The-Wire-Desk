@@ -1,18 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { createClient } from '@/lib/supabase/server';
+import { getSitemapEntries } from '@/lib/queries';
 import { SITE_URL_CONST } from '@/lib/seo';
 
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const supabase = createClient();
-
-  const { data: posts } = await supabase
-    .from('posts')
-    .select('slug, updated_at')
-    .eq('status', 'published');
-
-  const { data: categories } = await supabase.from('categories').select('slug');
+  const { posts, categories } = await getSitemapEntries();
 
   const postUrls: MetadataRoute.Sitemap = (posts ?? []).map((p) => ({
     url: `${SITE_URL_CONST}/post/${p.slug}`,

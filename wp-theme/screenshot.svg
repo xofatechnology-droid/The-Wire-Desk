@@ -1,0 +1,63 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="1200" height="900" fill="#090D18"/>
+  
+  <!-- Top Bar -->
+  <rect width="1200" height="40" fill="#111827"/>
+  <text x="20" y="28" font-family="Arial, sans-serif" font-size="12" fill="#9CA3AF">Mon, Dec 13, 2026 | 28°C Lagos</text>
+  <text x="1100" y="28" font-family="Arial, sans-serif" font-size="12" fill="#9CA3AF" text-anchor="end">About Us | Contact | Advertise</text>
+  
+  <!-- Header -->
+  <rect y="40" width="1200" height="100" fill="#FFFFFF"/>
+  <circle cx="60" cy="90" r="20" fill="#E50914"/>
+  <text x="100" y="95" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#090D18">The-Wire-</text>
+  <text x="320" y="95" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#E50914">Desk</text>
+  <text x="350" y="80" font-family="Arial, sans-serif" font-size="12" fill="#6B7280">Real News. Clearer View.</text>
+  
+  <!-- Promo Banner -->
+  <rect x="520" y="60" width="660" height="60" fill="#155EEF" rx="8"/>
+  <text x="540" y="90" font-family="Arial, sans-serif" font-size="14" fill="#FFFFFF">Trusted News For a Better Tomorrow</text>
+  
+  <!-- Navigation -->
+  <rect y="140" width="1200" height="50" fill="#E50914"/>
+  <text x="40" y="168" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Home</text>
+  <text x="110" y="168" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Politics</text>
+  <text x="190" y="168" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Business</text>
+  <text x="270" y="168" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Technology</text>
+  
+  <!-- Hero Section -->
+  <rect y="190" width="880" height="340" fill="#090D18"/>
+  <rect x="50" y="200" width="780" height="300" fill="#1F2937"/>
+  <text x="440" y="360" font-family="Arial, sans-serif" font-size="18" fill="#FFFFFF" text-anchor="middle">[Hero Image - Nigerian Government Building]</text>
+  <circle cx="400" cy="320" r="60" fill="#E50914"/>
+  <text x="400" y="325" font-family="Arial, sans-serif" font-size="14" fill="#FFFFFF" text-anchor="middle">Reporter</text>
+  <text x="60" y="430" font-family="Arial, sans-serif" font-size="14" fill="#E50914" font-weight="bold">TOP STORY</text>
+  <text x="60" y="460" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#FFFFFF">Nigeria Charts New Path</text>
+  <text x="60" y="490" font-family="Arial, sans-serif" font-size="18" fill="#FFFFFF" font-weight="bold">for a Brighter Future</text>
+  
+  <!-- Latest News Sidebar -->
+  <rect x="950" y="190" width="230" height="340" fill="#FFFFFF"/>
+  <rect x="950" y="190" width="230" height="40" fill="#E50914"/>
+  <text x="965" y="215" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">Latest News</text>
+  <text x="965" y="250" font-family="Arial, sans-serif" font-size="13" fill="#090D18" font-weight="bold">FG Rolls Out Fresh Reforms</text>
+  <text x="965" y="268" font-family="Arial, sans-serif" font-size="11" fill="#6B7280">2 hours ago</text>
+  
+  <!-- Category Icons -->
+  <rect y="550" width="1200" height="120" fill="#F3F4F6"/>
+  <text x="60" y="610" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#090D18">🏛️ Politics</text>
+  <text x="220" y="610" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#090D18">💰 Business</text>
+  <text x="380" y="610" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#090D18">💻 Technology</text>
+  <text x="540" y="610" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#090D18">❤️ Health</text>
+  <text x="700" y="610" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#090D18">🌍 World</text>
+  <text x="860" y="610" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#090D18">⚽ Sports</text>
+  
+  <!-- Top Stories Section -->
+  <rect y="690" width="1200" height="200" fill="#FFFFFF"/>
+  <text x="60" y="720" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#090D18">Top Stories</text>
+  <rect x="60" y="740" width="400" height="120" fill="#1F2937"/>
+  <text x="80" y="820" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">Lagos Moves Closer to</text>
+  <text x="80" y="840" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">World-Class Smart City</text>
+  
+  <!-- Footer -->
+  <rect y="890" width="1200" height="10" fill="#090D18"/>
+</svg>

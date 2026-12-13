@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
-import { createClient } from '@/lib/supabase/client';
+import { subscribeEmail } from '@/lib/supabase/client';
 
 const STORAGE_KEY = 'newsletter-popup-dismissed-at';
 const REPROMPT_DAYS = 7;
@@ -31,8 +31,7 @@ export default function PopupNewsletter({ siteName }: { siteName: string }) {
     e.preventDefault();
     if (!email) return;
     setStatus('loading');
-    const supabase = createClient();
-    const { error } = await supabase.from('newsletter_subscribers').insert({ email });
+    const { error } = await subscribeEmail(email);
     setStatus(error ? 'error' : 'done');
     if (!error) localStorage.setItem(STORAGE_KEY, String(Date.now()));
   }

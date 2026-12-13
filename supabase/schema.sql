@@ -105,8 +105,15 @@ create table if not exists public.site_settings (
   social_instagram text,
   social_youtube text,
   footer_text text default 'All rights reserved.',
+  contact_email text,
+  contact_phone text,
+  contact_address text,
   constraint single_row check (id = 1)
 );
+-- Safe to re-run on databases created before the contact fields existed
+alter table public.site_settings add column if not exists contact_email text;
+alter table public.site_settings add column if not exists contact_phone text;
+alter table public.site_settings add column if not exists contact_address text;
 insert into public.site_settings (id) values (1) on conflict (id) do nothing;
 
 -- ---------- NEWSLETTER SUBSCRIBERS ----------

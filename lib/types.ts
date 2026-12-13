@@ -63,6 +63,9 @@ export interface SiteSettings {
   social_facebook: string | null;
   social_instagram: string | null;
   social_youtube: string | null;
+  contact_email: string | null;
+  contact_phone: string | null;
+  contact_address: string | null;
   footer_text: string | null;
 }
 

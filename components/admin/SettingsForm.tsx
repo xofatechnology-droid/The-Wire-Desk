@@ -23,8 +23,9 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
     });
   }
 
+  // Called as a plain function (not <Field />) so inputs keep focus while typing.
   const Field = ({ label, k, placeholder }: { label: string; k: keyof SiteSettings; placeholder?: string }) => (
-    <div>
+    <div key={k}>
       <label className="text-xs font-mono uppercase tracking-wide text-ink/60">{label}</label>
       <input
         value={(form[k] as string) || ''}
@@ -39,31 +40,38 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
     <form onSubmit={submit} className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-4xl">
       <div className="space-y-4 bg-paper border border-rule p-5 h-fit">
         <h3 className="font-display font-bold mb-1">Identity</h3>
-        <Field label="Site Name" k="site_name" />
-        <Field label="Tagline" k="tagline" />
+        {Field({ label: 'Site Name', k: 'site_name' })}
+        {Field({ label: 'Tagline', k: 'tagline' })}
         <ImageUploader label="Logo" value={form.logo_url || ''} onChange={(v) => set('logo_url', v)} />
         <ImageUploader label="Favicon" value={form.favicon_url || ''} onChange={(v) => set('favicon_url', v)} />
-        <Field label="Footer Text" k="footer_text" />
+        {Field({ label: 'Footer Text', k: 'footer_text' })}
       </div>
 
       <div className="space-y-4">
         <div className="bg-paper border border-rule p-5 space-y-4">
           <h3 className="font-display font-bold mb-1">Google AdSense</h3>
-          <Field label="AdSense Client ID" k="adsense_client_id" placeholder="ca-pub-0000000000000000" />
-          <Field label="Header Ad Slot ID" k="adsense_header_slot" />
-          <Field label="Sidebar Ad Slot ID" k="adsense_sidebar_slot" />
-          <Field label="In-Article Ad Slot ID" k="adsense_in_article_slot" />
+          {Field({ label: 'AdSense Client ID', k: 'adsense_client_id', placeholder: 'ca-pub-0000000000000000' })}
+          {Field({ label: 'Header Ad Slot ID', k: 'adsense_header_slot' })}
+          {Field({ label: 'Sidebar Ad Slot ID', k: 'adsense_sidebar_slot' })}
+          {Field({ label: 'In-Article Ad Slot ID', k: 'adsense_in_article_slot' })}
           <p className="text-xs text-ink/50">
             Also update <code>public/ads.txt</code> with the line AdSense gives you, then redeploy.
           </p>
         </div>
 
         <div className="bg-paper border border-rule p-5 space-y-4">
+          <h3 className="font-display font-bold mb-1">Contact Details</h3>
+          {Field({ label: 'Contact Email', k: 'contact_email', placeholder: 'newsroom@example.com' })}
+          {Field({ label: 'Contact Phone', k: 'contact_phone', placeholder: '+1 555 000 0000' })}
+          {Field({ label: 'Address', k: 'contact_address', placeholder: 'Street, City, Country' })}
+        </div>
+
+        <div className="bg-paper border border-rule p-5 space-y-4">
           <h3 className="font-display font-bold mb-1">Social Links</h3>
-          <Field label="Twitter / X" k="social_twitter" placeholder="https://twitter.com/…" />
-          <Field label="Facebook" k="social_facebook" placeholder="https://facebook.com/…" />
-          <Field label="Instagram" k="social_instagram" placeholder="https://instagram.com/…" />
-          <Field label="YouTube" k="social_youtube" placeholder="https://youtube.com/@…" />
+          {Field({ label: 'Twitter / X', k: 'social_twitter', placeholder: 'https://twitter.com/…' })}
+          {Field({ label: 'Facebook', k: 'social_facebook', placeholder: 'https://facebook.com/…' })}
+          {Field({ label: 'Instagram', k: 'social_instagram', placeholder: 'https://instagram.com/…' })}
+          {Field({ label: 'YouTube', k: 'social_youtube', placeholder: 'https://youtube.com/@…' })}
         </div>
 
         <button

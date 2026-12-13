@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>The-Wire-Desk — Premium News Theme</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+	<style>
+:root {
+  --twd-primary-red: #E50914;
+  --twd-primary-red-dark: #B70C10;
+  --twd-dark-navy: #111827;
+  --twd-black: #090D18;
+  --twd-white: #FFFFFF;
+  --twd-light-grey: #F3F4F6;
+  --twd-accent-blue: #155EEF;
+  --twd-accent-blue-dark: #0E47C9;
+  --twd-text-primary: #090D18;
+  --twd-text-secondary: #374151;
+  --twd-text-muted: #6B7280;
+  --twd-border: #E5E7EB;
+  --twd-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --twd-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --twd-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --twd-radius: 8px;
+  --twd-radius-lg: 12px;
+  --twd-transition: all 0.3s ease;
+  --twd-transition-fast: all 0.15s ease;
+  --twd-font-display: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --twd-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --twd-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; padding: 0; font-family: var(--twd-font-body);
+  font-size: 16px; line-height: 1.7; color: var(--twd-text-primary);
+  background-color: var(--twd-white); overflow-x: hidden;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--twd-font-display); font-weight: 700;
+  color: var(--twd-text-primary); line-height: 1.25; margin-top: 0;
+}
+h1 { font-size: 2.75rem; } h2 { font-size: 2.25rem; } h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; } h5 { font-size: 1.25rem; } h6 { font-size: 1rem; }
+p { margin: 0 0 1.25rem 0; }
+a { color: var(--twd-primary-red); text-decoration: none; transition: var(--twd-transition-fast); }
+a:hover { color: var(--twd-primary-red-dark); }
+img { max-width: 100%; height: auto; display: block; }
+ul, ol { margin: 0 0 1.25rem 1.5rem; padding: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.75rem 1.5rem; font-family: var(--twd-font-display);
+  font-weight: 600; font-size: 0.95rem; border: none; border-radius: var(--twd-radius);
+  cursor: pointer; transition: var(--twd-transition); text-decoration: none;
+}
+.btn-primary { background-color: var(--twd-primary-red); color: var(--twd-white); }
+.btn-primary:hover { background-color: var(--twd-primary-red-dark); color: var(--twd-white); transform: translateY(-1px); }
+.btn-outline {
+  background-color: transparent; color: var(--twd-primary-red);
+  border: 2px solid var(--twd-primary-red);
+}
+.btn-outline:hover { background-color: var(--twd-primary-red); color: var(--twd-white); }
+.container { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 1.5rem; }
+.section { padding: 4rem 0; }
+.section-title {
+  font-size: 1.75rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: -0.02em; margin-bottom: 2rem; position: relative; display: inline-block;
+}
+.section-title::after {
+  content: ''; position: absolute; bottom: -8px; left: 0;
+  width: 4rem; height: 4px; background-color: var(--twd-primary-red); border-radius: 2px;
+}
+.skip-link {
+  position: absolute; top: -48px; left: 0; background: var(--twd-primary-red);
+  color: var(--twd-white); padding: 0.75rem 1.5rem; z-index: 9999;
+  transition: top 0.3s ease; text-decoration: none; font-weight: 600;
+}
+.skip-link:focus { top: 0; }
+
+/* TOP BAR */
+.top-bar {
+  background-color: var(--twd-dark-navy); color: var(--twd-white);
+  font-size: 0.875rem; padding: 0.35rem 0; font-family: var(--twd-font-mono);
+}
+.top-bar .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.top-bar-left { display: flex; gap: 1.5rem; align-items: center; }
+.top-bar-item { display: flex; align-items: center; gap: 0.5rem; }
+.top-bar-link { color: var(--twd-light-grey); text-decoration: none; font-size: 0.875rem; }
+.top-bar-link:hover { color: var(--twd-white); }
+.top-bar-right { display: flex; gap: 1.5rem; align-items: center; }
+.social-icon { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; }
+.social-icon svg { width: 20px; height: 20px; fill: var(--twd-light-grey); }
+.social-icon:hover svg { fill: var(--twd-white); }
+
+/* HEADER */
+.site-header { background-color: var(--twd-white); border-bottom: 1px solid var(--twd-border); position: sticky; top: 0; z-index: 1000; }
+.header-wrapper { display: grid; grid-template-rows: auto auto; gap: 0; }
+.main-branding { display: flex; align-items: center; padding: 1rem 0; }
+.logo { display: flex; align-items: center; gap: 0.75rem; }
+.logo-img { width: 48px; height: 48px; }
+.logo-text { font-family: var(--twd-font-display); font-weight: 800; font-size: 1.875rem; letter-spacing: -0.03em; }
+.logo-text .word { color: var(--twd-text-primary); }
+.logo-text .desk { color: var(--twd-primary-red); }
+.logo-tagline { font-size: 0.8rem; color: var(--twd-text-muted); font-weight: 500; margin-left: 0.5rem; line-height: 1.1; }
+.promo-banner {
+  background: linear-gradient(135deg, var(--twd-dark-navy) 0%, var(--twd-accent-blue) 100%);
+  color: var(--twd-white); padding: 1rem 2rem; margin-left: 2rem; border-radius: var(--twd-radius-lg);
+  display: flex; align-items: center; gap: 1rem; flex: 1;
+}
+.promo-globe {
+  width: 48px; height: 48px; background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  border-radius: 50%; position: relative; overflow: hidden;
+}
+.promo-globe::before {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 24px; height: 24px;
+  background: rgba(255,255,255,0.2); border-radius: 50%; transform: translate(-50%, -50%);
+}
+.promo-text { font-size: 1.125rem; font-weight: 600; }
+.promo-highlight { color: var(--twd-primary-red); }
+.promo-cta {
+  background-color: var(--twd-primary-red); color: var(--twd-white);
+  padding: 0.5rem 1rem; border-radius: var(--twd-radius); font-weight: 600;
+  font-size: 0.875rem; text-decoration: none; transition: var(--twd-transition-fast);
+}
+.promo-cta:hover { background-color: var(--twd-primary-red-dark); transform: translateY(-1px); }
+
+.main-nav { background-color: var(--twd-primary-red); }
+.nav-container { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.nav-menu { display: flex; gap: 0; list-style: none; margin: 0; padding: 0; }
+.nav-item { position: relative; }
+.nav-link {
+  display: flex; align-items: center; padding: 0.875rem 1.25rem;
+  color: var(--twd-white); font-family: var(--twd-font-display);
+  font-weight: 600; font-size: 0.9rem; text-transform: uppercase; letter-spacing: -0.01em;
+  transition: var(--twd-transition-fast);
+}
+.nav-link:hover, .nav-link:focus { background-color: rgba(255, 255, 255, 0.1); }
+.nav-item.has-dropdown > .nav-link { gap: 0.5rem; }
+.dropdown-arrow {
+  width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 4px solid var(--twd-white);
+}
+.dropdown {
+  position: absolute; top: 100%; left: 0; background-color: var(--twd-white);
+  border: 1px solid var(--twd-border); border-top: 2px solid var(--twd-primary-red);
+  border-radius: 0 0 var(--twd-radius-lg) var(--twd-radius-lg);
+  box-shadow: var(--twd-shadow-lg); min-width: 220px; list-style: none;
+  margin: 0; padding: 0.5rem 0; opacity: 0; visibility: hidden;
+  transform: translateY(10px); transition: var(--twd-transition); z-index: 200;
+}
+.nav-item:hover > .dropdown, .nav-item:focus-within > .dropdown {
+  opacity: 1; visibility: visible; transform: translateY(0);
+}
+.dropdown li a {
+  display: block; padding: 0.625rem 1.25rem; color: var(--twd-text-primary);
+  font-size: 0.875rem; font-weight: 500; transition: var(--twd-transition-fast); white-space: nowrap;
+}
+.dropdown li a:hover { background-color: var(--twd-light-grey); color: var(--twd-primary-red); }
+.nav-actions { display: flex; align-items: center; gap: 0.75rem; margin-left: auto; }
+.search-toggle {
+  background: none; border: none; color: var(--twd-white); font-size: 1.125rem;
+  cursor: pointer; padding: 0.5rem; border-radius: var(--twd-radius); transition: var(--twd-transition-fast);
+}
+.search-toggle:hover { background-color: rgba(255, 255, 255, 0.1); }
+.mobile-menu-toggle {
+  display: none; background: none; border: none; color: var(--twd-white);
+  font-size: 1.5rem; cursor: pointer; padding: 0.5rem;
+}
+
+/* HERO */
+.hero-section { position: relative; background-color: var(--twd-black); overflow: hidden; margin-bottom: 2rem; }
+.hero-slider { position: relative; height: 560px; }
+.hero-slide {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0; visibility: hidden; transition: opacity 0.8s ease, visibility 0.8s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-slide.active { opacity: 1; visibility: visible; }
+.hero-slide-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.hero-overlay {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2;
+  background: linear-gradient(to right, rgba(9, 13, 24, 0.85) 0%, rgba(9, 13, 24, 0.4) 40%, rgba(9, 13, 24, 0.15) 70%, transparent 100%);
+}
+.hero-content {
+  position: relative; z-index: 3; padding: 2rem; max-width: 65%; margin-left: 2rem;
+}
+.hero-category {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.4rem 0.9rem; background-color: var(--twd-primary-red); color: var(--twd-white);
+  font-family: var(--twd-font-display); font-weight: 700; font-size: 0.8rem;
+  text-transform: uppercase; letter-spacing: 0.05em; border-radius: var(--twd-radius); margin-bottom: 1rem;
+}
+.hero-headline {
+  font-size: 2.5rem; font-weight: 800; color: var(--twd-white); line-height: 1.1;
+  margin: 0 0 1rem 0; letter-spacing: -0.02em;
+}
+.hero-description {
+  font-size: 1.125rem; color: rgba(255,255,255,0.9); line-height: 1.6;
+  margin: 0 0 1.5rem 0; max-width: 480px;
+}
+.hero-read-more {
+  background-color: var(--twd-primary-red); color: var(--twd-white);
+  padding: 0.875rem 1.75rem; font-family: var(--twd-font-display);
+  font-weight: 700; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.02em;
+  border-radius: var(--twd-radius); text-decoration: none; display: inline-block;
+  transition: var(--twd-transition);
+}
+.hero-read-more:hover { background-color: var(--twd-primary-red-dark); transform: translateY(-2px); box-shadow: var(--twd-shadow-lg); }
+
+.hero-nav-btn {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 48px; height: 48px; background: rgba(255,255,255,0.15);
+  border: none; border-radius: 50%; color: var(--twd-white); font-size: 1.25rem;
+  cursor: pointer; z-index: 5; transition: var(--twd-transition-fast); backdrop-filter: blur(4px);
+}
+.hero-nav-btn:hover { background: var(--twd-primary-red); transform: translateY(-50%) scale(1.1); }
+.hero-nav-prev { left: 1rem; } .hero-nav-next { right: 1rem; }
+.hero-dots {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 0.5rem; z-index: 5;
+}
+.hero-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4);
+  border: none; cursor: pointer; transition: var(--twd-transition-fast);
+}
+.hero-dot.active { background: var(--twd-primary-red); width: 24px; border-radius: 4px; }
+
+.latest-news-sidebar { position: sticky; top: 90px; }
+.latest-news-widget {
+  background-color: var(--twd-white); border: 1px solid var(--twd-border);
+  border-radius: var(--twd-radius-lg); overflow: hidden; box-shadow: var(--twd-shadow);
+}
+.latest-news-header {
+  background-color: var(--twd-primary-red); color: var(--twd-white);
+  padding: 1rem 1.25rem; display: flex; justify-content: space-between; align-items: center;
+}
+.latest-news-title {
+  font-family: var(--twd-font-display); font-weight: 700; font-size: 1rem;
+  text-transform: uppercase; letter-spacing: -0.01em; margin: 0;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.latest-news-view-all {
+  color: var(--twd-white); text-decoration: none; font-size: 0.8rem; font-weight: 600;
+  padding: 0.35rem 0.75rem; border: 1px solid rgba(255,255,255,0.3); border-radius: var(--twd-radius); transition: var(--twd-transition-fast);
+}
+.latest-news-view-all:hover { background-color: rgba(255,255,255,0.1); }
+.latest-news-list { list-style: none; margin: 0; padding: 0; }
+.latest-news-item {
+  display: flex; gap: 0.75rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--twd-border); transition: var(--twd-transition-fast);
+}
+.latest-news-item:last-child { border-bottom: none; }
+.latest-news-item:hover { background-color: var(--twd-light-grey); }
+.latest-news-thumb {
+  width: 72px; height: 56px; flex-shrink: 0; border-radius: var(--twd-radius);
+  overflow: hidden; background-color: var(--twd-light-grey);
+}
+.latest-news-thumb img { width: 100%; height: 100%; object-fit: cover; transition: var(--twd-transition); }
+.latest-news-item:hover .latest-news-thumb img { transform: scale(1.05); }
+.latest-news-info { flex: 1; min-width: 0; }
+.latest-news-headline {
+  font-family: var(--twd-font-display); font-weight: 700; font-size: 0.925rem;
+  color: var(--twd-text-primary); margin: 0 0 0.35rem 0; line-height: 1.3;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.latest-news-headline:hover { color: var(--twd-primary-red); }
+.latest-news-meta { display: flex; gap: 0.75rem; font-size: 0.75rem; color: var(--twd-text-muted); margin-bottom: 0.25rem; }
+.latest-news-category {
+  background-color: var(--twd-accent-blue); color: var(--twd-white);
+  padding: 0.1rem 0.5rem; border-radius: 3px; font-size: 0.65rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.03em;
+}
+
+/* CATEGORY ICONS */
+.category-icons-section {
+  background-color: var(--twd-light-grey); padding: 3rem 0;
+  border-top: 1px solid var(--twd-border); border-bottom: 1px solid var(--twd-border);
+}
+.category-icons {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1rem;
+}
+.category-card {
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+  padding: 1.5rem 1rem; background-color: var(--twd-white);
+  border: 1px solid var(--twd-border); border-radius: var(--twd-radius-lg);
+  text-decoration: none; color: var(--twd-text-primary); transition: var(--twd-transition);
+  position: relative; overflow: hidden;
+}
+.category-card::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+  background-color: var(--twd-primary-red); transform: scaleX(0); transform-origin: left; transition: var(--twd-transition);
+}
+.category-card:hover::before { transform: scaleX(1); }
+.category-card:hover { transform: translateY(-4px); box-shadow: var(--twd-shadow-lg); border-color: var(--twd-primary-red); color: var(--twd-primary-red); }
+.category-icon {
+  width: 56px; height: 56px; border-radius: var(--twd-radius);
+  background-color: var(--twd-light-grey); display: flex; align-items: center; justify-content: center;
+  font-size: 1.75rem; transition: var(--twd-transition); position: relative; z-index: 2;
+}
+.category-card:hover .category-icon { background-color: var(--twd-primary-red); color: var(--twd-white); transform: scale(1.1) rotate(-3deg); }
+.category-name {
+  font-family: var(--twd-font-display); font-weight: 700; font-size: 0.95rem;
+  text-align: center; position: relative; z-index: 2;
+}
+
+/* HOMEPAGE SECTIONS */
+.home-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 3rem; }
+.top-stories-section { background-color: var(--twd-white); }
+.section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+.section-title {
+  font-size: 1.5rem; font-weight: 700; text-transform: uppercase;
+  letter-spacing: -0.01em; margin: 0; padding-left: 1rem; border-left: 4px solid var(--twd-primary-red);
+}
+.section-view-all { color: var(--twd-text-muted); text-decoration: none; font-size: 0.875rem; font-weight: 600; transition: var(--twd-transition-fast); }
+.section-view-all:hover { color: var(--twd-primary-red); }
+.featured-story { margin-bottom: 2rem; }
+.featured-story-content { display: flex; gap: 1.5rem; }
+.featured-thumb { width: 48%; flex-shrink: 0; border-radius: var(--twd-radius-lg); overflow: hidden; background-color: var(--twd-light-grey); }
+.featured-thumb img { width: 100%; height: 100%; object-fit: cover; transition: var(--twd-transition); }
+.featured-story:hover .featured-thumb img { transform: scale(1.03); }
+.featured-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.featured-category {
+  font-family: var(--twd-font-display); font-weight: 700; font-size: 0.75rem;
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--twd-primary-red); margin-bottom: 0.5rem;
+}
+.featured-headline {
+  font-size: 1.5rem; font-weight: 700; line-height: 1.3; margin: 0 0 0.75rem 0; color: var(--twd-text-primary);
+}
+.featured-headline:hover { color: var(--twd-primary-red); }
+.featured-excerpt {
+  font-size: 0.95rem; color: var(--twd-text-secondary); line-height: 1.5; margin: 0 0 1rem 0;
+}
+.featured-meta { font-size: 0.8rem; color: var(--twd-text-muted); display: flex; gap: 1rem; font-weight: 500; }
+.story-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.story-card {
+  display: flex; flex-direction: column; background-color: var(--twd-white);
+  border: 1px solid var(--twd-border); border-radius: var(--twd-radius-lg); overflow: hidden; transition: var(--twd-transition);
+}
+.story-card:hover { transform: translateY(-3px); box-shadow: var(--twd-shadow); border-color: var(--twd-primary-red); }
+.story-thumb { width: 100%; height: 160px; flex-shrink: 0; overflow: hidden; background-color: var(--twd-light-grey); }
+.story-thumb img { width: 100%; height: 100%; object-fit: cover; transition: var(--twd-transition); }
+.story-card:hover .story-thumb img { transform: scale(1.05); }
+.story-info { padding: 1rem; flex: 1; display: flex; flex-direction: column; }
+.story-category {
+  font-family: var(--twd-font-display); font-weight: 700; font-size: 0.7rem;
+  text-transform: uppercase; letter-spacing: 0.05em; color: var(--twd-primary-red); margin-bottom: 0.4rem;
+}
+.story-headline {
+  font-size: 1.05rem; font-weight: 700; line-height: 1.3; margin: 0 0 0.5rem 0; color: var(--twd-text-primary);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.story-headline:hover { color: var(--twd-primary-red); }
+.story-meta { font-size: 0.75rem; color: var(--twd-text-muted); margin-bottom: 0.5rem; display: flex; gap: 0.75rem; }
+
+.category-section { background-color: var(--twd-white); border: 1px solid var(--twd-border); border-radius: var(--twd-radius-lg); overflow: hidden; margin-bottom: 2rem; }
+.category-section-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; color: var(--twd-white); }
+.category-section-header.business { background-color: var(--twd-accent-blue); }
+.category-section-header.technology { background-color: #8B5CF6; }
+.category-section-header.world { background-color: #10B981; }
+.category-section-header.entertainment { background-color: #F59E0B; }
+.category-section-header.sports { background-color: #EF4444; }
+.category-section-header.health { background-color: #EC4899; }
+.category-section-body { padding: 1.5rem; }
+.category-featured { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+.category-thumb { width: 40%; flex-shrink: 0; height: 180px; border-radius: var(--twd-radius); overflow: hidden; background-color: var(--twd-light-grey); }
+.category-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.category-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.category-headline {
+  font-size: 1.25rem; font-weight: 700; line-height: 1.3; margin: 0 0 0.5rem 0; color: var(--twd-text-primary);
+}
+.category-headline:hover { color: var(--twd-primary-red); }
+.category-excerpt { font-size: 0.9rem; color: var(--twd-text-secondary); line-height: 1.5; margin: 0; }
+.category-stories { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.category-story { display: flex; gap: 0.75rem; }
+.cat-story-thumb { width: 80px; height: 64px; flex-shrink: 0; border-radius: var(--twd-radius); overflow: hidden; background-color: var(--twd-light-grey); }
+.cat-story-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cat-story-info { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.cat-story-category {
+  font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--twd-primary-red); margin-bottom: 0.25rem;
+}
+.cat-story-headline {
+  font-size: 0.875rem; font-weight: 700; line-height: 1.3; margin: 0 0 0.25rem 0; color: var(--twd-text-primary);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.cat-story-headline:hover { color: var(--twd-primary-red); }
+.cat-story-time { font-size: 0.7rem; color: var(--twd-text-muted); }
+
+.newsletter-widget {
+  background-color: var(--twd-dark-navy); color: var(--twd-white);
+  border-radius: var(--twd-radius-lg); padding: 2rem; text-align: center;
+}
+.newsletter-title {
+  font-family: var(--twd-font-display); font-size: 1.5rem; font-weight: 700; margin: 0 0 0.75rem 0;
+}
+.newsletter-subtitle { font-size: 0.95rem; color: rgba(255,255,255,0.8); margin: 0 0 1.5rem 0; }
+.newsletter-form { display: flex; gap: 0.5rem; max-width: 400px; margin: 0 auto; }
+.newsletter-input { flex: 1; padding: 0.75rem 1rem; border: none; border-radius: var(--twd-radius); font-size: 0.95rem; }
+.newsletter-btn {
+  background-color: var(--twd-primary-red); color: var(--twd-white); border: none;
+  padding: 0.75rem 1.5rem; border-radius: var(--twd-radius); font-weight: 600; cursor: pointer; transition: var(--twd-transition-fast);
+}
+.newsletter-btn:hover { background-color: var(--twd-primary-red-dark); }
+
+/* FOOTER */
+.site-footer { background-color: var(--twd-black); color: var(--twd-light-grey); margin-top: 3rem; }
+.footer-top { padding: 3rem 0 2rem 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; }
+.footer-logo {
+  font-family: var(--twd-font-display); font-weight: 800; font-size: 1.875rem; letter-spacing: -0.03em;
+  color: var(--twd-white); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.75rem;
+}
+.footer-logo .desk { color: var(--twd-primary-red); }
+.footer-tagline { font-size: 0.9rem; color: rgba(255,255,255,0.7); margin: 0 0 1.5rem 0; line-height: 1.6; }
+.footer-heading {
+  font-family: var(--twd-font-display); font-size: 1.125rem; font-weight: 700;
+  color: var(--twd-white); margin: 0 0 1.25rem 0; text-transform: uppercase; letter-spacing: -0.01em;
+}
+.footer-links { list-style: none; margin: 0; padding: 0; }
+.footer-links li { margin-bottom: 0.75rem; }
+.footer-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; transition: var(--twd-transition-fast); }
+.footer-links a:hover { color: var(--twd-primary-red); padding-left: 0.25rem; }
+.footer-contact p { margin: 0 0 0.75rem 0; font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+.footer-contact .contact-item { display: flex; gap: 0.75rem; align-items: flex-start; }
+.footer-newsletter { margin-top: 1rem; }
+.footer-newsletter input {
+  width: 100%; padding: 0.75rem 1rem; border: none; border-radius: var(--twd-radius);
+  font-size: 0.9rem; margin-bottom: 0.75rem; background-color: rgba(255,255,255,0.1); color: var(--twd-white);
+}
+.footer-newsletter input::placeholder { color: rgba(255,255,255,0.4); }
+.footer-newsletter button {
+  width: 100%; background-color: var(--twd-primary-red); color: var(--twd-white);
+  border: none; padding: 0.75rem; border-radius: var(--twd-radius); font-weight: 600; cursor: pointer; transition: var(--twd-transition-fast);
+}
+.footer-newsletter button:hover { background-color: var(--twd-primary-red-dark); }
+.footer-social { display: flex; gap: 0.75rem; margin-top: 1rem; }
+.footer-social a {
+  width: 36px; height: 36px; background-color: rgba(255,255,255,0.1); border-radius: var(--twd-radius);
+  display: flex; align-items: center; justify-content: center; color: var(--twd-white); font-size: 1.125rem; transition: var(--twd-transition-fast);
+}
+.footer-social a:hover { background-color: var(--twd-primary-red); transform: translateY(-2px); }
+.footer-bottom { padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+.footer-bottom a { color: rgba(255,255,255,0.6); text-decoration: none; margin-left: 1rem; }
+.footer-bottom a:hover { color: var(--twd-primary-red); }
+
+/* ANIMATIONS */
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-category { animation: slideInUp 0.6s ease forwards; }
+.hero-headline { animation: slideInUp 0.7s ease forwards; }
+.hero-description { animation: slideInUp 0.8s ease forwards; }
+.hero-read-more { animation: slideInUp 0.9s ease forwards; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero-content { max-width: 80%; }
+  .hero-headline { font-size: 2rem; }
+  .home-grid { grid-template-columns: 1fr; }
+  .latest-news-sidebar { position: static; top: auto; }
+}
+@media (max-width: 768px) {
+  .nav-menu { display: none; }
+  .mobile-menu-toggle { display: block; }
+  .promo-banner { margin-left: 0; padding: 0.75rem 1rem; font-size: 0.9rem; }
+  .promo-text { font-size: 0.95rem; }
+  .hero-slide { height: 400px; }
+  .hero-content { max-width: 90%; padding: 1rem; margin-left: 1rem; }
+  .hero-category { font-size: 0.7rem; padding: 0.3rem 0.7rem; }
+  .hero-headline { font-size: 1.5rem; }
+  .hero-description { font-size: 0.95rem; }
+  .hero-nav-btn { width: 40px; height: 40px; font-size: 1rem; }
+  .hero-nav-prev { left: 0.5rem; } .hero-nav-next { right: 0.5rem; }
+  .hero-dots { bottom: 1rem; }
+  .section { padding: 2.5rem 0; }
+  .featured-story-content { flex-direction: column; }
+  .featured-thumb { width: 100%; height: 240px; }
+  .story-grid { grid-template-columns: 1fr; }
+  .category-section-body { padding: 1rem; }
+  .category-featured { flex-direction: column; }
+  .category-thumb { width: 100%; height: 200px; }
+  .category-stories { grid-template-columns: 1fr; }
+  .category-story { flex-direction: column; align-items: flex-start; }
+  .cat-story-thumb { width: 100%; height: 160px; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .newsletter-form { flex-direction: column; }
+}
+@media (max-width: 480px) {
+  .top-bar { font-size: 0.8rem; }
+  .top-bar-left { gap: 0.75rem; }
+  .top-bar-right { gap: 0.75rem; }
+  .logo-text { font-size: 1.5rem; }
+  .hero-headline { font-size: 1.35rem; }
+  .section-title { font-size: 1.25rem; }
+}
+	</style>
+</head>
+<body>
+
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+
+	<header class="site-header" id="site-header">
+		<div class="top-bar">
+			<div class="container">
+				<div class="top-bar-left">
+					<div class="top-bar-item top-bar-date">Mon, Dec 14, 2026</div>
+					<div class="top-bar-item top-bar-weather">
+						<span class="weather-icon">☀️</span>
+						<span class="weather-temp">32°C Lagos</span>
+					</div>
+				</div>
+				<div class="top-bar-right">
+					<a class="top-bar-link" href="#">About Us</a>
+					<a class="top-bar-link" href="#">Contact</a>
+					<a class="top-bar-link" href="#">Advertise</a>
+					<div class="top-bar-social">
+						<a class="social-icon" href="#" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.04C6.5 2.04 2 6.53 2 12.06c0 5.22 4.07 9.53 9.26 9.95.68.09.84-.25.84-.56v-3.14c-3.28.58-3.96-1.21-3.96-1.21-.52-1.23-1.28-1.48-1.28-1.48-1-.68.07-.67.07-.67 1.25.09.92 1.22 1.22 1.22 1.22 2.04 2.99 4.82 2.12 6.56 1.64.37-.97.62-1.95 1.02-2.85-2.6-.27-5.34-1.3-5.34-6.08 0-1.34.47-2.43 1.24-3.29-.12-.32-.58-1.61.1-3.37 0 0 1-.32 3.24 1.21.96-.27 1.98-.41 3-.44 1.06.03 2.04.25 3 .44 2.24-1.53 3.24-1.21 3.24-1.21.68 1.76.22 3.05.1 3.37.77.86 1.24 1.95 1.24 3.29 0 4.78-2.74 5.81-5.34 6.08.41.38.64.9.64 1.47v3.9c0 .31.15.66.83.55 5.21-.42 9.26-4.73 9.26-9.95 0-5.53-4.49-10.02-10-10.02z"/></svg></a>
+						<a class="social-icon" href="#" target="_blank" rel="noopener" aria-label="Twitter"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231z"/></svg></a>
+						<a class="social-icon" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.16C6.17 2.16 2 6.33 2 12.16s4.17 10 10 10 10-4.17 10-10S17.83 2.16 12 2.16zm0 1.84h.02c4.51 0 8.17 3.66 8.17 8.17s-3.66 8.17-8.17 8.17c-4.51 0-8.17-3.66-8.17-8.17S7.49 4 12 4zM12 7.05c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.18c-1.76 0-3.2-1.44-3.2-3.2s1.44-3.2 3.2-3.2 3.2 1.44 3.2 3.2-1.44 3.2-3.2 3.2z"/></svg></a>
+						<a class="social-icon" href="#" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.784 1.764-1.75 1.764zm13.5 12.268H9v-4.669c0-2.064 1.5-3.729 3.5-3.729s3.5 1.665 3.5 3.729zm-3.5-13.324c-1.75 0-3.175 1.083-3.175 2.475v2.843h-3V9h2.678c.316-.579.962-1.01 1.75-1.01 1.19 0 1.843.695 1.843 1.691v2.25H12v4.127h3v-4.127c0-1.095-.743-1.69-1.843-1.69z"/></svg></a>
+						<a class="social-icon" href="#" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5V6L4 6c0 .55.45 1 1 1h14c.55 0 1-.45 1-1z"/></svg></a>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="main-branding">
+			<div class="container">
+				<div class="logo">
+					<svg class="logo-img" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+						<circle cx="24" cy="24" r="20" stroke="#E50914" stroke-width="3" fill="none"/>
+						<path d="M24 8L20 20L28 20L24 8Z" fill="#E50914"/>
+						<path d="M14 28L24 28L24 40L14 40Z" fill="#E50914"/>
+						<path d="M34 28L24 28L24 40L34 40Z" fill="#E50914"/>
+					</svg>
+					<div class="logo-text">
+						<span class="word">The-Wire-</span><span class="desk">Desk</span>
+					</div>
+					<div class="logo-tagline">Real News. Clearer View.</div>
+				</div>
+
+				<div class="promo-banner">
+					<div class="promo-globe"></div>
+					<div class="promo-text">
+						Trusted News <span class="promo-highlight">For a Better Tomorrow</span>
+					</div>
+					<a class="promo-cta" href="#">Stay Informed →</a>
+				</div>
+			</div>
+		</div>
+
+		<nav class="main-nav">
+			<div class="container nav-container">
+				<button class="mobile-menu-toggle" aria-label="Toggle menu">
+					<svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+				</button>
+
+				<ul class="nav-menu" id="primary-nav">
+					<li class="nav-item"><a class="nav-link" href="#"><span>Home</span></a></li>
+					<li class="nav-item has-dropdown">
+						<a class="nav-link" href="#"><span>Politics</span><span class="dropdown-arrow"></span></a>
+						<ul class="dropdown">
+							<li><a href="#">National Assembly</a></li>
+							<li><a href="#">Presidency</a></li>
+							<li><a href="#">Governance</a></li>
+						</ul>
+					</li>
+					<li class="nav-item has-dropdown">
+						<a class="nav-link" href="#"><span>Business</span><span class="dropdown-arrow"></span></a>
+						<ul class="dropdown">
+							<li><a href="#">Naira & Markets</a></li>
+							<li><a href="#">Oil & Gas</a></li>
+							<li><a href="#">Banking</a></li>
+						</ul>
+					</li>
+					<li class="nav-item has-dropdown">
+						<a class="nav-link" href="#"><span>Technology</span><span class="dropdown-arrow"></span></a>
+						<ul class="dropdown">
+							<li><a href="#">AI & Innovation</a></li>
+							<li><a href="#">Fintech</a></li>
+							<li><a href="#">Telecom</a></li>
+						</ul>
+					</li>
+					<li class="nav-item"><a class="nav-link" href="#"><span>Health</span></a></li>
+					<li class="nav-item"><a class="nav-link" href="#"><span>World</span></a></li>
+					<li class="nav-item"><a class="nav-link" href="#"><span>Entertainment</span></a></li>
+					<li class="nav-item"><a class="nav-link" href="#"><span>Sports</span></a></li>
+					<li class="nav-item"><a class="nav-link" href="#"><span>Lifestyle</span></a></li>
+				</ul>
+
+				<div class="nav-actions">
+					<button class="search-toggle" aria-label="Search" id="search-toggle">
+						<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+					</button>
+				</div>
+			</div>
+		</nav>
+
+		<!-- Search Modal -->
+		<div class="search-modal" id="search-modal">
+			<div class="search-modal-content">
+				<button class="search-close" id="search-close" aria-label="Close search">
+					<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+				</button>
+				<form role="search" method="get" action="#">
+					<label class="sr-only">Search</label>
+					<input type="search" name="s" placeholder="Search news &hellip;" required>
+					<button type="submit" class="search-submit">
+						<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+					</button>
+				</form>
+			</div>
+		</div>
+
+		<!-- Mobile Menu -->
+		<div class="mobile-menu" id="mobile-menu">
+			<button class="mobile-close" id="mobile-close" aria-label="Close menu">
+				<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+			</button>
+			<ul class="mobile-nav-menu" id="mobile-nav">
+				<li class="mobile-nav-item"><a class="mobile-nav-link" href="#">Home</a></li>
+				<li class="mobile-nav-item"><a class="mobile-nav-link" href="#">Politics</a></li>
+				<li class="mobile-nav-item"><a class="mobile-nav-link" href="#">Business</a></li>
+				<li class="mobile-nav-item"><a class="mobile-nav-link" href="#">Technology</a></li>
+				<li class="mobile-nav-item"><a class="mobile-nav-link" href="#">Health</a></li>
+				<li class="mobile-nav-item"><a class="mobile-nav-link" href="#">World</a></li>
+				<li class="mobile-nav-item"><a class="mobile-nav-link" href="#">Entertainment</a></li>
+				<li class="mobile-nav-item"><a class="mobile-nav-link" href="#">Sports</a></li>
+				<li class="mobile-nav-item"><a class="mobile-nav-link" href="#">Lifestyle</a></li>
+			</ul>
+		</div>
+	</header>
+
+	<main id="main-content">
+
+		<!-- HERO SECTION -->
+		<section class="hero-section" id="hero">
+			<div class="hero-slider">
+				<!-- Slide 1: Nigerian Politics -->
+				<div class="hero-slide active">
+					<img class="hero-slide-bg" src="https://images.unsplash.com/photo-1595069750341-f0ec01c9c46a?w=1600&q=80" alt="National Assembly Abuja Nigeria" loading="lazy">
+					<div class="hero-overlay"></div>
+					<div class="hero-content">
+						<span class="hero-category">Politics</span>
+						<h2 class="hero-headline">National Assembly Passes 2027 Appropriation Bill</h2>
+						<p class="hero-description">President Bola Tinubu presents ₦28.7 trillion budget focusing on infrastructure, security, and social investment programs across all six geopolitical zones.</p>
+						<a class="hero-read-more" href="#">Read More →</a>
+					</div>
+				</div>
+				<!-- Slide 2: Business -->
+				<div class="hero-slide">
+					<img class="hero-slide-bg" src="https://images.unsplash.com/photo-1611966804028-c259b06a7e75?w=1600&q=80" alt="Lagos Business District" loading="lazy">
+					<div class="hero-overlay"></div>
+					<div class="hero-content">
+						<span class="hero-category">Business</span>
+						<h2 class="hero-headline">Naira Stabilizes at ₦1,450 per Dollar</h2>
+						<p class="hero-description">CBN governor Olayemi Cardoso attributes stability to increased foreign exchange inflow and improved monetary policy framework.</p>
+						<a class="hero-read-more" href="#">Read More →</a>
+					</div>
+				</div>
+				<!-- Slide 3: Technology -->
+				<div class="hero-slide">
+					<img class="hero-slide-bg" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1600&q=80" alt="Technology AI Nigeria" loading="lazy">
+					<div class="hero-overlay"></div>
+					<div class="hero-content">
+						<span class="hero-category">Technology</span>
+						<h2 class="hero-headline">MTN Nigeria Launches 5G in 12 Cities</h2>
+						<p class="hero-description">Lagos, Abuja, Port Harcourt, and nine other cities get 5G coverage as telco invests ₦200 billion in network expansion.</p>
+						<a class="hero-read-more" href="#">Read More →</a>
+					</div>
+				</div>
+				<!-- Slide 4: World -->
+				<div class="hero-slide">
+					<img class="hero-slide-bg" src="https://images.unsplash.com/photo-1497443729778-b9e296133cec?w=1600&q=80" alt="World Leaders Summit" loading="lazy">
+					<div class="hero-overlay"></div>
+					<div class="hero-content">
+						<span class="hero-category">World</span>
+						<h2 class="hero-headline">ECOWAS Leaders Meet in Accra</h2>
+						<p class="hero-description">West African leaders discuss regional security, trade integration, and democratic governance amid Sahel tensions.</p>
+						<a class="hero-read-more" href="#">Read More →</a>
+					</div>
+				</div>
+
+				<button class="hero-nav-btn hero-nav-prev" aria-label="Previous slide">
+					<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+				</button>
+				<button class="hero-nav-btn hero-nav-next" aria-label="Next slide">
+					<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+				</button>
+				<div class="hero-dots" id="hero-dots">
+					<button class="hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+					<button class="hero-dot" data-slide="1" aria-label="Slide 2"></button>
+					<button class="hero-dot" data-slide="2" aria-label="Slide 3"></button>
+					<button class="hero-dot" data-slide="3" aria-label="Slide 4"></button>
+				</div>
+			</div>
+
+			<!-- Latest News Sidebar -->
+			<div class="hero-sidebar">
+				<div class="latest-news-widget">
+					<div class="latest-news-header">
+						<h3 class="latest-news-title">
+							<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 12h-3a6 6 0 0 1-6-6 6 6 0 0 1 6-6h3m-3 18h3a6 6 0 0 0 6-6 6 6 0 0 0-6-6H9a9 9 0 0 1-9-9V7a9 9 0 0 1 9-9h9a9 9 0 0 1 9 9v9a9 9 0 0 1-9 9z"/></svg>
+							Latest News
+						</h3>
+						<a class="latest-news-view-all" href="#">View All →</a>
+					</div>
+					<ul class="latest-news-list">
+						<li class="latest-news-item">
+							<div class="latest-news-thumb">
+								<img src="https://images.unsplash.com/photo-1606982709195-f9f0f8176e68?w=200&q=80" alt="News" loading="lazy">
+							</div>
+							<div class="latest-news-info">
+								<span class="latest-news-category" style="background-color: var(--twd-primary-red);">Politics</span>
+								<h4 class="latest-news-headline"><a href="#">Tinubu Inaugurates New Ministers</span></h4>
+								<div class="latest-news-meta"><span>2 hours ago</span></div>
+							</div>
+						</li>
+						<li class="latest-news-item">
+							<div class="latest-news-thumb">
+								<img src="https://images.unsplash.com/photo-1542744087-20397bb19f42?w=200&q=80" alt="News" loading="lazy">
+							</div>
+							<div class="latest-news-info">
+								<span class="latest-news-category" style="background-color: var(--twd-accent-blue);">Business</span>
+								<h4 class="latest-news-headline"><a href="#">Dangote Refinery Begins Diesel Export</a></h4>
+								<div class="latest-news-meta"><span>3 hours ago</span></div>
+							</div>
+						</li>
+						<li class="latest-news-item">
+							<div class="latest-news-thumb">
+								<img src="https://images.unsplash.com/photo-1579952363777-b90a9420b2c8?w=200&q=80" alt="News" loading="lazy">
+							</div>
+							<div class="latest-news-info">
+								<span class="latest-news-category" style="background-color: var(--twd-accent-blue);">Sports</span>
+								<h4 class="latest-news-headline"><a href="#">Super Eagles Beat Bafana Bafana</a></h4>
+								<div class="latest-news-meta"><span>4 hours ago</span></div>
+							</div>
+						</li>
+						<li class="latest-news-item">
+							<div class="latest-news-thumb">
+								<img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=200&q=80" alt="News" loading="lazy">
+							</div>
+							<div class="latest-news-info">
+								<span class="latest-news-category" style="background-color: #EC4899;">Health</span>
+								<h4 class="latest-news-headline"><a href="#">Lagos Records Cholera Outbreak</a></h4>
+								<div class="latest-news-meta"><span>5 hours ago</span></div>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<!-- CATEGORY ICONS -->
+		<section class="category-icons-section">
+			<div class="container">
+				<div class="category-icons">
+					<a class="category-card" href="#" aria-label="Politics">
+						<div class="category-icon">🏛️</div>
+						<span class="category-name">Politics</span>
+					</a>
+					<a class="category-card" href="#" aria-label="Business">
+						<div class="category-icon">💰</div>
+						<span class="category-name">Business</span>
+					</a>
+					<a class="category-card" href="#" aria-label="Technology">
+						<div class="category-icon">💻</div>
+						<span class="category-name">Technology</span>
+					</a>
+					<a class="category-card" href="#" aria-label="Health">
+						<div class="category-icon">❤️</div>
+						<span class="category-name">Health</span>
+					</a>
+					<a class="category-card" href="#" aria-label="World">
+						<div class="category-icon">🌍</div>
+						<span class="category-name">World</span>
+					</a>
+					<a class="category-card" href="#" aria-label="Sports">
+						<div class="category-icon">⚽</div>
+						<span class="category-name">Sports</span>
+					</a>
+					<a class="category-card" href="#" aria-label="Entertainment">
+						<div class="category-icon">🎬</div>
+						<span class="category-name">Entertainment</span>
+					</a>
+					<a class="category-card" href="#" aria-label="Lifestyle">
+						<div class="category-icon">🏠</div>
+						<span class="category-name">Lifestyle</span>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- HOMEPAGE CONTENT -->
+		<div class="homepage-content">
+			<div class="container">
+				<div class="home-grid">
+					<!-- Main Column -->
+					<div class="home-main">
+
+						<!-- Top Stories -->
+						<section class="top-stories-section">
+							<div class="section-header">
+								<h2 class="section-title">Top Stories</h2>
+								<a class="section-view-all" href="#">View All →</a>
+							</div>
+							<div class="featured-story">
+								<article class="featured-story-card">
+									<div class="featured-story-content">
+										<div class="featured-thumb">
+											<img src="https://images.unsplash.com/photo-1532790410461-9778e2356fbc?w=800&q=80" alt="Lagos Smart City Traffic" loading="lazy">
+										</div>
+										<div class="featured-info">
+											<span class="featured-category">Technology</span>
+											<h3 class="featured-headline">Lagos State Signs Smart City MoU with Huawei</h3>
+											<p class="featured-excerpt">Governor Sanwo-Olu announces ₦50 billion partnership for fiber optic deployment and digital governance across the metropolis.</p>
+											<div class="featured-meta"><span>1 hour ago</span></div>
+										</div>
+									</div>
+								</article>
+							</div>
+							<div class="story-grid">
+								<article class="story-card">
+									<div class="story-thumb">
+										<img src="https://images.unsplash.com/photo-1616684004912-3226518e27b7?w=400&q=80" alt="President Tinubu" loading="lazy">
+									</div>
+									<div class="story-info">
+										<span class="story-category">Politics</span>
+										<h3 class="story-headline">Tinubu Reaffirms Commitment to Workers' Welfare</h3>
+										<div class="story-meta"><span>2 hours ago</span></div>
+									</div>
+								</article>
+								<article class="story-card">
+									<div class="story-thumb">
+										<img src="https://images.unsplash.com/photo-1556740734-7b763bb69cbb?w=400&q=80" alt="Nigeria Economy" loading="lazy">
+									</div>
+									<div class="story-info">
+										<span class="story-category">Business</span>
+										<h3 class="story-headline">Nigeria's Economy Shows Strong Growth in Q3 2026</h3>
+										<div class="story-meta"><span>4 hours ago</span></div>
+									</div>
+								</article>
+								<article class="story-card">
+									<div class="story-thumb">
+										<img src="https://images.unsplash.com/photo-1535236778877-cb6996a9e7e0?w=400&q=80" alt="Education Budget" loading="lazy">
+									</div>
+									<div class="story-info">
+										<span class="story-category">Health</span>
+										<h3 class="story-headline">Education Gets Major Boost in New Budget</h3>
+										<div class="story-meta"><span>6 hours ago</span></div>
+									</div>
+								</article>
+							</div>
+						</section>
+
+						<!-- Business Section -->
+						<section class="category-section business">
+							<div class="category-section-header business">
+								<h2 class="section-title">Business</h2>
+								<a class="section-view-all" href="#">View All →</a>
+							</div>
+							<div class="category-section-body">
+								<div class="category-featured">
+									<div class="category-thumb">
+										<img src="https://images.unsplash.com/photo-1611966804028-c259b06a7e75?w=600&q=80" alt="Economic Growth Nigeria" loading="lazy">
+									</div>
+									<div class="category-info">
+										<h3 class="category-headline"><a href="#">Experts See Strong Economic Growth in 2026</a></h3>
+										<p class="category-excerpt">Driven by reforms, investment, and innovation across oil, agriculture, and tech sectors.</p>
+									</div>
+								</div>
+								<div class="category-stories">
+									<div class="category-story">
+										<div class="cat-story-thumb">
+											<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=200&q=80" alt="Stock Market" loading="lazy">
+										</div>
+										<div class="cat-story-info">
+											<span class="cat-story-category">Business</span>
+											<h4 class="cat-story-headline">NGX Hits Record High</h4>
+											<span class="cat-story-time">5 hours ago</span>
+										</div>
+									</div>
+									<div class="category-story">
+										<div class="cat-story-thumb">
+											<img src="https://images.unsplash.com/photo-1556742044-3c52d6e88ca6?w=200&q=80" alt="Trade" loading="lazy">
+										</div>
+										<div class="cat-story-info">
+											<span class="cat-story-category">Business</span>
+											<h4 class="cat-story-headline">AfCFTA Trade Volume Rises</h4>
+											<span class="cat-story-time">8 hours ago</span>
+										</div>
+									</div>
+									<div class="category-story">
+										<div class="cat-story-thumb">
+											<img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&q=80" alt="Inflation" loading="lazy">
+										</div>
+										<div class="cat-story-info">
+											<span class="cat-story-category">Business</span>
+											<h4 class="cat-story-headline">Inflation Rate Shows Cooling Signs</h4>
+											<span class="cat-story-time">12 hours ago</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</section>
+
+						<!-- Technology Section -->
+						<section class="category-section technology">
+							<div class="category-section-header technology">
+								<h2 class="section-title">Technology</h2>
+								<a class="section-view-all" href="#">View All →</a>
+							</div>
+							<div class="category-section-body">
+								<div class="category-featured">
+									<div class="category-thumb">
+										<img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600&q=80" alt="AI Technology Nigeria" loading="lazy">
+									</div>
+									<div class="category-info">
+										<h3 class="category-headline"><a href="#">AI: A New Era of Innovation</a></h3>
+										<p class="category-excerpt">How Artificial Intelligence is transforming Nigerian businesses and public services.</p>
+									</div>
+								</div>
+								<div class="category-stories">
+									<div class="category-story">
+										<div class="cat-story-thumb">
+											<img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=200&q=80" alt="Fintech" loading="lazy">
+										</div>
+										<div class="cat-story-info">
+											<span class="cat-story-category">Technology</span>
+											<h4 class="cat-story-headline">Opay Secures Series C Funding</h4>
+											<span class="cat-story-time">6 hours ago</span>
+										</div>
+									</div>
+									<div class="category-story">
+										<div class="cat-story-thumb">
+											<img src="https://images.unsplash.com/photo-1535368239264-7e9be65e91a5?w=200&q=80" alt="Innovation Hub" loading="lazy">
+										</div>
+										<div class="cat-story-info">
+											<span class="cat-story-category">Technology</span>
+											<h4 class="cat-story-headline">Yabacon Valley Startup Raises $5M</h4>
+											<span class="cat-story-time">9 hours ago</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</section>
+
+					</div>
+
+					<!-- Sidebar -->
+					<div class="home-sidebar">
+						<aside class="widget trending-widget">
+							<div class="trending-header">Trending News</div>
+							<ul class="trending-list">
+								<li class="trending-item">
+									<span class="trending-number">1</span>
+									<div class="trending-info">
+										<h4 class="trending-headline">Super Eagles Eye AFCON Glory</h4>
+										<span class="trending-time">6 hours ago</span>
+									</div>
+								</li>
+								<li class="trending-item">
+									<span class="trending-number">2</span>
+									<div class="trending-info">
+										<h4 class="trending-headline">Global Leaders Call for Unity</h4>
+										<span class="trending-time">8 hours ago</span>
+									</div>
+								</li>
+								<li class="trending-item">
+									<span class="trending-number">3</span>
+									<div class="trending-info">
+										<h4 class="trending-headline">New Health Plan Improves Access</h4>
+										<span class="trending-time">12 hours ago</span>
+									</div>
+								</li>
+							</ul>
+						</aside>
+
+						<aside class="widget newsletter-widget">
+							<h2 class="newsletter-title">Newsletter</h2>
+							<p class="newsletter-subtitle">Get the latest Nigerian news delivered to your inbox.</p>
+							<form class="newsletter-form" action="#" method="post">
+								<input type="email" name="email" class="newsletter-input" placeholder="Enter your email address" required>
+								<button type="submit" class="newsletter-btn">Subscribe</button>
+							</form>
+						</aside>
+					</div>
+				</div>
+
+				<!-- Category Sections Row -->
+				<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem;">
+					<!-- World -->
+					<section class="category-section">
+						<div class="category-section-header" style="background-color: #10B981;">
+							<h2 class="section-title" style="color: var(--twd-white); border: none; padding-left: 0;">World News</h2>
+							<a class="section-view-all" href="#">View All →</a>
+						</div>
+						<div class="category-section-body">
+							<div class="category-featured">
+								<div class="category-thumb">
+									<img src="https://images.unsplash.com/photo-1543018587-4a4ac7395b7e?w=600&q=80" alt="World Leaders" loading="lazy">
+								</div>
+								<div class="category-info">
+									<h3 class="category-headline"><a href="#">Global Leaders Call for Unity</a></h3>
+									<p class="category-excerpt">Peace, cooperation key to a brighter future at international summit.</p>
+								</div>
+							</div>
+						</div>
+					</section>
+					<!-- Entertainment -->
+					<section class="category-section">
+						<div class="category-section-header" style="background-color: #F59E0B;">
+							<h2 class="section-title" style="color: var(--twd-white); border: none; padding-left: 0;">Entertainment</h2>
+							<a class="section-view-all" href="#">View All →</a>
+						</div>
+						<div class="category-section-body">
+							<div class="category-featured">
+								<div class="category-thumb">
+									<img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&q=80" alt="Entertainment Nigeria" loading="lazy">
+								</div>
+								<div class="category-info">
+									<h3 class="category-headline"><a href="#">Burna Boy Wins Best African Act</a></h3>
+									<p class="category-excerpt">Afrobeats star takes home award at MTV EMAs in Manchester.</p>
+								</div>
+							</div>
+						</div>
+					</section>
+					<!-- Sports -->
+					<section class="category-section">
+						<div class="category-section-header" style="background-color: #EF4444;">
+							<h2 class="section-title" style="color: var(--twd-white); border: none; padding-left: 0;">Sports</h2>
+							<a class="section-view-all" href="#">View All →</a>
+						</div>
+						<div class="category-section-body">
+							<div class="category-featured">
+								<div class="category-thumb">
+									<img src="https://images.unsplash.com/photo-1579952363974-62a2911307b6?w=600&q=80" alt="Football Nigeria" loading="lazy">
+								</div>
+								<div class="category-info">
+									<h3 class="category-headline"><a href="#">Super Eagles Eye AFCON Glory</a></h3>
+									<p class="category-excerpt">Peseiro's squad ready for African Cup of Nations challenge.</p>
+								</div>
+							</div>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+
+	</main>
+
+	<!-- FOOTER -->
+	<footer class="site-footer" id="site-footer">
+		<div class="footer-top">
+			<div class="container">
+				<div class="footer-grid">
+					<div class="footer-col footer-brand">
+						<svg class="logo-img" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+							<circle cx="24" cy="24" r="20" stroke="#E50914" stroke-width="3" fill="none"/>
+							<path d="M24 8L20 20L28 20L24 8Z" fill="#E50914"/>
+							<path d="M14 28L24 28L24 40L14 40Z" fill="#E50914"/>
+							<path d="M34 28L24 28L24 40L34 40Z" fill="#E50914"/>
+						</svg>
+						<div class="footer-brand-text">
+							<span class="footer-logo">The-Wire-<span class="desk">Desk</span></span>
+							<p class="footer-tagline">Real News. Clearer View.</p>
+						</div>
+						<p class="footer-desc">Nigeria's trusted source for breaking news, politics, business, technology, and in-depth analysis from Lagos, Abuja, and beyond.</p>
+
+						<div class="footer-newsletter">
+							<form action="#" method="post">
+								<input type="email" name="email" placeholder="you@email.com" required>
+								<button type="submit">Subscribe</button>
+							</form>
+						</div>
+
+						<div class="footer-social">
+							<a href="#" class="social-icon" aria-label="Facebook"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.04C6.5 2.04 2 6.53 2 12.06c0 5.22 4.07 9.53 9.26 9.95.68.09.84-.25.84-.56v-3.14c-3.28.58-3.96-1.21-3.96-1.21-.52-1.23-1.28-1.48-1.28-1.48-1-.68.07-.67.07-.67 1.25.09.92 1.22 1.22 1.22 1.22 2.04 2.99 4.82 2.12 6.56 1.64.37-.97.62-1.95 1.02-2.85-2.6-.27-5.34-1.3-5.34-6.08 0-1.34.47-2.43 1.24-3.29-.12-.32-.58-1.61.1-3.37 0 0 1-.32 3.24 1.21.96-.27 1.98-.41 3-.44 1.06.03 2.04.25 3 .44 2.24-1.53 3.24-1.21 3.24-1.21.68 1.76.22 3.05.1 3.37.77.86 1.24 1.95 1.24 3.29 0 4.78-2.74 5.81-5.34 6.08.41.38.64.9.64 1.47v3.9c0 .31.15.66.83.55 5.21-.42 9.26-4.73 9.26-9.95 0-5.53-4.49-10.02-10-10.02z"/></svg></a>
+							<a href="#" class="social-icon" aria-label="Twitter"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231z"/></svg></a>
+							<a href="#" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.16C6.17 2.16 2 6.33 2 12.16s4.17 10 10 10 10-4.17 10-10S17.83 2.16 12 2.16zm0 1.84h.02c4.51 0 8.17 3.66 8.17 8.17s-3.66 8.17-8.17 8.17c-4.51 0-8.17-3.66-8.17-8.17S7.49 4 12 4zM12 7.05c-2.8 0-5 2.2-5 5s2.2 5 5 5 5-2.2 5-5-2.2-5-5-5zm0 8.18c-1.76 0-3.2-1.44-3.2-3.2s1.44-3.2 3.2-3.2 3.2 1.44 3.2 3.2-1.44 3.2-3.2 3.2z"/></svg></a>
+						</div>
+					</div>
+
+					<div class="footer-col footer-links-col">
+						<h2 class="footer-heading">Quick Links</h2>
+						<ul class="footer-links">
+							<li><a href="#">Home</a></li>
+							<li><a href="#">About Us</a></li>
+							<li><a href="#">Contact Us</a></li>
+							<li><a href="#">Advertise</a></li>
+							<li><a href="#">Privacy Policy</a></li>
+							<li><a href="#">Terms of Use</a></li>
+							<li><a href="#">Editorial Policy</a></li>
+							<li><a href="#">Corrections Policy</a></li>
+						</ul>
+					</div>
+
+					<div class="footer-col footer-categories">
+						<h2 class="footer-heading">News Categories</h2>
+						<ul class="footer-links">
+							<li><a href="#">Politics</a></li>
+							<li><a href="#">Business</a></li>
+							<li><a href="#">Technology</a></li>
+							<li><a href="#">Health</a></li>
+							<li><a href="#">World</a></li>
+							<li><a href="#">Sports</a></li>
+							<li><a href="#">Entertainment</a></li>
+							<li><a href="#">Lifestyle</a></li>
+						</ul>
+					</div>
+
+					<div class="footer-col footer-contact">
+						<h2 class="footer-heading">Contact Us</h2>
+						<div class="contact-item">
+							<strong>📞</strong><span>+234 800 123 4567</span>
+						</div>
+						<div class="contact-item">
+							<strong>✉️</strong><span>newsroom@thewire-desk.com.ng</span>
+						</div>
+						<div class="contact-item">
+							<strong>📍</strong><span>15 Awolowo Road, Ikoyi, Lagos</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="footer-bottom">
+			<div class="container">
+				<div class="footer-copy">
+					<p>&copy; 2026 The-Wire-Desk. All rights reserved.</p>
+					<p class="footer-slogan">Nigeria's Independent News Voice.</p>
+				</div>
+				<nav class="footer-nav">
+					<a href="#">Home</a>
+					<a href="#">About Us</a>
+					<a href="#">Contact</a>
+					<a href="#">Advertise</a>
+					<a href="#">Privacy Policy</a>
+					<a href="#">Terms of Use</a>
+				</nav>
+			</div>
+		</div>
+	</footer>
+
+	<script>
+	// Hero Slider
+	const slides = document.querySelectorAll('.hero-slide');
+	const dots = document.querySelectorAll('.hero-dot');
+	const prevBtn = document.querySelector('.hero-nav-prev');
+	const nextBtn = document.querySelector('.hero-nav-next');
+	let current = 0;
+	let timer;
+
+	function showSlide(index) {
+		slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+		dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+		current = index;
+	}
+	function nextSlide() { showSlide((current + 1) % slides.length); }
+	function prevSlide() { showSlide((current - 1 + slides.length) % slides.length); }
+	function startTimer() { timer = setInterval(nextSlide, 6000); }
+	function stopTimer() { clearInterval(timer); }
+
+	if (prevBtn && nextBtn) {
+		prevBtn.addEventListener('click', () => { prevSlide(); stopTimer(); startTimer(); });
+		nextBtn.addEventListener('click', () => { nextSlide(); stopTimer(); startTimer(); });
+	}
+	dots.forEach((dot, i) => dot.addEventListener('click', () => { showSlide(i); stopTimer(); startTimer(); }));
+	const slider = document.querySelector('.hero-slider');
+	if (slider) {
+		slider.addEventListener('mouseenter', stopTimer);
+		slider.addEventListener('mouseleave', startTimer);
+	}
+	startTimer();
+
+	// Search Modal
+	const searchToggle = document.getElementById('search-toggle');
+	const searchModal = document.getElementById('search-modal');
+	const searchClose = document.getElementById('search-close');
+	if (searchToggle && searchModal && searchClose) {
+		searchToggle.addEventListener('click', () => { searchModal.classList.add('active'); document.body.style.overflow = 'hidden'; });
+		searchClose.addEventListener('click', () => { searchModal.classList.remove('active'); document.body.style.overflow = ''; });
+		searchModal.addEventListener('click', (e) => { if (e.target === searchModal) searchModal.classList.remove('active'); document.body.style.overflow = ''; });
+		document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { searchModal.classList.remove('active'); document.body.style.overflow = ''; } });
+	}
+
+	// Sticky Header
+	const header = document.getElementById('site-header');
+	if (header) {
+		window.addEventListener('scroll', () => {
+			if (window.pageYOffset > 50) header.classList.add('scrolled');
+			else header.classList.remove('scrolled');
+		}, { passive: true });
+	}
+	</script>
+</body>
+</html>

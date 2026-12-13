@@ -20,6 +20,12 @@ export default function AdminLoginPage() {
       <div className="max-w-sm w-full bg-paper p-8">
         <span className="eyebrow">Newsroom</span>
         <h1 className="font-display font-bold text-2xl mt-2 mb-6">Staff Sign In</h1>
+        {!process.env.NEXT_PUBLIC_SUPABASE_URL && (
+          <p className="text-sm bg-paperdim border border-rule p-3 mb-5">
+            <strong>Demo preview.</strong> The admin panel needs a Supabase project. Add your keys to{' '}
+            <code>.env.local</code> (see README) to sign in and publish.
+          </p>
+        )}
         <form action={onSubmit} className="space-y-4">
           <div>
             <label className="text-xs font-mono uppercase tracking-wide text-ink/60">Email</label>
