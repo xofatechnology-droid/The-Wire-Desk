@@ -9,6 +9,14 @@ const nextConfig = {
     ],
   },
   eslint: { ignoreDuringBuilds: true },
+  async rewrites() {
+    return [
+      {
+        source: '/crud.png',
+        destination: '/crud',
+      },
+    ];
+  },
 };
 
 module.exports = nextConfig;
