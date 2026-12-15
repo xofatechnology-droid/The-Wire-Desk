@@ -114,47 +114,71 @@ export function ArticleShareButtons({ title, slug }: { title: string; slug: stri
 
 interface CommentItem {
   id: string;
-  name: string;
-  time: string;
-  body: string;
+  author: string;
+  date: string;
+  content: string;
 }
 
 export function ArticleComments({ postTitle }: { postTitle: string }) {
-  const [comments, setComments] = useState<CommentItem[]>([
-    {
-      id: 'c1',
-      name: 'Chidi Okafor',
-      time: '1 hour ago',
-      body: 'Clear, balanced breakdown of the key priorities. Consistent implementation and quarterly public accountability will make the biggest difference.',
-    },
-    {
-      id: 'c2',
-      name: 'Amina Yusuf',
-      time: '35 minutes ago',
-      body: 'Great context from the desk. Looking forward to follow-up reporting on how state-level teams coordinate on these targets.',
-    },
-  ]);
+  const [comments, setComments] = useState<CommentItem[]>([]);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [body, setBody] = useState('');
   const [notice, setNotice] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/customers/comments?articleTitle=${encodeURIComponent(postTitle)}`, {
+      cache: 'no-store',
+    })
+      .then((res) => (res.ok ? res.json() : { comments: [] }))
+      .then((data) => {
+        if (active && Array.isArray(data.comments)) {
+          setComments(data.comments);
+        }
+      })
+      .catch(() => {
+        // leave empty if offline
+      });
+    return () => {
+      active = false;
+    };
+  }, [postTitle]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !body.trim()) return;
-    setComments((prev) => [
-      {
-        id: `c-${Date.now()}`,
-        name: name.trim(),
-        time: 'Just now',
-        body: body.trim(),
-      },
-      ...prev,
-    ]);
-    setName('');
-    setEmail('');
-    setBody('');
-    setNotice('Your comment has been published to this discussion.');
+    setSubmitting(true);
+    setNotice('');
+    try {
+      const res = await fetch('/api/customers/comments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          articleTitle: postTitle,
+          author: name,
+          email,
+          content: body,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setNotice(data.error || 'Could not publish comment.');
+        return;
+      }
+      if (data.comment) {
+        setComments((prev) => [data.comment, ...prev]);
+      }
+      setName('');
+      setEmail('');
+      setBody('');
+      setNotice('Your comment has been published to this discussion.');
+    } catch {
+      setNotice('Network error while posting comment. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -182,7 +206,7 @@ export function ArticleComments({ postTitle }: { postTitle: string }) {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. Tunde Balogun"
+              placeholder="Your name"
               required
               className="w-full px-3.5 py-2.5 rounded-lg bg-white border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#E50914]"
             />
@@ -217,8 +241,8 @@ export function ArticleComments({ postTitle }: { postTitle: string }) {
           />
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <button type="submit" className="twd-btn-red px-5 py-2.5 text-xs sm:text-sm">
-            Post Comment
+          <button type="submit" disabled={submitting} className="twd-btn-red px-5 py-2.5 text-xs sm:text-sm disabled:opacity-60">
+            {submitting ? 'Posting...' : 'Post Comment'}
           </button>
           {notice && <span className="text-xs font-medium text-emerald-700">{notice}</span>}
         </div>
@@ -226,15 +250,19 @@ export function ArticleComments({ postTitle }: { postTitle: string }) {
 
       {/* Comment List */}
       <div className="space-y-4">
-        {comments.map((c) => (
-          <div key={c.id} className="bg-white border border-gray-200 rounded-xl p-4">
-            <div className="flex items-center justify-between mb-1.5">
-              <span className="font-display font-bold text-sm text-[#090D18]">{c.name}</span>
-              <span className="text-xs text-gray-500">{c.time}</span>
+        {comments.length === 0 ? (
+          <p className="text-sm text-gray-500">Be the first reader to share a comment on this story.</p>
+        ) : (
+          comments.map((c) => (
+            <div key={c.id} className="bg-white border border-gray-200 rounded-xl p-4">
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="font-display font-bold text-sm text-[#090D18]">{c.author}</span>
+                <span className="text-xs text-gray-500">{c.date}</span>
+              </div>
+              <p className="text-sm text-gray-700 leading-relaxed">{c.content}</p>
             </div>
-            <p className="text-sm text-gray-700 leading-relaxed">{c.body}</p>
-          </div>
-        ))}
+          ))
+        )}
       </div>
     </section>
   );

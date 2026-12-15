@@ -9,13 +9,32 @@ interface NewsletterProps {
 
 export function Newsletter({ compact = false }: NewsletterProps) {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState<'idle' | 'success'>('idle');
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success'>('idle');
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-    setStatus('success');
-    setEmail('');
+    setStatus('submitting');
+    setError(null);
+    try {
+      const res = await fetch('/api/customers/subscribers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || 'Please enter a valid email address.');
+        setStatus('idle');
+        return;
+      }
+      setStatus('success');
+      setEmail('');
+    } catch {
+      setError('Could not subscribe right now. Please try again.');
+      setStatus('idle');
+    }
   };
 
   return (
@@ -65,11 +84,13 @@ export function Newsletter({ compact = false }: NewsletterProps) {
               required
               className="w-full px-3.5 py-2.5 rounded-lg bg-white text-[#090D18] placeholder-gray-400 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-white/80 shadow-inner"
             />
+            {error && <p className="text-[11px] text-amber-200 font-medium">{error}</p>}
             <button
               type="submit"
-              className="w-full py-2.5 rounded-lg bg-[#99070E] hover:bg-[#7F060B] text-white font-display font-bold text-sm transition-colors shadow-sm"
+              disabled={status === 'submitting'}
+              className="w-full py-2.5 rounded-lg bg-[#99070E] hover:bg-[#7F060B] text-white font-display font-bold text-sm transition-colors shadow-sm disabled:opacity-60"
             >
-              Subscribe
+              {status === 'submitting' ? 'Subscribing...' : 'Subscribe'}
             </button>
           </form>
         )}

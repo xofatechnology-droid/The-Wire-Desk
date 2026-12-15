@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "id": "c-1",
+      "articleTitle": "Nigeria Charts New Path for a Brighter Future",
+      "author": "Chinedu Okafor",
+      "content": "Clear and well-structured overview of the legislative roadmap.",
+      "date": "Dec 15, 2025 · 10:42 AM",
+      "status": "Approved"
+    },
+    {
+      "id": "c-2",
+      "articleTitle": "Lagos Targets Smarter, Greener City by 2030",
+      "author": "Amina Bello",
+      "content": "Looking forward to seeing the clean transit lanes expand to the mainland.",
+      "date": "Dec 15, 2025 · 09:30 AM",
+      "status": "Approved"
+    },
+    {
+      "id": "c-3",
+      "articleTitle": "New Health Plan to Improve Access Across Nigeria",
+      "author": "Dr. Kemi Adeyemi",
+      "content": "Primary clinic digitization will make referrals significantly faster.",
+      "date": "Dec 15, 2025 · 08:12 AM",
+      "status": "Pending"
+    }
+  ],
+  "subscribers": [
+    {
+      "id": "sub-1",
+      "email": "editorial.reader@example.com",
+      "subscribedAt": "Dec 15, 2025",
+      "status": "Active"
+    },
+    {
+      "id": "sub-2",
+      "email": "lagos.briefing@example.com",
+      "subscribedAt": "Dec 14, 2025",
+      "status": "Active"
+    },
+    {
+      "id": "sub-3",
+      "email": "markets.desk@example.com",
+      "subscribedAt": "Dec 13, 2025",
+      "status": "Active"
+    },
+    {
+      "id": "sub-4",
+      "email": "abuja.policy@example.com",
+      "subscribedAt": "Dec 12, 2025",
+      "status": "Active"
+    }
+  ],
+  "inquiries": []
+}

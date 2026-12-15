@@ -5,16 +5,30 @@ import { useState } from 'react';
 import { ArrowUp, Mail, MapPin, Phone, CheckCircle2 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { CATEGORIES } from '@/lib/data';
+import { SITE_INFO } from '@/lib/site-info';
 
 export function Footer() {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail('');
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/customers/subscribers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email }),
+      });
+      if (res.ok) {
+        setSubscribed(true);
+        setEmail('');
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const scrollToTop = () => {
@@ -29,8 +43,7 @@ export function Footer() {
           <div className="lg:col-span-4 lg:pr-6 lg:border-r lg:border-white/10">
             <BrandLogo variant="dark" />
             <p className="text-xs sm:text-sm text-gray-400 leading-relaxed mt-3.5 max-w-sm">
-              Independent digital journalism delivering verified context, sharp economic reporting,
-              and global coverage from Lagos, Abuja, and international bureaus.
+              {SITE_INFO.brand.description}
             </p>
 
             {/* Footer Newsletter */}
@@ -41,7 +54,7 @@ export function Footer() {
               {subscribed ? (
                 <div className="flex items-center gap-2 text-emerald-400 text-xs font-medium py-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Thank you! You are subscribed to The-Wire-Desk Daily Briefing.</span>
+                  <span>Thank you! You are subscribed to {SITE_INFO.brand.siteTitle} Daily Briefing.</span>
                 </div>
               ) : (
                 <div className="flex gap-2">
@@ -56,9 +69,10 @@ export function Footer() {
                   />
                   <button
                     type="submit"
-                    className="px-3.5 py-2 rounded-lg bg-[#E50914] hover:bg-[#B70C10] text-white font-display font-bold text-xs transition-colors whitespace-nowrap"
+                    disabled={submitting}
+                    className="px-3.5 py-2 rounded-lg bg-[#E50914] hover:bg-[#B70C10] text-white font-display font-bold text-xs transition-colors whitespace-nowrap disabled:opacity-60"
                   >
-                    Subscribe
+                    {submitting ? 'Saving...' : 'Subscribe'}
                   </button>
                 </div>
               )}
@@ -164,15 +178,15 @@ export function Footer() {
               <div className="mt-4 space-y-1.5 text-xs text-gray-400">
                 <p className="flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-[#E50914] shrink-0" />
-                  <span>15 Awolowo Road, Ikoyi, Lagos · Abuja Bureau</span>
+                  <span>{SITE_INFO.contact.summaryLocation}</span>
                 </p>
                 <p className="flex items-center gap-2">
                   <Mail className="w-3.5 h-3.5 text-[#E50914] shrink-0" />
-                  <span>newsroom@the-wire-desk.example</span>
+                  <span>{SITE_INFO.contact.email}</span>
                 </p>
                 <p className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 text-[#E50914] shrink-0" />
-                  <span>+234 (0) 800-WIRE-DESK</span>
+                  <span>{SITE_INFO.contact.phone}</span>
                 </p>
               </div>
             </div>
@@ -182,8 +196,8 @@ export function Footer() {
         {/* Bottom Copyright Bar + Back to Top */}
         <div className="mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
           <div>
-            <p>© {new Date().getFullYear()} The-Wire-Desk. All rights reserved.</p>
-            <p className="text-gray-500 mt-0.5">Designed for a better informed world.</p>
+            <p>© {new Date().getFullYear()} {SITE_INFO.brand.siteTitle}. All rights reserved.</p>
+            <p className="text-gray-500 mt-0.5">{SITE_INFO.brand.footerTagline}</p>
           </div>
           <div className="flex items-center gap-4">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">

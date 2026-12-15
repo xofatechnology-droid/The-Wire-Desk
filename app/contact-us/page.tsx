@@ -3,21 +3,48 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ChevronRight, Mail, MapPin, Phone, Clock, CheckCircle2 } from 'lucide-react';
+import { SITE_INFO } from '@/lib/site-info';
 
 export default function ContactUsPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [department, setDepartment] = useState('Newsroom & Tips');
+  const [department, setDepartment] = useState(SITE_INFO.contact.departments[0] ?? 'Newsroom & Tips');
   const [message, setMessage] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
-    setSubmitted(true);
-    setName('');
-    setEmail('');
-    setMessage('');
+    setSubmitting(true);
+    setError(null);
+    try {
+      const res = await fetch('/api/customers/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'contact',
+          name,
+          email,
+          category: department,
+          message,
+        }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setError(data.error || 'Could not submit your message. Please check your details.');
+        return;
+      }
+      setSubmitted(true);
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      setError('Network error while sending message. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -30,7 +57,7 @@ export default function ContactUsPage() {
             <span className="text-white font-semibold">Contact Us</span>
           </nav>
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-white mb-2">
-            Contact The-Wire-Desk
+            Contact {SITE_INFO.brand.siteTitle}
           </h1>
           <p className="text-sm sm:text-base text-gray-300 max-w-2xl">
             Send a story tip, request a correction, or connect with our Lagos and Abuja editorial desks.
@@ -57,7 +84,7 @@ export default function ContactUsPage() {
                     Message Received
                   </h3>
                   <p className="text-sm text-emerald-800 mt-1">
-                    Thank you for contacting The-Wire-Desk. Your note has been routed to the{' '}
+                    Thank you for contacting {SITE_INFO.brand.siteTitle}. Your note has been routed to the{' '}
                     <strong>{department}</strong> desk.
                   </p>
                   <button
@@ -71,6 +98,11 @@ export default function ContactUsPage() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
+                {error && (
+                  <div className="rounded-lg bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs text-red-700 font-medium">
+                    {error}
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="contact-name" className="block text-xs font-semibold text-[#090D18] mb-1">
@@ -112,10 +144,9 @@ export default function ContactUsPage() {
                     onChange={(e) => setDepartment(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-lg border border-gray-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#E50914]"
                   >
-                    <option>Newsroom &amp; Tips</option>
-                    <option>Corrections &amp; Standards</option>
-                    <option>Advertising &amp; Sponsorship</option>
-                    <option>General Reader Support</option>
+                    {SITE_INFO.contact.departments.map((dept) => (
+                      <option key={dept} value={dept}>{dept}</option>
+                    ))}
                   </select>
                 </div>
 
@@ -134,8 +165,8 @@ export default function ContactUsPage() {
                   />
                 </div>
 
-                <button type="submit" className="twd-btn-red px-6 py-3 text-sm">
-                  Submit Message
+                <button type="submit" disabled={submitting} className="twd-btn-red px-6 py-3 text-sm disabled:opacity-60">
+                  {submitting ? 'Sending...' : 'Submit Message'}
                 </button>
               </form>
             )}
@@ -148,31 +179,26 @@ export default function ContactUsPage() {
                 Newsroom Bureaus
               </h2>
               <div className="space-y-3 text-sm text-gray-600">
-                <p className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#E50914] shrink-0 mt-1" />
-                  <span>
-                    <strong className="text-[#090D18] block">Lagos Headquarters</strong>
-                    15 Awolowo Road, Ikoyi, Lagos, Nigeria
-                  </span>
-                </p>
-                <p className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-[#E50914] shrink-0 mt-1" />
-                  <span>
-                    <strong className="text-[#090D18] block">Abuja Bureau</strong>
-                    Plot 42 Diplomatic Drive, Central Business District, Abuja
-                  </span>
-                </p>
+                {SITE_INFO.contact.bureaus.map((bureau) => (
+                  <p key={bureau.name} className="flex items-start gap-3">
+                    <MapPin className="w-4 h-4 text-[#E50914] shrink-0 mt-1" />
+                    <span>
+                      <strong className="text-[#090D18] block">{bureau.name}</strong>
+                      {bureau.address}
+                    </span>
+                  </p>
+                ))}
                 <p className="flex items-center gap-3">
                   <Phone className="w-4 h-4 text-[#E50914] shrink-0" />
-                  <span>+234 (0) 800-WIRE-DESK</span>
+                  <span>{SITE_INFO.contact.phone}</span>
                 </p>
                 <p className="flex items-center gap-3">
                   <Mail className="w-4 h-4 text-[#E50914] shrink-0" />
-                  <span>newsroom@the-wire-desk.example</span>
+                  <span>{SITE_INFO.contact.email}</span>
                 </p>
                 <p className="flex items-center gap-3">
                   <Clock className="w-4 h-4 text-[#E50914] shrink-0" />
-                  <span>Editorial Desk: Monday – Sunday, 06:00 – 23:00 WAT</span>
+                  <span>{SITE_INFO.contact.deskHours}</span>
                 </p>
               </div>
             </div>

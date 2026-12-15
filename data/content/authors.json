@@ -1,0 +1,80 @@
+[
+  {
+    "id": "1",
+    "slug": "chinonso-adebayo",
+    "name": "Chinonso Adebayo",
+    "role": "Senior Political Correspondent",
+    "beat": "Politics & Public Policy",
+    "location": "Abuja Bureau",
+    "avatarColor": "#E50914",
+    "initials": "CA",
+    "bio": "Chinonso Adebayo covers the Nigerian Presidency, National Assembly legislation, and federal public policy from The-Wire-Desk Abuja bureau.",
+    "email": "c.adebayo@the-wire-desk.example",
+    "twitter": "@cadebayo_twd"
+  },
+  {
+    "id": "2",
+    "slug": "fatima-ibrahim",
+    "name": "Fatima Ibrahim",
+    "role": "Business & Economy Editor",
+    "beat": "Macroeconomics & Markets",
+    "location": "Lagos Bureau",
+    "avatarColor": "#155EEF",
+    "initials": "FI",
+    "bio": "Fatima Ibrahim leads economic analysis, central bank coverage, and corporate reporting with over a decade on West African financial desks.",
+    "email": "f.ibrahim@the-wire-desk.example",
+    "twitter": "@fibrahim_twd"
+  },
+  {
+    "id": "3",
+    "slug": "segun-oke",
+    "name": "Segun Oke",
+    "role": "Technology & Innovation Editor",
+    "beat": "AI, Smart Cities & Telecoms",
+    "location": "Lagos Bureau",
+    "avatarColor": "#6D28D9",
+    "initials": "SO",
+    "bio": "Segun Oke reports on artificial intelligence adoption, digital public infrastructure, and emerging technology ecosystems across Africa.",
+    "email": "s.oke@the-wire-desk.example",
+    "twitter": "@soke_twd"
+  },
+  {
+    "id": "4",
+    "slug": "adaeze-nwosu",
+    "name": "Adaeze Nwosu",
+    "role": "Health & Science Correspondent",
+    "beat": "Healthcare Systems & Policy",
+    "location": "Lagos Bureau",
+    "avatarColor": "#E11D48",
+    "initials": "AN",
+    "bio": "Adaeze Nwosu investigates primary healthcare delivery, health insurance reform, and digital medical records across Nigeria.",
+    "email": "a.nwosu@the-wire-desk.example",
+    "twitter": "@anwosu_twd"
+  },
+  {
+    "id": "5",
+    "slug": "emeka-obi",
+    "name": "Emeka Obi",
+    "role": "Chief Sports Editor",
+    "beat": "Football & Continental Athletics",
+    "location": "Lagos Bureau",
+    "avatarColor": "#15803D",
+    "initials": "EO",
+    "bio": "Emeka Obi tracks the Super Eagles, CAF tournaments, and youth football academies from training camps to international qualifiers.",
+    "email": "e.obi@the-wire-desk.example",
+    "twitter": "@eobi_twd"
+  },
+  {
+    "id": "6",
+    "slug": "tolu-adeyemi",
+    "name": "Tolu Adeyemi",
+    "role": "World, Culture & Lifestyle Editor",
+    "beat": "Global Affairs & Creative Industries",
+    "location": "Lagos & London",
+    "avatarColor": "#EA580C",
+    "initials": "TA",
+    "bio": "Tolu Adeyemi edits international dispatches, African creative economy coverage, and urban lifestyle features for The-Wire-Desk.",
+    "email": "t.adeyemi@the-wire-desk.example",
+    "twitter": "@tadeyemi_twd"
+  }
+]

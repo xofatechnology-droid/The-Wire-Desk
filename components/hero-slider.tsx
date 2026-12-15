@@ -90,7 +90,7 @@ export function HeroSlider() {
                       alt={slide.title}
                       priority={idx === 0}
                       fallbackTitle={slide.title}
-                      className="w-full h-full object-cover object-center"
+                      className="w-full h-full object-cover object-[center_20%]"
                     />
                   </div>
 

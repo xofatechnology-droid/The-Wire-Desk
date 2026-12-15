@@ -174,6 +174,7 @@ export function CrudAuthGate() {
     return (
       <CrudDashboard
         authUser={user}
+        authToken={token}
         verifySession={verifyServerSession}
         onSignOut={handleSignOut}
       />

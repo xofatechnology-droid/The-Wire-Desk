@@ -82,11 +82,12 @@ interface CrudDashboardProps {
     name: string;
     role: string;
   };
+  authToken?: string;
   verifySession?: () => Promise<boolean>;
   onSignOut?: () => void;
 }
 
-export function CrudDashboard({ authUser, verifySession, onSignOut }: CrudDashboardProps = {}) {
+export function CrudDashboard({ authUser, authToken, verifySession, onSignOut }: CrudDashboardProps = {}) {
   const { brand, updateBrand, resetBrand } = useBrandSettings();
 
   const [activeTab, setActiveTab] = useState<SidebarTab>('articles');
@@ -117,7 +118,7 @@ export function CrudDashboard({ authUser, verifySession, onSignOut }: CrudDashbo
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Hydrate persisted CMS state from localStorage
+  // Hydrate persisted CMS content state and load isolated customer data from server APIs
   useEffect(() => {
     setArticles(loadStoredArticles());
     try {
@@ -125,14 +126,34 @@ export function CrudDashboard({ authUser, verifySession, onSignOut }: CrudDashbo
       if (storedCats) setCategories(JSON.parse(storedCats));
       const storedLogs = localStorage.getItem(AUDIT_STORAGE_KEY);
       if (storedLogs) setAuditLogs(JSON.parse(storedLogs));
-      const storedComments = localStorage.getItem(COMMENTS_STORAGE_KEY);
-      if (storedComments) setComments(JSON.parse(storedComments));
-      const storedSubs = localStorage.getItem(SUBSCRIBERS_STORAGE_KEY);
-      if (storedSubs) setSubscribers(JSON.parse(storedSubs));
     } catch {
       // keep defaults
     }
-  }, []);
+
+    if (!authToken) return;
+    let active = true;
+    const headers = { Authorization: `Bearer ${authToken}` };
+    Promise.all([
+      fetch('/api/customers/comments?scope=admin', { headers, cache: 'no-store' }).then((r) =>
+        r.ok ? r.json() : null
+      ),
+      fetch('/api/customers/subscribers', { headers, cache: 'no-store' }).then((r) =>
+        r.ok ? r.json() : null
+      ),
+    ])
+      .then(([commentsData, subsData]) => {
+        if (!active) return;
+        if (commentsData?.comments) setComments(commentsData.comments);
+        if (subsData?.subscribers) setSubscribers(subsData.subscribers);
+      })
+      .catch(() => {
+        // retain initial fallback if unreachable
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [authToken]);
 
   const pushToast = (msg: string) => {
     setToastMessage(msg);
@@ -964,30 +985,31 @@ export function CrudDashboard({ authUser, verifySession, onSignOut }: CrudDashbo
                     pushToast('Category removed');
                   }}
                   onToggleCommentStatus={(id) => {
-                    setComments((prev) => {
-                      const next = prev.map((c) =>
-                        c.id === id
-                          ? { ...c, status: c.status === 'Approved' ? ('Pending' as const) : ('Approved' as const) }
-                          : c
-                      );
-                      try {
-                        localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(next));
-                      } catch {
-                        // ignore
-                      }
-                      return next;
-                    });
+                    const target = comments.find((c) => c.id === id);
+                    if (!target) return;
+                    const nextStatus = target.status === 'Approved' ? ('Pending' as const) : ('Approved' as const);
+                    setComments((prev) =>
+                      prev.map((c) => (c.id === id ? { ...c, status: nextStatus } : c))
+                    );
+                    if (authToken) {
+                      fetch('/api/customers/comments', {
+                        method: 'PATCH',
+                        headers: {
+                          'Content-Type': 'application/json',
+                          Authorization: `Bearer ${authToken}`,
+                        },
+                        body: JSON.stringify({ id, status: nextStatus }),
+                      }).catch(() => {});
+                    }
                   }}
                   onDeleteComment={(id) => {
-                    setComments((prev) => {
-                      const next = prev.filter((c) => c.id !== id);
-                      try {
-                        localStorage.setItem(COMMENTS_STORAGE_KEY, JSON.stringify(next));
-                      } catch {
-                        // ignore
-                      }
-                      return next;
-                    });
+                    setComments((prev) => prev.filter((c) => c.id !== id));
+                    if (authToken) {
+                      fetch(`/api/customers/comments?id=${encodeURIComponent(id)}`, {
+                        method: 'DELETE',
+                        headers: { Authorization: `Bearer ${authToken}` },
+                      }).catch(() => {});
+                    }
                     pushToast('Comment deleted');
                   }}
                   onAddSubscriber={(email) => {
@@ -1001,27 +1023,35 @@ export function CrudDashboard({ authUser, verifySession, onSignOut }: CrudDashbo
                       }),
                       status: 'Active',
                     };
-                    setSubscribers((prev) => {
-                      const next = [entry, ...prev];
-                      try {
-                        localStorage.setItem(SUBSCRIBERS_STORAGE_KEY, JSON.stringify(next));
-                      } catch {
-                        // ignore
-                      }
-                      return next;
-                    });
+                    setSubscribers((prev) => [entry, ...prev]);
+                    fetch('/api/customers/subscribers', {
+                      method: 'POST',
+                      headers: { 'Content-Type': 'application/json' },
+                      body: JSON.stringify({ email }),
+                    })
+                      .then(() => {
+                        if (!authToken) return;
+                        return fetch('/api/customers/subscribers', {
+                          headers: { Authorization: `Bearer ${authToken}` },
+                          cache: 'no-store',
+                        })
+                          .then((r) => (r.ok ? r.json() : null))
+                          .then((d) => {
+                            if (d?.subscribers) setSubscribers(d.subscribers);
+                          });
+                      })
+                      .catch(() => {});
                     pushToast(`Added ${email} to newsletter`);
                   }}
                   onDeleteSubscriber={(id) => {
-                    setSubscribers((prev) => {
-                      const next = prev.filter((s) => s.id !== id);
-                      try {
-                        localStorage.setItem(SUBSCRIBERS_STORAGE_KEY, JSON.stringify(next));
-                      } catch {
-                        // ignore
-                      }
-                      return next;
-                    });
+                    setSubscribers((prev) => prev.filter((s) => s.id !== id));
+                    if (authToken) {
+                      fetch(`/api/customers/subscribers?id=${encodeURIComponent(id)}`, {
+                        method: 'DELETE',
+                        headers: { Authorization: `Bearer ${authToken}` },
+                      }).catch(() => {});
+                    }
+                    pushToast('Subscriber removed');
                   }}
                   onUpdateBrand={handleSaveBrand}
                   onResetAllData={() => {

@@ -1,0 +1,117 @@
+{
+  "brand": {
+    "siteTitle": "The-Wire-Desk",
+    "tagline": "Real News. Clearer View.",
+    "description": "Independent digital journalism delivering verified context, sharp economic reporting, and global coverage from Lagos, Abuja, and international bureaus.",
+    "footerTagline": "Designed for a better informed world.",
+    "logoDataUrl": null,
+    "faviconDataUrl": null,
+    "primaryColor": "#E30613",
+    "secondaryColor": "#111827",
+    "showTicker": true,
+    "compactCards": false,
+    "borderRadius": "rounded"
+  },
+  "colors": {
+    "primary": "#E50914",
+    "primaryDark": "#B70C10",
+    "navy": "#111827",
+    "black": "#090D18",
+    "white": "#FFFFFF",
+    "lightGrey": "#F3F4F6",
+    "accent": "#155EEF",
+    "accentDark": "#0E47C9",
+    "textPrimary": "#090D18",
+    "textSecondary": "#374151",
+    "textMuted": "#6B7280",
+    "border": "#E5E7EB"
+  },
+  "contact": {
+    "email": "newsroom@the-wire-desk.example",
+    "phone": "+234 (0) 800-WIRE-DESK",
+    "deskHours": "Editorial Desk: Monday – Sunday, 06:00 – 23:00 WAT",
+    "summaryLocation": "15 Awolowo Road, Ikoyi, Lagos · Abuja Bureau",
+    "bureaus": [
+      {
+        "name": "Lagos Headquarters",
+        "address": "15 Awolowo Road, Ikoyi, Lagos, Nigeria"
+      },
+      {
+        "name": "Abuja Bureau",
+        "address": "Plot 42 Diplomatic Drive, Central Business District, Abuja"
+      }
+    ],
+    "departments": [
+      "Newsroom & Tips",
+      "Corrections & Standards",
+      "Advertising & Sponsorship",
+      "General Reader Support"
+    ]
+  },
+  "social": {
+    "youtube": "https://youtube.com",
+    "facebook": "https://facebook.com",
+    "x": "https://x.com",
+    "instagram": "https://instagram.com",
+    "linkedin": "https://linkedin.com"
+  },
+  "about": {
+    "headline": "Independent Digital Journalism Built for Clarity and Trust",
+    "lead": "The-Wire-Desk is a modern Nigerian and international news platform dedicated to accurate, context-rich coverage of politics, business, technology, health, world affairs, sports, entertainment, and contemporary living.",
+    "pillars": [
+      {
+        "icon": "shield",
+        "title": "Verification First",
+        "body": "Every dispatch is checked against primary documents, on-the-record interviews, and transparent editorial review."
+      },
+      {
+        "icon": "eye",
+        "title": "Clearer Context",
+        "body": "We go beyond surface headlines to explain how national policies, markets, and technology affect everyday households."
+      },
+      {
+        "icon": "globe",
+        "title": "Local Roots, Global Reach",
+        "body": "Anchored in Lagos and Abuja with international contributors connecting West African developments to global affairs."
+      },
+      {
+        "icon": "users",
+        "title": "Public Accountability",
+        "body": "Our newsroom operates under public editorial and corrections standards accessible to every reader."
+      }
+    ]
+  },
+  "advertise": {
+    "headline": "Connect Your Brand with Engaged Decision-Makers",
+    "lead": "Partner with The-Wire-Desk across high-impact homepage placements, category sponsorships, branded editorial spotlights, and daily newsletter briefings.",
+    "placements": [
+      {
+        "icon": "monitor",
+        "title": "Header Promo Banner",
+        "desc": "High-visibility animated horizontal showcase positioned beside The-Wire-Desk masthead across all pages."
+      },
+      {
+        "icon": "chart",
+        "title": "Section Sponsorships",
+        "desc": "Own category alignment across Business, Technology, Sports, Health, or Lifestyle desks."
+      },
+      {
+        "icon": "mail",
+        "title": "Newsletter Briefings",
+        "desc": "Dedicated sponsor slots inside our daily morning and evening subscriber digests."
+      },
+      {
+        "icon": "megaphone",
+        "title": "Branded Special Reports",
+        "desc": "Clearly labeled sponsored features and executive roundtables produced to strict disclosure standards."
+      }
+    ],
+    "formats": [
+      "Homepage Leaderboard & Promo Banner",
+      "Category Desk Sponsorship",
+      "Daily Newsletter Sponsorship",
+      "Custom Multi-Channel Package"
+    ]
+  },
+  "editorialNotice": "<p class=\"text-sm text-gray-500 border-t border-gray-200 pt-4 mt-8\"><strong>Demonstration Article Notice:</strong> This article is sample editorial demonstration content created for The-Wire-Desk platform showcase and does not represent verified real-world news reporting.</p>"
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "slug": "politics",
+    "name": "Politics",
+    "description": "Coverage of Nigerian governance, National Assembly legislation, policy debates, and public institutions.",
+    "color": "#E50914",
+    "subtopics": ["Presidency", "National Assembly", "Governance", "Policy & Reforms"]
+  },
+  {
+    "slug": "business",
+    "name": "Business",
+    "description": "Economic indicators, banking, capital markets, energy infrastructure, and corporate developments across Nigeria.",
+    "color": "#155EEF",
+    "subtopics": ["Economy", "Markets & Naira", "Oil & Energy", "Startups & SMEs"]
+  },
+  {
+    "slug": "technology",
+    "name": "Technology",
+    "shortName": "Tech",
+    "description": "Artificial intelligence, digital infrastructure, telecommunications, smart cities, and African innovation.",
+    "color": "#6D28D9",
+    "subtopics": ["Artificial Intelligence", "Smart Cities", "Fintech", "Telecoms & 5G"]
+  },
+  {
+    "slug": "health",
+    "name": "Health",
+    "description": "Public healthcare access, medical research, hospital systems, maternal care, and wellness policy.",
+    "color": "#E11D48",
+    "subtopics": ["Public Health", "Healthcare Policy", "Wellness", "Medical Tech"]
+  },
+  {
+    "slug": "world",
+    "name": "World",
+    "description": "International diplomacy, West African regional affairs, global summits, and cross-border cooperation.",
+    "color": "#16A34A",
+    "subtopics": ["Africa & ECOWAS", "Global Diplomacy", "International Trade", "Climate"]
+  },
+  {
+    "slug": "sports",
+    "name": "Sports",
+    "description": "Super Eagles updates, Africa Cup of Nations, World Cup qualifiers, athletics, and domestic leagues.",
+    "color": "#15803D",
+    "subtopics": ["Super Eagles", "AFCON", "World Cup", "NPFL & Athletics"]
+  },
+  {
+    "slug": "entertainment",
+    "name": "Entertainment",
+    "description": "Nollywood, Afrobeats, family entertainment, creative industries, festivals, and cultural spotlights.",
+    "color": "#EA580C",
+    "subtopics": ["Afrobeats & Music", "Film & TV", "Culture", "Creative Economy"]
+  },
+  {
+    "slug": "lifestyle",
+    "name": "Lifestyle",
+    "description": "Urban architecture, modern living, coastal design, travel, culinary culture, and personal wellbeing.",
+    "color": "#4F46E5",
+    "subtopics": ["Urban Living", "Design & Homes", "Travel", "Food & Wellbeing"]
+  }
+]

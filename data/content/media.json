@@ -1,0 +1,16 @@
+[
+  { "id": "m1", "name": "human-nigeria-reporter.jpg", "url": "/images/generated/human-nigeria-reporter.jpg", "category": "Top Stories", "dimensions": "1600×900" },
+  { "id": "m2", "name": "hero-lagos-smart-city.jpg", "url": "/images/generated/hero-lagos-smart-city.jpg", "category": "Top Stories", "dimensions": "1600×900" },
+  { "id": "m3", "name": "human-business-growth.jpg", "url": "/images/generated/human-business-growth.jpg", "category": "Business", "dimensions": "1600×900" },
+  { "id": "m4", "name": "human-tech-ai.jpg", "url": "/images/generated/human-tech-ai.jpg", "category": "Tech", "dimensions": "1600×900" },
+  { "id": "m5", "name": "hero-world-summit.jpg", "url": "/images/generated/hero-world-summit.jpg", "category": "World", "dimensions": "1600×900" },
+  { "id": "m6", "name": "human-sports-eagles.jpg", "url": "/images/generated/human-sports-eagles.jpg", "category": "Sports", "dimensions": "1600×900" },
+  { "id": "m7", "name": "top-tinubu.jpg", "url": "/images/top-tinubu.jpg", "category": "Politics", "dimensions": "1200×800" },
+  { "id": "m8", "name": "hero-lagos.jpg", "url": "/images/hero-lagos.jpg", "category": "Business", "dimensions": "1200×800" },
+  { "id": "m9", "name": "latest-eagles.png", "url": "/images/latest-eagles.png", "category": "Sports", "dimensions": "800×600" },
+  { "id": "m10", "name": "health-clinic.jpg", "url": "/images/health-clinic.jpg", "category": "Health", "dimensions": "1200×800" },
+  { "id": "m11", "name": "top-economy.jpg", "url": "/images/top-economy.jpg", "category": "Business", "dimensions": "1200×800" },
+  { "id": "m12", "name": "top-education.jpg", "url": "/images/top-education.jpg", "category": "Politics", "dimensions": "1200×800" },
+  { "id": "m13", "name": "world-unity.jpg", "url": "/images/world-unity.jpg", "category": "World", "dimensions": "1200×800" },
+  { "id": "m14", "name": "human-entertainment-kids.jpg", "url": "/images/generated/human-entertainment-kids.jpg", "category": "Entertainment", "dimensions": "1600×900" }
+]

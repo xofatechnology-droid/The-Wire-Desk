@@ -2,10 +2,18 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ChevronRight, Globe2, ShieldCheck, Eye, Users } from 'lucide-react';
 import { AUTHORS } from '@/lib/data';
+import { SITE_INFO } from '@/lib/site-info';
+
+const PILLAR_ICONS = {
+  shield: ShieldCheck,
+  eye: Eye,
+  globe: Globe2,
+  users: Users,
+} as const;
 
 export const metadata: Metadata = {
   title: 'About Us',
-  description: 'Learn about The-Wire-Desk newsroom mission, editorial independence, and reporting bureaus.',
+  description: `Learn about ${SITE_INFO.brand.siteTitle} newsroom mission, editorial independence, and reporting bureaus.`,
 };
 
 export default function AboutUsPage() {
@@ -19,15 +27,13 @@ export default function AboutUsPage() {
             <span className="text-white font-semibold">About Us</span>
           </nav>
           <p className="font-mono text-xs uppercase tracking-widest text-[#FACC15] mb-2">
-            Real News. Clearer View.
+            {SITE_INFO.brand.tagline}
           </p>
           <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-white max-w-3xl mb-4">
-            Independent Digital Journalism Built for Clarity and Trust
+            {SITE_INFO.about.headline}
           </h1>
           <p className="text-sm sm:text-lg text-white/85 max-w-2xl leading-relaxed">
-            The-Wire-Desk is a modern Nigerian and international news platform dedicated to
-            accurate, context-rich coverage of politics, business, technology, health, world affairs,
-            sports, entertainment, and contemporary living.
+            {SITE_INFO.about.lead}
           </p>
         </div>
       </section>
@@ -35,34 +41,16 @@ export default function AboutUsPage() {
       <div className="twd-container pt-10 space-y-10">
         {/* Core Newsroom Pillars */}
         <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {[
-            {
-              icon: ShieldCheck,
-              title: 'Verification First',
-              body: 'Every dispatch is checked against primary documents, on-the-record interviews, and transparent editorial review.',
-            },
-            {
-              icon: Eye,
-              title: 'Clearer Context',
-              body: 'We go beyond surface headlines to explain how national policies, markets, and technology affect everyday households.',
-            },
-            {
-              icon: Globe2,
-              title: 'Local Roots, Global Reach',
-              body: 'Anchored in Lagos and Abuja with international contributors connecting West African developments to global affairs.',
-            },
-            {
-              icon: Users,
-              title: 'Public Accountability',
-              body: 'Our newsroom operates under public editorial and corrections standards accessible to every reader.',
-            },
-          ].map(({ icon: Icon, title, body }) => (
-            <div key={title} className="twd-card p-6">
-              <Icon className="w-7 h-7 text-[#E50914] mb-3" aria-hidden="true" />
-              <h2 className="font-display font-extrabold text-lg text-[#090D18] mb-2">{title}</h2>
-              <p className="text-sm text-gray-600 leading-relaxed">{body}</p>
-            </div>
-          ))}
+          {SITE_INFO.about.pillars.map(({ icon, title, body }) => {
+            const Icon = PILLAR_ICONS[icon];
+            return (
+              <div key={title} className="twd-card p-6">
+                <Icon className="w-7 h-7 text-[#E50914] mb-3" aria-hidden="true" />
+                <h2 className="font-display font-extrabold text-lg text-[#090D18] mb-2">{title}</h2>
+                <p className="text-sm text-gray-600 leading-relaxed">{body}</p>
+              </div>
+            );
+          })}
         </section>
 
         {/* Newsroom Team */}
