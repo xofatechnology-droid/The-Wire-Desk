@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useTransition } from 'react';
+import Link from 'next/link';
 import { signIn } from '@/lib/actions';
 
 export default function AdminLoginPage() {
@@ -21,10 +22,18 @@ export default function AdminLoginPage() {
         <span className="eyebrow">Newsroom</span>
         <h1 className="font-display font-bold text-2xl mt-2 mb-6">Staff Sign In</h1>
         {!process.env.NEXT_PUBLIC_SUPABASE_URL && (
-          <p className="text-sm bg-paperdim border border-rule p-3 mb-5">
-            <strong>Demo preview.</strong> The admin panel needs a Supabase project. Add your keys to{' '}
-            <code>.env.local</code> (see README) to sign in and publish.
-          </p>
+          <div className="text-sm bg-paperdim border border-rule p-3 mb-5 space-y-2">
+            <p>
+              <strong>Supabase is not configured.</strong> Add Supabase keys to{' '}
+              <code>.env.local</code> for database-backed admin login, or use the built-in authenticated CMS dashboard:
+            </p>
+            <Link
+              href="/crud"
+              className="inline-block bg-wire text-paper px-3 py-1.5 text-xs font-semibold uppercase tracking-wide hover:bg-wiredark transition-colors"
+            >
+              Open Authenticated CMS (/crud) →
+            </Link>
+          </div>
         )}
         <form action={onSubmit} className="space-y-4">
           <div>

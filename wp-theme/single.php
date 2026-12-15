@@ -113,12 +113,12 @@ while ( have_posts() ) : the_post();
 						foreach ( $related as $post ) : setup_postdata( $post );
 							$related_thumb = twd_get_featured_image( $post->ID, 'twd-story' );
 						?>
-							<div class="related-card" style="cursor:pointer;" onclick="location.href='<?php the_permalink(); ?>'">
+							<a class="related-card" href="<?php echo esc_url( get_permalink() ); ?>">
 								<div class="related-thumb">
 									<img src="<?php echo esc_url( $related_thumb ); ?>" alt="<?php the_title_attribute(); ?>" loading="lazy">
 								</div>
 								<h4 class="related-headline"><?php the_title(); ?></h4>
-							</div>
+							</a>
 						<?php endforeach; wp_reset_postdata(); ?>
 					</div>
 				</div>
@@ -170,7 +170,7 @@ while ( have_posts() ) : the_post();
 								<li class="trending-item">
 									<span class="trending-number"><?php echo esc_html( $trend_index ); ?></span>
 									<div class="trending-info">
-										<h4 class="trending-headline"><?php the_title(); ?></h4>
+										<h4 class="trending-headline"><a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></h4>
 										<span class="trending-time"><?php echo esc_html( twd_time_ago() ); ?></span>
 									</div>
 								</li>

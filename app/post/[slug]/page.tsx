@@ -16,6 +16,10 @@ import {
   getPrevNextPosts,
   formatShortDate,
 } from '@/lib/data';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
+import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import { MediaImage } from '@/components/MediaImage';
 import { NewsSidebar } from '@/components/NewsSidebar';
 import {
@@ -23,6 +27,11 @@ import {
   ArticleShareButtons,
   ArticleComments,
 } from '@/components/ArticleInteractive';
+
+const ARTICLE_SANITIZE_SCHEMA = {
+  ...defaultSchema,
+  tagNames: (defaultSchema.tagNames || []).filter((t) => !['iframe', 'script', 'style', 'object', 'embed'].includes(t)),
+};
 
 export async function generateMetadata({
   params,
@@ -75,7 +84,9 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       <ReadingProgressBar />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
+        }}
       />
 
       {/* Breadcrumb Bar */}
@@ -183,11 +194,15 @@ export default function PostPage({ params }: { params: { slug: string } }) {
               )}
             </figure>
 
-            {/* Article Prose */}
-            <div
-              className="twd-article-prose max-w-[68ch]"
-              dangerouslySetInnerHTML={{ __html: post.content }}
-            />
+            {/* Article Prose (sanitized HTML/Markdown rendering) */}
+            <div className="twd-article-prose max-w-[68ch]">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                rehypePlugins={[rehypeRaw, [rehypeSanitize, ARTICLE_SANITIZE_SCHEMA]]}
+              >
+                {post.content}
+              </ReactMarkdown>
+            </div>
 
             {/* Topic Tags */}
             {post.tags.length > 0 && (

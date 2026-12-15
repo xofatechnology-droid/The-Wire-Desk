@@ -171,19 +171,29 @@ export async function getRelatedPosts(post: Post, limit = 4): Promise<Post[]> {
 }
 
 export async function searchPosts(query: string): Promise<Post[]> {
+  const cleaned = query.trim().slice(0, 120);
+  if (!cleaned) return [];
+
   if (isDemoMode) {
-    const q = query.toLowerCase();
+    const q = cleaned.toLowerCase();
     return demo
       .posts()
       .filter((p) => [p.title, p.excerpt ?? '', p.content].some((f) => f.toLowerCase().includes(q)))
       .slice(0, 30);
   }
+
+  // Strip PostgREST filter delimiters so user input cannot inject extra filter clauses
+  const safeFilterTerm = cleaned.replace(/[(),%*\\]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!safeFilterTerm) return [];
+
   const supabase = createClient();
   const { data } = await supabase
     .from('posts')
     .select(POST_SELECT)
     .eq('status', 'published')
-    .or(`title.ilike.%${query}%,excerpt.ilike.%${query}%,content.ilike.%${query}%`)
+    .or(
+      `title.ilike.%${safeFilterTerm}%,excerpt.ilike.%${safeFilterTerm}%,content.ilike.%${safeFilterTerm}%`
+    )
     .order('published_at', { ascending: false })
     .limit(30);
   return (data ?? []).map(flattenTags);

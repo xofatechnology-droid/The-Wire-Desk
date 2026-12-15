@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { CrudDashboard } from '@/components/crud/CrudDashboard';
+import { CrudAuthGate } from '@/components/crud/CrudAuthGate';
 
 export const metadata: Metadata = {
   title: 'Articles & Brand Settings — The-Wire-Desk CMS',
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function CrudPage() {
-  return <CrudDashboard />;
+  return <CrudAuthGate />;
 }

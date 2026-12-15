@@ -275,17 +275,17 @@ if ( ! function_exists( 'twd_breadcrumbs' ) ) {
 			if ( $category ) {
 				$output .= '<a href="' . esc_url( get_category_link( $category[0]->term_id ) ) . '">' . esc_html( $category[0]->name ) . '</a>' . $sep;
 			}
-			$output .= '<span class="breadcrumb-current">' . get_the_title() . '</span>';
+			$output .= '<span class="breadcrumb-current">' . esc_html( get_the_title() ) . '</span>';
 		} elseif ( is_category() ) {
-			$output .= '<span class="breadcrumb-current">' . single_cat_title( '', false ) . '</span>';
+			$output .= '<span class="breadcrumb-current">' . esc_html( single_cat_title( '', false ) ) . '</span>';
 		} elseif ( is_page() ) {
-			$output .= '<span class="breadcrumb-current">' . get_the_title() . '</span>';
+			$output .= '<span class="breadcrumb-current">' . esc_html( get_the_title() ) . '</span>';
 		} elseif ( is_archive() ) {
-			$output .= '<span class="breadcrumb-current">' . post_type_archive_title( '', false ) . '</span>';
+			$output .= '<span class="breadcrumb-current">' . esc_html( post_type_archive_title( '', false ) ) . '</span>';
 		} elseif ( is_search() ) {
-			$output .= '<span class="breadcrumb-current">' . __( 'Search Results', 'twd' ) . '</span>';
+			$output .= '<span class="breadcrumb-current">' . esc_html__( 'Search Results', 'twd' ) . '</span>';
 		} elseif ( is_404() ) {
-			$output .= '<span class="breadcrumb-current">' . __( '404 Not Found', 'twd' ) . '</span>';
+			$output .= '<span class="breadcrumb-current">' . esc_html__( '404 Not Found', 'twd' ) . '</span>';
 		}
 
 		$output .= '</div></nav>';
@@ -321,7 +321,7 @@ function twd_json_ld_schema() {
 				),
 			),
 		);
-		echo '<script type="application/ld+json">' . wp_json_encode( $schema ) . '</script>';
+		echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';
 	}
 }
 

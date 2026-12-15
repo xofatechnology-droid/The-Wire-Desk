@@ -15,7 +15,9 @@ export function formatDate(dateStr: string | null | undefined): string {
 
 export function timeAgo(dateStr: string | null | undefined): string {
   if (!dateStr) return '';
-  const seconds = Math.floor((Date.now() - new Date(dateStr).getTime()) / 1000);
+  const ts = new Date(dateStr).getTime();
+  if (Number.isNaN(ts)) return '';
+  const seconds = Math.max(0, Math.floor((Date.now() - ts) / 1000));
   const units: [number, string][] = [
     [60, 'second'],
     [60, 'minute'],
@@ -49,13 +51,31 @@ export function excerptFromMarkdown(markdown: string, length = 160): string {
   return plain.length > length ? plain.slice(0, length).trim() + '…' : plain;
 }
 
+export function sanitizeSafeUrl(raw: string | null | undefined): string | null {
+  if (!raw || typeof raw !== 'string') return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export function extractYouTubeId(url: string): string | null {
   if (!url) return null;
   const patterns = [
-    /(?:youtube\.com\/watch\?v=)([^&\s]+)/,
-    /(?:youtu\.be\/)([^?&\s]+)/,
-    /(?:youtube\.com\/embed\/)([^?&\s]+)/,
-    /(?:youtube\.com\/shorts\/)([^?&\s]+)/,
+    /(?:youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})(?:[&#?]|$)/,
+    /(?:youtu\.be\/)([a-zA-Z0-9_-]{11})(?:[&#?]|$)/,
+    /(?:youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})(?:[&#?]|$)/,
+    /(?:youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})(?:[&#?]|$)/,
   ];
   for (const p of patterns) {
     const match = url.match(p);
@@ -65,6 +85,6 @@ export function extractYouTubeId(url: string): string | null {
 }
 
 export function readingTime(markdown: string): number {
-  const words = markdown.trim().split(/\s+/).length;
+  const words = markdown.trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / 200));
 }

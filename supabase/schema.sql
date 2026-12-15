@@ -14,12 +14,12 @@ create table if not exists public.profiles (
   created_at timestamptz not null default now()
 );
 
--- Auto-create a profile row whenever a new auth user signs up
+-- Auto-create a least-privilege editor profile row whenever a new auth user signs up
 create or replace function public.handle_new_user()
 returns trigger as $$
 begin
   insert into public.profiles (id, full_name, role)
-  values (new.id, new.raw_user_meta_data->>'full_name', 'admin');
+  values (new.id, new.raw_user_meta_data->>'full_name', 'editor');
   return new;
 end;
 $$ language plpgsql security definer;
@@ -137,10 +137,10 @@ create trigger posts_set_updated_at
   before update on public.posts
   for each row execute procedure public.set_updated_at();
 
--- Atomic view counter, callable from the public (anon) role
+-- Atomic view counter, callable from the public (anon) role for published posts only
 create or replace function public.increment_post_views(post_id uuid)
 returns void as $$
-  update public.posts set views = views + 1 where id = post_id;
+  update public.posts set views = views + 1 where id = post_id and status = 'published';
 $$ language sql security definer;
 
 grant execute on function public.increment_post_views(uuid) to anon, authenticated;
@@ -166,11 +166,16 @@ returns boolean as $$
   );
 $$ language sql security definer stable;
 
--- PROFILES: staff can read all profiles; users can update their own
+-- PROFILES: staff can read all profiles; users can update their own profile without changing their role
 create policy "profiles are readable by staff" on public.profiles
   for select using (public.is_staff());
 create policy "users update own profile" on public.profiles
-  for update using (auth.uid() = id);
+  for update
+  using (auth.uid() = id)
+  with check (
+    auth.uid() = id
+    and role = (select p.role from public.profiles p where p.id = auth.uid())
+  );
 
 -- CATEGORIES: public read, staff write
 create policy "categories public read" on public.categories

@@ -14,7 +14,7 @@ $cat_color = twd_get_category_color( $cat_slug );
 $cat_description = category_description();
 ?>
 
-	<section class="archive-header" style="background: linear-gradient(135deg, <?php echo esc_attr( $cat_color ); ?> 0%, <?php echo esc_attr( $cat_color ); }dd 100%);">
+	<section class="archive-header" style="background: linear-gradient(135deg, <?php echo esc_attr( $cat_color ); ?> 0%, <?php echo esc_attr( $cat_color ); ?>dd 100%);">
 		<div class="container">
 			<h1 class="archive-title"><?php echo $cat_name; ?></h1>
 			<?php if ( $cat_description ) : ?>
@@ -33,13 +33,13 @@ $cat_description = category_description();
 					while ( have_posts() ) : the_post();
 						$thumb_url = twd_get_featured_image( $post->ID, 'twd-story' );
 					?>
-						<article class="story-card" style="cursor:pointer;" onclick="location.href='<?php the_permalink(); ?>'">
-							<div class="story-thumb">
+						<article class="story-card">
+							<a class="story-thumb" href="<?php echo esc_url( get_permalink() ); ?>">
 								<img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php the_title_attribute(); ?>" loading="lazy">
-							</div>
+							</a>
 							<div class="story-info">
 								<span class="story-category" style="color: <?php echo esc_attr( $cat_color ); ?>;"><?php echo $cat_name; ?></span>
-								<h3 class="story-headline"><?php the_title(); ?></h3>
+								<h3 class="story-headline"><a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></h3>
 								<div class="story-meta">
 									<span><?php echo esc_html( twd_time_ago() ); ?></span>
 								</div>

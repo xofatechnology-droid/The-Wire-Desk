@@ -5,13 +5,14 @@ import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import YouTubeEmbed from '@/components/YouTubeEmbed';
 import AudioPlayer from '@/components/AudioPlayer';
 
-// Allow iframe/audio tags through sanitize (still whitelisted attributes only)
+// Allow audio tags through sanitize (raw iframes are disallowed; YouTube uses the strict [youtube:ID] shortcode)
 const schema = {
   ...defaultSchema,
-  tagNames: [...(defaultSchema.tagNames || []), 'iframe', 'audio', 'source'],
+  tagNames: [...(defaultSchema.tagNames || []), 'audio', 'source'].filter(
+    (tag) => tag !== 'iframe'
+  ),
   attributes: {
     ...defaultSchema.attributes,
-    iframe: ['src', 'title', 'allow', 'allowFullScreen', 'loading', 'className'],
     audio: ['controls', 'preload', 'className'],
     source: ['src'],
     '*': [...(defaultSchema.attributes?.['*'] || []), 'className'],

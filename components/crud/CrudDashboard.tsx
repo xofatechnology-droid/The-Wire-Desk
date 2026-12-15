@@ -33,6 +33,7 @@ import {
   X,
   Check,
   ExternalLink,
+  LogOut,
 } from 'lucide-react';
 import {
   AUDIT_STORAGE_KEY,
@@ -75,7 +76,17 @@ function getCategoryBadgeStyle(category: string): string {
   return 'bg-gray-100 text-gray-700 border-gray-200';
 }
 
-export function CrudDashboard() {
+interface CrudDashboardProps {
+  authUser?: {
+    email: string;
+    name: string;
+    role: string;
+  };
+  verifySession?: () => Promise<boolean>;
+  onSignOut?: () => void;
+}
+
+export function CrudDashboard({ authUser, verifySession, onSignOut }: CrudDashboardProps = {}) {
   const { brand, updateBrand, resetBrand } = useBrandSettings();
 
   const [activeTab, setActiveTab] = useState<SidebarTab>('articles');
@@ -179,8 +190,18 @@ export function CrudDashboard() {
     setCurrentPage(1);
   }, [searchQuery, categoryFilter, statusFilter, onlyTopStories]);
 
-  // CRUD handlers
-  const handleSaveArticle = (article: CmsArticle, isNew: boolean) => {
+  // CRUD handlers (verify server session before privileged mutations)
+  const ensureAuthorized = async (): Promise<boolean> => {
+    if (!verifySession) return true;
+    const valid = await verifySession();
+    if (!valid) {
+      pushToast('Session expired — please sign in again');
+    }
+    return valid;
+  };
+
+  const handleSaveArticle = async (article: CmsArticle, isNew: boolean) => {
+    if (!(await ensureAuthorized())) return;
     setArticles((prev) => {
       const next = isNew
         ? [article, ...prev]
@@ -192,7 +213,8 @@ export function CrudDashboard() {
     pushToast(isNew ? 'Article created successfully' : 'Article updated successfully');
   };
 
-  const handleDeleteArticle = (article: CmsArticle) => {
+  const handleDeleteArticle = async (article: CmsArticle) => {
+    if (!(await ensureAuthorized())) return;
     setArticles((prev) => {
       const next = prev.filter((a) => a.id !== article.id);
       saveStoredArticles(next);
@@ -204,8 +226,9 @@ export function CrudDashboard() {
     pushToast('Article deleted');
   };
 
-  const handleBulkDelete = () => {
+  const handleBulkDelete = async () => {
     if (selectedIds.length === 0) return;
+    if (!(await ensureAuthorized())) return;
     const count = selectedIds.length;
     setArticles((prev) => {
       const next = prev.filter((a) => !selectedIds.includes(a.id));
@@ -238,7 +261,8 @@ export function CrudDashboard() {
     pushToast(`Exported ${filteredArticles.length} articles to CSV`);
   };
 
-  const handleSaveBrand = (next: BrandSettings) => {
+  const handleSaveBrand = async (next: BrandSettings) => {
+    if (!(await ensureAuthorized())) return;
     updateBrand(next);
     appendAudit('Updated Brand Settings', `${next.siteTitle} (${next.primaryColor})`, 'brand');
     pushToast('Brand Settings saved & applied live');
@@ -435,14 +459,20 @@ export function CrudDashboard() {
                 </svg>
               </div>
               <div className="hidden sm:block text-left leading-tight">
-                <p className="text-[13px] font-bold text-[#111827]">Admin</p>
-                <p className="text-[11px] text-gray-500">Super Administrator</p>
+                <p className="text-[13px] font-bold text-[#111827]">{authUser?.name || 'Admin'}</p>
+                <p className="text-[11px] text-gray-500">{authUser?.role || 'Super Administrator'}</p>
               </div>
               <ChevronDown className="w-4 h-4 text-gray-400 hidden sm:block" />
             </button>
 
             {profileMenuOpen && (
-              <div className="absolute right-0 top-full mt-2 w-48 bg-white rounded-xl border border-gray-200 shadow-xl py-1.5 z-40 text-xs">
+              <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-xl border border-gray-200 shadow-xl py-1.5 z-40 text-xs">
+                {authUser?.email && (
+                  <div className="px-3.5 py-2 border-b border-gray-100">
+                    <p className="font-semibold text-[#111827] truncate">{authUser.name}</p>
+                    <p className="text-[11px] text-gray-400 truncate">{authUser.email}</p>
+                  </div>
+                )}
                 <Link
                   href="/"
                   className="flex items-center justify-between px-3.5 py-2 text-gray-700 hover:bg-gray-50 font-medium"
@@ -470,6 +500,21 @@ export function CrudDashboard() {
                 >
                   Audit Logs
                 </button>
+                {onSignOut && (
+                  <div className="border-t border-gray-100 mt-1 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setProfileMenuOpen(false);
+                        onSignOut();
+                      }}
+                      className="w-full flex items-center gap-2 px-3.5 py-2 text-[#E30613] hover:bg-red-50 font-semibold"
+                    >
+                      <LogOut className="w-3.5 h-3.5" />
+                      <span>Sign Out</span>
+                    </button>
+                  </div>
+                )}
               </div>
             )}
           </div>

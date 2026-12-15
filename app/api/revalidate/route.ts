@@ -1,20 +1,38 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
+import { timingSafeEqualString } from '@/lib/auth';
 
-// Optional: wire this up as a Supabase Database Webhook (posts table, INSERT/UPDATE/DELETE)
-// so the public site revalidates instantly instead of waiting for the 60s ISR window.
-// Webhook URL: https://your-domain.vercel.app/api/revalidate?secret=YOUR_REVALIDATE_SECRET
+// Supabase Database Webhook endpoint for instant cache revalidation.
+// Send REVALIDATE_SECRET via `Authorization: Bearer <secret>` or `x-revalidate-secret` header.
+const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
 export async function POST(request: NextRequest) {
-  const secret = request.nextUrl.searchParams.get('secret');
-  if (secret !== process.env.REVALIDATE_SECRET) {
+  const expectedSecret = process.env.REVALIDATE_SECRET?.trim();
+  if (!expectedSecret) {
+    return NextResponse.json(
+      { error: 'Revalidation webhook is not configured.' },
+      { status: 503 }
+    );
+  }
+
+  const authHeader = request.headers.get('authorization');
+  const bearerSecret = authHeader?.startsWith('Bearer ')
+    ? authHeader.slice(7).trim()
+    : null;
+  const headerSecret = request.headers.get('x-revalidate-secret')?.trim() || null;
+  const providedSecret = bearerSecret || headerSecret;
+
+  if (!providedSecret || !timingSafeEqualString(providedSecret, expectedSecret)) {
     return NextResponse.json({ error: 'Invalid secret' }, { status: 401 });
   }
 
   const body = await request.json().catch(() => null);
-  const slug = body?.record?.slug;
+  const rawSlug = typeof body?.record?.slug === 'string' ? body.record.slug.trim() : '';
 
   revalidatePath('/');
-  if (slug) revalidatePath(`/post/${slug}`);
+  if (rawSlug && SLUG_REGEX.test(rawSlug)) {
+    revalidatePath(`/post/${rawSlug}`);
+  }
   revalidatePath('/sitemap.xml');
 
   return NextResponse.json({ revalidated: true, now: Date.now() });

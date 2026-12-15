@@ -3,22 +3,86 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
-import { toSlug, excerptFromMarkdown } from '@/lib/utils';
+import { toSlug, excerptFromMarkdown, sanitizeSafeUrl } from '@/lib/utils';
+import type { SiteSettings } from '@/lib/types';
+
+const ALLOWED_SETTINGS_FIELDS = [
+  'site_name',
+  'tagline',
+  'logo_url',
+  'favicon_url',
+  'adsense_client_id',
+  'adsense_header_slot',
+  'adsense_sidebar_slot',
+  'adsense_in_article_slot',
+  'social_twitter',
+  'social_facebook',
+  'social_instagram',
+  'social_youtube',
+  'contact_email',
+  'contact_phone',
+  'contact_address',
+  'footer_text',
+] as const;
+
+const URL_SETTINGS_FIELDS = new Set<string>([
+  'logo_url',
+  'favicon_url',
+  'social_twitter',
+  'social_facebook',
+  'social_instagram',
+  'social_youtube',
+]);
+
+async function requireStaffUser() {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return { error: 'Database backend is not configured.' as const, user: null, supabase: null };
+  }
+
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user) {
+    return { error: 'Not authenticated' as const, user: null, supabase: null };
+  }
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('id, role')
+    .eq('id', user.id)
+    .single();
+
+  if (!profile || !['admin', 'editor'].includes(profile.role)) {
+    return { error: 'Insufficient permissions' as const, user: null, supabase: null };
+  }
+
+  return { error: null, user, supabase };
+}
 
 // ---------- AUTH ----------
 
 export async function signIn(formData: FormData) {
-  const email = String(formData.get('email') || '');
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    return { error: 'Supabase is not configured. Use /crud for built-in CMS sign in.' };
+  }
+
+  const email = String(formData.get('email') || '').trim();
   const password = String(formData.get('password') || '');
+  if (!email || !password) return { error: 'Email and password are required.' };
+
   const supabase = createClient();
   const { error } = await supabase.auth.signInWithPassword({ email, password });
-  if (error) return { error: error.message };
+  if (error) return { error: 'Invalid email or password.' };
   redirect('/admin');
 }
 
 export async function signOut() {
-  const supabase = createClient();
-  await supabase.auth.signOut();
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+  }
   redirect('/admin/login');
 }
 
@@ -44,31 +108,35 @@ export interface PostFormInput {
 }
 
 export async function savePost(input: PostFormInput) {
-  const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { error: 'Not authenticated' };
+  const auth = await requireStaffUser();
+  if (auth.error || !auth.supabase || !auth.user) return { error: auth.error || 'Not authenticated' };
+  const { supabase, user } = auth;
 
-  const slug = input.slug?.trim() ? toSlug(input.slug) : toSlug(input.title);
-  const excerpt = input.excerpt?.trim() || excerptFromMarkdown(input.content);
+  const title = input.title?.trim();
+  if (!title) return { error: 'Title is required.' };
+  const status = input.status === 'published' ? 'published' : 'draft';
 
-  const payload: any = {
-    title: input.title,
+  const slug = input.slug?.trim() ? toSlug(input.slug) : toSlug(title);
+  const excerpt = input.excerpt?.trim() || excerptFromMarkdown(input.content || '');
+
+  const payload: Record<string, unknown> = {
+    title,
     slug,
     excerpt,
-    content: input.content,
-    cover_image_url: input.cover_image_url || null,
-    youtube_url: input.youtube_url || null,
-    audio_url: input.audio_url || null,
+    content: input.content || '',
+    cover_image_url: sanitizeSafeUrl(input.cover_image_url) || null,
+    youtube_url: sanitizeSafeUrl(input.youtube_url) || null,
+    audio_url: sanitizeSafeUrl(input.audio_url) || null,
     category_id: input.category_id || null,
-    status: input.status,
+    status,
     is_featured: !!input.is_featured,
     is_breaking: !!input.is_breaking,
-    seo_title: input.seo_title || null,
-    seo_description: input.seo_description || null,
-    og_image: input.og_image || null,
+    seo_title: input.seo_title?.trim() || null,
+    seo_description: input.seo_description?.trim() || null,
+    og_image: sanitizeSafeUrl(input.og_image) || null,
     author_id: user.id,
   };
-  if (input.status === 'published') {
+  if (status === 'published') {
     payload.published_at = new Date().toISOString();
   }
 
@@ -82,7 +150,6 @@ export async function savePost(input: PostFormInput) {
     postId = data.id;
   }
 
-  // sync tags
   if (postId && input.tag_names) {
     await syncTags(postId, input.tag_names);
   }
@@ -94,12 +161,16 @@ export async function savePost(input: PostFormInput) {
 }
 
 async function syncTags(postId: string, tagNames: string[]) {
-  const supabase = createClient();
-  const clean = tagNames.map((t) => t.trim()).filter(Boolean);
+  const auth = await requireStaffUser();
+  if (auth.error || !auth.supabase) return;
+  const { supabase } = auth;
+
+  const clean = tagNames.map((t) => t.trim()).filter(Boolean).slice(0, 20);
 
   const tagIds: string[] = [];
   for (const name of clean) {
     const slug = toSlug(name);
+    if (!slug) continue;
     const { data: existing } = await supabase.from('tags').select('id').eq('slug', slug).single();
     if (existing) {
       tagIds.push(existing.id);
@@ -116,8 +187,11 @@ async function syncTags(postId: string, tagNames: string[]) {
 }
 
 export async function deletePost(id: string) {
-  const supabase = createClient();
-  const { error } = await supabase.from('posts').delete().eq('id', id);
+  const auth = await requireStaffUser();
+  if (auth.error || !auth.supabase) return { error: auth.error || 'Not authenticated' };
+  if (!id || typeof id !== 'string') return { error: 'Invalid post ID' };
+
+  const { error } = await auth.supabase.from('posts').delete().eq('id', id);
   revalidatePath('/admin/posts');
   revalidatePath('/');
   return { error: error?.message };
@@ -126,18 +200,24 @@ export async function deletePost(id: string) {
 // ---------- CATEGORIES ----------
 
 export async function saveCategory(input: { id?: string; name: string; description?: string }) {
-  const supabase = createClient();
-  const slug = toSlug(input.name);
+  const auth = await requireStaffUser();
+  if (auth.error || !auth.supabase) return { error: auth.error || 'Not authenticated' };
+
+  const name = input.name?.trim();
+  if (!name) return { error: 'Category name is required.' };
+  const slug = toSlug(name);
+  if (!slug) return { error: 'Invalid category name.' };
+
   if (input.id) {
-    const { error } = await supabase
+    const { error } = await auth.supabase
       .from('categories')
-      .update({ name: input.name, slug, description: input.description || null })
+      .update({ name, slug, description: input.description?.trim() || null })
       .eq('id', input.id);
     if (error) return { error: error.message };
   } else {
-    const { error } = await supabase
+    const { error } = await auth.supabase
       .from('categories')
-      .insert({ name: input.name, slug, description: input.description || null });
+      .insert({ name, slug, description: input.description?.trim() || null });
     if (error) return { error: error.message };
   }
   revalidatePath('/admin/categories');
@@ -146,17 +226,38 @@ export async function saveCategory(input: { id?: string; name: string; descripti
 }
 
 export async function deleteCategory(id: string) {
-  const supabase = createClient();
-  const { error } = await supabase.from('categories').delete().eq('id', id);
+  const auth = await requireStaffUser();
+  if (auth.error || !auth.supabase) return { error: auth.error || 'Not authenticated' };
+  if (!id || typeof id !== 'string') return { error: 'Invalid category ID' };
+
+  const { error } = await auth.supabase.from('categories').delete().eq('id', id);
   revalidatePath('/admin/categories');
   return { error: error?.message };
 }
 
 // ---------- SITE SETTINGS ----------
 
-export async function saveSiteSettings(input: Record<string, any>) {
-  const supabase = createClient();
-  const { error } = await supabase.from('site_settings').update(input).eq('id', 1);
+export async function saveSiteSettings(input: Partial<SiteSettings>) {
+  const auth = await requireStaffUser();
+  if (auth.error || !auth.supabase) return { error: auth.error || 'Not authenticated' };
+
+  // Strict field allowlist to prevent mass assignment
+  const rawInput = input as Record<string, unknown>;
+  const sanitized: Record<string, string | null> = {};
+  for (const field of ALLOWED_SETTINGS_FIELDS) {
+    if (field in rawInput) {
+      const raw = rawInput[field];
+      if (raw === null || raw === undefined || raw === '') {
+        sanitized[field] = null;
+      } else if (typeof raw === 'string') {
+        sanitized[field] = URL_SETTINGS_FIELDS.has(field)
+          ? sanitizeSafeUrl(raw)
+          : raw.trim().slice(0, 500);
+      }
+    }
+  }
+
+  const { error } = await auth.supabase.from('site_settings').update(sanitized).eq('id', 1);
   if (error) return { error: error.message };
   revalidatePath('/');
   revalidatePath('/admin/settings');
@@ -166,23 +267,38 @@ export async function saveSiteSettings(input: Record<string, any>) {
 // ---------- MEDIA ----------
 
 export async function recordMedia(input: { url: string; filename: string; file_type: string }) {
-  const supabase = createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  const { error } = await supabase.from('media').insert({ ...input, uploaded_by: user?.id });
+  const auth = await requireStaffUser();
+  if (auth.error || !auth.supabase || !auth.user) return { error: auth.error || 'Not authenticated' };
+
+  const safeUrl = sanitizeSafeUrl(input.url);
+  if (!safeUrl) return { error: 'Invalid media URL' };
+
+  const { error } = await auth.supabase.from('media').insert({
+    url: safeUrl,
+    filename: String(input.filename || '').slice(0, 255),
+    file_type: String(input.file_type || '').slice(0, 100),
+    uploaded_by: auth.user.id,
+  });
   revalidatePath('/admin/media');
   return { error: error?.message };
 }
 
 export async function deleteMedia(id: string, url: string) {
-  const supabase = createClient();
-  // Extract storage path from public URL (…/storage/v1/object/public/media/<path>)
-  const marker = '/media/';
-  const idx = url.indexOf(marker);
+  const auth = await requireStaffUser();
+  if (auth.error || !auth.supabase) return { error: auth.error || 'Not authenticated' };
+  if (!id || typeof id !== 'string') return { error: 'Invalid media ID' };
+
+  // Extract storage path safely and block any directory traversal
+  const marker = '/storage/v1/object/public/media/';
+  const idx = typeof url === 'string' ? url.indexOf(marker) : -1;
   if (idx !== -1) {
-    const path = url.slice(idx + marker.length);
-    await supabase.storage.from('media').remove([path]);
+    const rawPath = url.slice(idx + marker.length).split('?')[0];
+    if (rawPath && !rawPath.includes('..') && !rawPath.startsWith('/')) {
+      await auth.supabase.storage.from('media').remove([rawPath]);
+    }
   }
-  const { error } = await supabase.from('media').delete().eq('id', id);
+
+  const { error } = await auth.supabase.from('media').delete().eq('id', id);
   revalidatePath('/admin/media');
   return { error: error?.message };
 }

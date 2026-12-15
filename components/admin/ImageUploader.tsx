@@ -18,15 +18,33 @@ export default function ImageUploader({
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const ALLOWED_MIME_TO_EXT: Record<string, string> = {
+    'image/jpeg': 'jpg',
+    'image/png': 'png',
+    'image/webp': 'webp',
+    'image/gif': 'gif',
+  };
+  const MAX_BYTES = 5 * 1024 * 1024;
+
   async function handleFile(file: File) {
-    setUploading(true);
     setError(null);
+    const ext = ALLOWED_MIME_TO_EXT[file.type];
+    if (!ext) {
+      setError('Only JPG, PNG, WebP, or GIF images are allowed.');
+      return;
+    }
+    if (file.size > MAX_BYTES) {
+      setError('Image must be 5 MB or smaller.');
+      return;
+    }
+
+    setUploading(true);
     try {
       const supabase = createClient();
-      const ext = file.name.split('.').pop();
       const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
       const { error: uploadError } = await supabase.storage.from('media').upload(path, file, {
         cacheControl: '3600',
+        contentType: file.type,
         upsert: false,
       });
       if (uploadError) throw uploadError;
@@ -34,8 +52,8 @@ export default function ImageUploader({
       const { data } = supabase.storage.from('media').getPublicUrl(path);
       onChange(data.publicUrl);
       await recordMedia({ url: data.publicUrl, filename: file.name, file_type: file.type });
-    } catch (e: any) {
-      setError(e.message || 'Upload failed');
+    } catch (e: unknown) {
+      setError(e instanceof Error ? e.message : 'Upload failed');
     } finally {
       setUploading(false);
     }

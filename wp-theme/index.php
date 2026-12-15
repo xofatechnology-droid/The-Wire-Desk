@@ -147,14 +147,14 @@ get_header();
 							$cat_slug   = $categories ? $categories[0]->slug : '';
 							$thumb_url  = twd_get_featured_image( $post->ID, 'twd-featured' );
 						?>
-							<article class="featured-story-card" style="cursor:pointer;" onclick="location.href='<?php the_permalink(); ?>'">
+							<article class="featured-story-card">
 								<div class="featured-story-content">
-									<div class="featured-thumb">
+									<a class="featured-thumb" href="<?php echo esc_url( get_permalink() ); ?>">
 										<img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php the_title_attribute(); ?>" loading="lazy">
-									</div>
+									</a>
 									<div class="featured-info">
 										<span class="featured-category"><?php echo $cat_name; ?></span>
-										<h3 class="featured-headline"><?php the_title(); ?></h3>
+										<h3 class="featured-headline"><a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></h3>
 										<p class="featured-excerpt"><?php echo wp_kses_post( get_the_excerpt() ); ?></p>
 										<div class="featured-meta">
 											<span><?php echo esc_html( twd_time_ago() ); ?></span>
@@ -179,13 +179,13 @@ get_header();
 							$cat_slug   = $categories ? $categories[0]->slug : '';
 							$thumb_url  = twd_get_featured_image( $post->ID, 'twd-story' );
 						?>
-							<article class="story-card" style="cursor:pointer;" onclick="location.href='<?php the_permalink(); ?>'">
-								<div class="story-thumb">
+							<article class="story-card">
+								<a class="story-thumb" href="<?php echo esc_url( get_permalink() ); ?>">
 									<img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php the_title_attribute(); ?>" loading="lazy">
-								</div>
+								</a>
 								<div class="story-info">
 									<span class="story-category"><?php echo $cat_name; ?></span>
-									<h3 class="story-headline"><?php the_title(); ?></h3>
+									<h3 class="story-headline"><a href="<?php echo esc_url( get_permalink() ); ?>"><?php the_title(); ?></a></h3>
 									<div class="story-meta">
 										<span><?php echo esc_html( twd_time_ago() ); ?></span>
 									</div>

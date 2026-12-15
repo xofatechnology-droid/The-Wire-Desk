@@ -67,15 +67,29 @@ export function BrandSettingsPanel({ settings, onSave, highlighted = false }: Br
     setDraft(settings);
   }, [settings]);
 
+  const [uploadError, setUploadError] = useState<string | null>(null);
+
   const handleFileUpload = (
     e: React.ChangeEvent<HTMLInputElement>,
     field: 'logoDataUrl' | 'faviconDataUrl'
   ) => {
+    setUploadError(null);
     const file = e.target.files?.[0];
     if (!file) return;
+    const allowed = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/x-icon', 'image/vnd.microsoft.icon']);
+    if (!allowed.has(file.type)) {
+      setUploadError('Please upload a PNG, JPG, WebP, or ICO image.');
+      e.target.value = '';
+      return;
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      setUploadError('Image file must be 2 MB or smaller.');
+      e.target.value = '';
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
-      if (typeof reader.result === 'string') {
+      if (typeof reader.result === 'string' && reader.result.startsWith('data:image/')) {
         setDraft((prev) => ({ ...prev, [field]: reader.result as string }));
       }
     };
@@ -152,10 +166,13 @@ export function BrandSettingsPanel({ settings, onSave, highlighted = false }: Br
           <input
             ref={logoInputRef}
             type="file"
-            accept="image/png,image/jpeg,image/svg+xml,image/webp"
+            accept="image/png,image/jpeg,image/webp"
             onChange={(e) => handleFileUpload(e, 'logoDataUrl')}
             className="hidden"
           />
+          {uploadError && (
+            <p className="text-xs text-[#E30613] font-medium mb-2">{uploadError}</p>
+          )}
 
           <div className="grid grid-cols-2 gap-2.5">
             <button
@@ -233,7 +250,7 @@ export function BrandSettingsPanel({ settings, onSave, highlighted = false }: Br
                 <input
                   ref={faviconInputRef}
                   type="file"
-                  accept="image/png,image/x-icon,image/svg+xml,image/jpeg"
+                  accept="image/png,image/x-icon,image/jpeg,image/webp"
                   onChange={(e) => handleFileUpload(e, 'faviconDataUrl')}
                   className="hidden"
                 />
