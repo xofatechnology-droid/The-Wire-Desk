@@ -201,13 +201,15 @@ function twd_run_demo_import(): array {
 			continue;
 		}
 
+		$demo_note = '<p><em>Demonstration Article Notice: Sample content created for The-Wire-Desk theme setup. Edit or replace in WordPress Dashboard &rarr; Posts.</em></p>';
+
 		$post_id = wp_insert_post(
 			array(
 				'post_type'    => 'post',
 				'post_title'   => $spec['title'],
 				'post_name'    => $slug,
 				'post_status'  => 'publish',
-				'post_content' => $spec['content'],
+				'post_content' => $spec['content'] . $demo_note,
 				'post_excerpt' => $spec['excerpt'],
 				'post_author'  => $user_id,
 				'post_date'    => current_time( 'mysql' ),
@@ -215,16 +217,11 @@ function twd_run_demo_import(): array {
 		);
 
 		if ( $post_id && ! is_wp_error( $post_id ) ) {
-			if ( isset( $category_objects[ $spec['category'] ] ) ) {
-				wp_set_post_terms( $post_id, array( $category_objects[ $spec['category'] ]->term_id ), 'category' );
+			if ( isset( $category_objects[ $spec['category'] ] ) && $category_objects[ $spec['category'] ] ) {
+				wp_set_post_terms( $post_id, array( (int) $category_objects[ $spec['category'] ]->term_id ), 'category' );
 			}
 
-			// Set featured image placeholder if no thumbnail exists.
-			if ( ! has_post_thumbnail( $post_id ) ) {
-				set_post_thumbnail( $post_id, $post_id );
-			}
-
-			if ( $spec['featured'] ) {
+			if ( ! empty( $spec['featured'] ) ) {
 				update_post_meta( $post_id, '_twd_featured', '1' );
 			}
 		}

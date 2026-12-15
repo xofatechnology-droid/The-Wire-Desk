@@ -130,7 +130,7 @@ while ( have_posts() ) : the_post();
 					if ( $prev_post ) :
 					?>
 						<a class="nav-link-single" href="<?php echo esc_url( get_permalink( $prev_post ) ); ?>">
-							<span class="nav-arrow">←</span><?php esc_html_e( 'Previous', 'twd' ): ?> <?php echo esc_html( get_the_title( $prev_post ) ); ?>
+							<span class="nav-arrow">&larr;</span> <?php esc_html_e( 'Previous:', 'twd' ); ?> <?php echo esc_html( get_the_title( $prev_post ) ); ?>
 						</a>
 					<?php else : ?>
 						<div class="nav-link-single disabled"><?php esc_html_e( 'No previous article', 'twd' ); ?></div>
@@ -140,7 +140,7 @@ while ( have_posts() ) : the_post();
 					if ( $next_post ) :
 					?>
 						<a class="nav-link-single" href="<?php echo esc_url( get_permalink( $next_post ) ); ?>">
-							<?php esc_html_e( 'Next', 'twd' ): ?> <?php echo esc_html( get_the_title( $next_post ) ); ?><span class="nav-arrow">→</span>
+							<?php esc_html_e( 'Next:', 'twd' ); ?> <?php echo esc_html( get_the_title( $next_post ) ); ?> <span class="nav-arrow">&rarr;</span>
 						</a>
 					<?php else : ?>
 						<div class="nav-link-single disabled"><?php esc_html_e( 'No next article', 'twd' ); ?></div>

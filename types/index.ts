@@ -1,36 +1,49 @@
 export interface Author {
   id: string;
+  slug: string;
   name: string;
   role: string;
-  avatar: string;
+  beat: string;
+  location: string;
+  avatarColor: string;
+  initials: string;
   bio: string;
+  email: string;
+  twitter?: string;
 }
 
 export interface Category {
   slug: string;
   name: string;
-  icon: string;
+  shortName?: string;
+  description: string;
   color: string;
+  subtopics: string[];
 }
 
 export interface Post {
   id: string;
   slug: string;
   title: string;
+  subtitle: string;
   excerpt: string;
   content: string;
   category: string;
+  tags: string[];
   author: Author;
-  /** Large image used on article pages and wide cards. */
   featuredImage: string;
-  /** Small image used on cards and sidebars. Falls back to featuredImage. */
   thumbnail?: string;
-  /** Optional dedicated homepage hero image. Falls back to featuredImage. */
   heroImage?: string;
+  imageCaption?: string;
   publishedAt: string;
+  updatedAt?: string;
   readingTime: number;
-  /** Short relative label such as "2 hours ago" for demo cards. */
-  timeAgo?: string;
+  timeAgo: string;
   featured: boolean;
   breaking: boolean;
+  trendingRank?: number;
+  isTopStory?: boolean;
+  isLatestSidebar?: boolean;
+  heroOrder?: number;
+  heroKicker?: string;
 }

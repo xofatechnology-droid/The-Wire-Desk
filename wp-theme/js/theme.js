@@ -69,9 +69,29 @@
 		} );
 
 		const slider = document.querySelector( '.hero-slider' );
+		const reducedMotion = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 		if ( slider ) {
 			slider.addEventListener( 'mouseenter', stopTimer );
-			slider.addEventListener( 'mouseleave', startTimer );
+			slider.addEventListener( 'mouseleave', () => {
+				startTimer();
+				if ( ! reducedMotion ) {
+					slides.forEach( ( s ) => {
+						const bg = s.querySelector( '.hero-slide-bg' );
+						if ( bg ) bg.style.transform = '';
+					} );
+				}
+			} );
+			if ( ! reducedMotion ) {
+				slider.addEventListener( 'mousemove', ( e ) => {
+					const rect = slider.getBoundingClientRect();
+					const x = ( ( e.clientX - rect.left ) / rect.width - 0.5 ) * -14;
+					const y = ( ( e.clientY - rect.top ) / rect.height - 0.5 ) * -10;
+					const activeBg = slider.querySelector( '.hero-slide.active .hero-slide-bg' );
+					if ( activeBg ) {
+						activeBg.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(1.04)`;
+					}
+				} );
+			}
 		}
 
 		startTimer();

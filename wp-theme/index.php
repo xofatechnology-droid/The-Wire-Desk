@@ -111,7 +111,7 @@ get_header();
 			);
 			foreach ( $categories as $cat ) :
 			?>
-				<a class="category-card" href="<?php echo esc_url( get_category_link( get_term_by( 'slug', $cat['slug'], 'category' )->term_id ) ); ?>" aria-label="<?php echo esc_attr( $cat['name'] ); ?>">
+				<a class="category-card" href="<?php echo esc_url( twd_get_category_url( $cat['slug'] ) ); ?>" aria-label="<?php echo esc_attr( $cat['name'] ); ?>">
 					<div class="category-icon"><?php echo esc_html( $cat['icon'] ); ?></div>
 					<span class="category-name"><?php echo esc_html( $cat['name'] ); ?></span>
 				</a>
@@ -199,7 +199,7 @@ get_header();
 				<section class="category-section business">
 					<div class="category-section-header business">
 						<h2 class="section-title" style="color: var(--twd-white); border: none; padding-left: 0;"><?php esc_html_e( 'Business', 'twd' ); ?></h2>
-						<a class="section-view-all" href="<?php echo esc_url( get_category_link( get_term_by( 'slug', 'business', 'category' )->term_id ) ); ?>"><?php esc_html_e( 'View All', 'twd' ); ?></a>
+						<a class="section-view-all" href="<?php echo esc_url( twd_get_category_url( 'business' ) ); ?>"><?php esc_html_e( 'View All', 'twd' ); ?></a>
 					</div>
 					<div class="category-section-body">
 						<div class="category-featured">
@@ -244,7 +244,7 @@ get_header();
 									</div>
 									<div class="cat-story-info">
 										<span class="cat-story-category"><?php echo $cat_name; ?></span>
-										<h4 class="cat-story-headline"><?php the_title(); ?></h4>
+										<h4 class="cat-story-headline"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
 										<span class="cat-story-time"><?php echo esc_html( twd_time_ago() ); ?></span>
 									</div>
 								</div>
@@ -257,7 +257,7 @@ get_header();
 				<section class="category-section technology">
 					<div class="category-section-header technology">
 						<h2 class="section-title" style="color: var(--twd-white); border: none; padding-left: 0;"><?php esc_html_e( 'Technology', 'twd' ); ?></h2>
-						<a class="section-view-all" href="<?php echo esc_url( get_category_link( get_term_by( 'slug', 'technology', 'category' )->term_id ) ); ?>"><?php esc_html_e( 'View All', 'twd' ); ?></a>
+						<a class="section-view-all" href="<?php echo esc_url( twd_get_category_url( 'technology' ) ); ?>"><?php esc_html_e( 'View All', 'twd' ); ?></a>
 					</div>
 					<div class="category-section-body">
 						<div class="category-featured">
@@ -302,7 +302,7 @@ get_header();
 									</div>
 									<div class="cat-story-info">
 										<span class="cat-story-category"><?php echo $cat_name; ?></span>
-										<h4 class="cat-story-headline"><?php the_title(); ?></h4>
+										<h4 class="cat-story-headline"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
 										<span class="cat-story-time"><?php echo esc_html( twd_time_ago() ); ?></span>
 									</div>
 								</div>
@@ -330,7 +330,7 @@ get_header();
 								<li class="trending-item">
 									<span class="trending-number"><?php echo esc_html( $trend_index ); ?></span>
 									<div class="trending-info">
-										<h4 class="trending-headline"><?php the_title(); ?></h4>
+										<h4 class="trending-headline"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
 										<span class="trending-time"><?php echo esc_html( twd_time_ago() ); ?></span>
 									</div>
 								</li>
@@ -342,7 +342,7 @@ get_header();
 						<h2 class="newsletter-title"><?php esc_html_e( 'Newsletter', 'twd' ); ?></h2>
 						<p class="newsletter-subtitle"><?php esc_html_e( 'Get the latest Nigerian news delivered to your inbox.', 'twd' ); ?></p>
 						<form class="newsletter-form" action="<?php echo esc_url( home_url( '/newsletter' ) ); ?>" method="post">
-							<?php wp_nonce_field( 'twd_newsletter', 'twd_newsletter_nonce' ); ?>
+							<?php wp_nonce_field( 'twd_nonce', 'twd_newsletter_nonce' ); ?>
 							<input type="email" name="email" class="newsletter-input" placeholder="<?php esc_attr_e( 'Enter your email address', 'twd' ); ?>" required>
 							<button type="submit" class="newsletter-btn"><?php esc_html_e( 'Subscribe', 'twd' ); ?></button>
 						</form>
@@ -407,7 +407,7 @@ get_header();
 									</div>
 									<div class="cat-story-info">
 										<span class="cat-story-category"><?php echo $cat_name; ?></span>
-										<h4 class="cat-story-headline"><?php the_title(); ?></h4>
+										<h4 class="cat-story-headline"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h4>
 										<span class="cat-story-time"><?php echo esc_html( twd_time_ago() ); ?></span>
 									</div>
 								</div>

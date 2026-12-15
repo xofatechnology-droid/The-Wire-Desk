@@ -20,7 +20,7 @@ export default function NewsletterInline() {
       <h3 className="font-display font-bold text-lg">The Morning Wire</h3>
       <p className="text-sm text-paper/70 mt-1">One email, every morning. The stories that matter.</p>
       {status === 'done' ? (
-        <p className="text-sm mt-4 text-wire font-medium">You're subscribed. Watch your inbox.</p>
+        <p className="text-sm mt-4 text-wire font-medium">You&apos;re subscribed. Watch your inbox.</p>
       ) : (
         <form onSubmit={subscribe} className="mt-4 flex flex-col gap-2">
           <input

@@ -19,8 +19,18 @@ if ( ! function_exists( 'twd_get_featured_image' ) ) {
 		if ( has_post_thumbnail( $post_id ) ) {
 			return get_the_post_thumbnail_url( $post_id, $size );
 		}
-		// Fallback to a placeholder based on category.
-		return get_template_directory_uri() . '/images/placeholder-news.svg';
+		// Fallback to curated local generated artwork based on category.
+		$cats = get_the_category( $post_id );
+		$slug = $cats ? $cats[0]->slug : 'politics';
+		$map  = array(
+			'politics'   => '/images/generated/hero-nigeria-reporter.jpg',
+			'business'   => '/images/generated/hero-business-growth.jpg',
+			'technology' => '/images/generated/hero-tech-ai.jpg',
+			'world'      => '/images/generated/hero-world-summit.jpg',
+			'sports'     => '/images/generated/sports-super-eagles.jpg',
+		);
+		$rel  = isset( $map[ $slug ] ) ? $map[ $slug ] : '/images/generated/hero-lagos-smart-city.jpg';
+		return get_template_directory_uri() . $rel;
 	}
 }
 
@@ -321,7 +331,7 @@ function twd_json_ld_schema() {
 add_action( 'wp_ajax_twd_newsletter_subscribe', 'twd_newsletter_subscribe' );
 add_action( 'wp_ajax_nopriv_twd_newsletter_subscribe', 'twd_newsletter_subscribe' );
 function twd_newsletter_subscribe() {
-	check_ajax_referer( 'twd_newsletter', 'nonce' );
+	check_ajax_referer( 'twd_nonce', 'nonce' );
 
 	$email = isset( $_POST['email'] ) ? sanitize_email( $_POST['email'] ) : '';
 	if ( ! is_email( $email ) ) {
@@ -337,6 +347,22 @@ function twd_newsletter_subscribe() {
 	update_option( 'twd_newsletter_subscribers', $subscribers );
 
 	wp_send_json_success( array( 'message' => __( 'Thank you for subscribing!', 'twd' ) ) );
+}
+
+/**
+ * Safely get a category URL by slug with graceful fallback before demo import.
+ */
+if ( ! function_exists( 'twd_get_category_url' ) ) {
+	function twd_get_category_url( $slug ) {
+		$term = get_term_by( 'slug', $slug, 'category' );
+		if ( $term && ! is_wp_error( $term ) ) {
+			$link = get_category_link( $term->term_id );
+			if ( ! is_wp_error( $link ) ) {
+				return $link;
+			}
+		}
+		return home_url( '/category/' . sanitize_title( $slug ) . '/' );
+	}
 }
 
 /**

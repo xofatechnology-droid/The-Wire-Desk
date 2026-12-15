@@ -1,113 +1,331 @@
-'use client';
-
+import type { Metadata } from 'next';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getPostBySlug } from '@/lib/data';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
-import { useEffect, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  ChevronRight,
+  Clock,
+  RefreshCw,
+} from 'lucide-react';
+import {
+  getPostBySlug,
+  getCategoryBySlug,
+  getRelatedPosts,
+  getPrevNextPosts,
+  formatShortDate,
+} from '@/lib/data';
+import { MediaImage } from '@/components/MediaImage';
+import { NewsSidebar } from '@/components/NewsSidebar';
+import {
+  ReadingProgressBar,
+  ArticleShareButtons,
+  ArticleComments,
+} from '@/components/ArticleInteractive';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: { slug: string };
+}): Promise<Metadata> {
+  const post = getPostBySlug(params.slug);
+  if (!post) return { title: 'Article Not Found' };
+  return {
+    title: post.title,
+    description: post.subtitle || post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.subtitle || post.excerpt,
+      type: 'article',
+      publishedTime: post.publishedAt,
+      authors: [post.author.name],
+    },
+  };
+}
 
 export default function PostPage({ params }: { params: { slug: string } }) {
   const post = getPostBySlug(params.slug);
   if (!post) notFound();
 
-  return (
-    <main>
-      <Header />
+  const category = getCategoryBySlug(post.category);
+  const related = getRelatedPosts(post, 3);
+  const { prev, next } = getPrevNextPosts(post.slug);
 
-      {/* Breadcrumb */}
-      <nav className="breadcrumb">
-        <div className="container-custom">
-          <a href="/">Home</a>
-          <span className="sep"> › </span>
-          <a href={`/category/${post.category}`}>{post.category}</a>
-          <span className="sep"> › </span>
-          <span className="breadcrumb-current">{post.title}</span>
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: post.title,
+    description: post.subtitle || post.excerpt,
+    image: post.featuredImage,
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt || post.publishedAt,
+    author: {
+      '@type': 'Person',
+      name: post.author.name,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'The-Wire-Desk',
+    },
+  };
+
+  return (
+    <div className="pb-12">
+      <ReadingProgressBar />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      {/* Breadcrumb Bar */}
+      <nav aria-label="Breadcrumb" className="bg-white border-b border-gray-200 py-3">
+        <div className="twd-container flex items-center gap-1.5 text-xs text-gray-500 overflow-x-auto whitespace-nowrap">
+          <Link href="/" className="hover:text-[#E50914] transition-colors">
+            Home
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-gray-400 shrink-0" aria-hidden="true" />
+          <Link
+            href={`/category/${post.category}`}
+            className="hover:text-[#E50914] font-semibold transition-colors"
+            style={{ color: category?.color || '#E50914' }}
+          >
+            {category?.name || post.category}
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-gray-400 shrink-0" aria-hidden="true" />
+          <span className="text-[#090D18] font-medium truncate">{post.title}</span>
         </div>
       </nav>
 
-      {/* Article Header */}
-      <section className="article-header" style={{ background: 'linear-gradient(135deg, #F3F4F6 0%, #fafafa 100%)', padding: '3rem 0', borderBottom: '1px solid #E5E7EB' }}>
-        <div className="container-custom">
-          <span
-            className="article-category"
-            style={{ backgroundColor: '#E5091420', color: '#E50914', padding: '0.4rem 0.8rem', borderRadius: '8px', fontSize: '0.8rem' }}
-          >
-            {post.category}
-          </span>
-          <h1 className="article-headline">{post.title}</h1>
-          <p className="article-subtitle">{post.excerpt}</p>
+      {/* Main Article + Sidebar Grid */}
+      <div className="twd-container pt-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* LEFT: ARTICLE BODY (8 cols) */}
+          <article className="lg:col-span-8 bg-white rounded-2xl border border-gray-200/90 shadow-twd-card p-5 sm:p-8 lg:p-10">
+            {/* Category Kicker */}
+            <div className="flex flex-wrap items-center gap-2 text-xs font-display font-bold uppercase tracking-wider mb-3">
+              <Link
+                href={`/category/${post.category}`}
+                className="hover:underline"
+                style={{ color: category?.color || '#E50914' }}
+              >
+                {category?.name || post.category}
+              </Link>
+              <span className="text-gray-300" aria-hidden="true">·</span>
+              <span className="text-gray-500 font-medium normal-case tracking-normal">
+                {post.readingTime} min read
+              </span>
+            </div>
 
-          <div className="article-meta">
-            <div className="article-author">
-              <div className="author-avatar">
-                <img src={post.author.avatar} alt={post.author.name} loading="lazy" />
-              </div>
-              <div>
-                <div className="author-name">{post.author.name}</div>
+            {/* Headline & Subtitle */}
+            <h1 className="font-display font-extrabold text-2xl sm:text-4xl lg:text-[42px] leading-[1.12] text-[#090D18] tracking-tight mb-4">
+              {post.title}
+            </h1>
+            <p className="text-base sm:text-xl text-gray-600 leading-relaxed mb-6">
+              {post.subtitle || post.excerpt}
+            </p>
+
+            {/* Author & Dates Row */}
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-6 mb-6 border-b border-gray-200">
+              <Link
+                href={`/author/${post.author.slug}`}
+                className="group flex items-center gap-3"
+              >
+                <div
+                  className="w-11 h-11 rounded-full text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm"
+                  style={{ backgroundColor: post.author.avatarColor }}
+                >
+                  {post.author.initials}
+                </div>
+                <div>
+                  <p className="font-display font-bold text-sm text-[#090D18] group-hover:text-[#E50914] transition-colors">
+                    {post.author.name}
+                  </p>
+                  <p className="text-xs text-gray-500">
+                    {post.author.role} · {post.author.location}
+                  </p>
+                </div>
+              </Link>
+
+              <div className="flex flex-wrap items-center gap-4 text-xs text-gray-500 font-mono">
+                <span className="inline-flex items-center gap-1.5">
+                  <Calendar className="w-3.5 h-3.5 text-gray-400" aria-hidden="true" />
+                  <time dateTime={post.publishedAt}>
+                    Published {formatShortDate(post.publishedAt)}
+                  </time>
+                </span>
+                {post.updatedAt && (
+                  <span className="inline-flex items-center gap-1.5">
+                    <RefreshCw className="w-3.5 h-3.5 text-gray-400" aria-hidden="true" />
+                    <time dateTime={post.updatedAt}>
+                      Updated {formatShortDate(post.updatedAt)}
+                    </time>
+                  </span>
+                )}
               </div>
             </div>
-            <div className="article-date">
-              <time dateTime={post.publishedAt}>{new Date(post.publishedAt).toLocaleDateString('en-NG', { month: 'short', day: 'numeric', year: 'numeric' })}</time>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Single Layout */}
-      <section className="single-layout" style={{ padding: '3rem 0' }}>
-        <div className="container-custom">
-          <div className="article-main">
             {/* Featured Image */}
-            {post.featuredImage && (
-              <div className="article-featured-image">
-                <img src={post.featuredImage} alt={post.title} loading="lazy" />
+            <figure className="mb-8">
+              <div className="aspect-[16/9] rounded-xl overflow-hidden bg-gray-100 shadow-sm">
+                <MediaImage
+                  src={post.featuredImage}
+                  alt={post.title}
+                  priority
+                  fallbackTitle={post.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              {post.imageCaption && (
+                <figcaption className="text-xs text-gray-500 mt-2.5 italic">
+                  {post.imageCaption}
+                </figcaption>
+              )}
+            </figure>
+
+            {/* Article Prose */}
+            <div
+              className="twd-article-prose max-w-[68ch]"
+              dangerouslySetInnerHTML={{ __html: post.content }}
+            />
+
+            {/* Topic Tags */}
+            {post.tags.length > 0 && (
+              <div className="mt-8 flex flex-wrap items-center gap-2 text-xs text-gray-500">
+                <span className="font-display font-bold text-[#090D18] mr-1">Topics:</span>
+                {post.tags.map((tag, idx) => (
+                  <span key={tag} className="inline-flex items-center gap-2">
+                    <Link
+                      href={`/tag/${tag.toLowerCase().replace(/\s+/g, '-')}`}
+                      className="text-gray-600 hover:text-[#E50914] font-medium underline underline-offset-2 transition-colors"
+                    >
+                      {tag}
+                    </Link>
+                    {idx < post.tags.length - 1 && <span aria-hidden="true">·</span>}
+                  </span>
+                ))}
               </div>
             )}
 
-            {/* Article Content */}
-            <div className="article-content" dangerouslySetInnerHTML={{ __html: post.content }} />
+            {/* Social Share Buttons */}
+            <ArticleShareButtons title={post.title} slug={post.slug} />
 
-            {/* Social Share */}
-            <div className="social-share">
-              <button className="share-btn" onClick={() => window.location.href = `https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`} title="Share on Facebook">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" dangerouslySetInnerHTML={{ __html: '<path d="M12 2.04C6.5 2.04 2 6.53 2 12.06c0 5.22 4.07 9.53 9.26 9.95.68.09.84-.25.84-.56v-3.14c-3.28.58-3.96-1.21-3.96-1.21-.52-1.23-1.28-1.48-1.28-1.48-1-.68.07-.67.07-.67 1.25.09.92 1.22 1.22 1.22 1.22 2.04 2.99 4.82 2.12 6.56 1.64.37-.97.62-1.95 1.02-2.85-2.6-.27-5.34-1.3-5.34-6.08 0-1.34.47-2.43 1.24-3.29-.12-.32-.58-1.61.1-3.37 0 0 1-.32 3.24 1.21.96-.27 1.98-.41 3-.44 1.06.03 2.04.25 3 .44 2.24-1.53 3.24-1.21 3.24-1.21.68 1.76.22 3.05.1 3.37.77.86 1.24 1.95 1.24 3.29 0 4.78-2.74 5.81-5.34 6.08.41.38.64.9.64 1.47v3.9c0 .31.15.66.83.55 5.21-.42 9.26-4.73 9.26-9.95 0-5.53-4.49-10.02-10-10.02z" />'}} />
-              </button>
-              <button className="share-btn" onClick={() => window.location.href = `https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(post.title)}`} title="Share on Twitter">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" dangerouslySetInnerHTML={{ __html: '<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.45-6.231z" />'}} />
-              </button>
-              <button className="share-btn" onClick={() => window.location.href = `mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent(window.location.href)}`} title="Share via Email">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" dangerouslySetInnerHTML={{ __html: '<path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6zm-2 0l-8 5-8-5V6L4 6c0 .55.45 1 1 1h14c.55 0 1-.45 1-1z" />'}} />
-              </button>
+            {/* Author Profile Bio Box */}
+            <div className="bg-[#F8FAFC] border border-gray-200 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+              <div
+                className="w-14 h-14 rounded-full text-white font-display font-extrabold text-lg flex items-center justify-center shrink-0"
+                style={{ backgroundColor: post.author.avatarColor }}
+              >
+                {post.author.initials}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs text-gray-500 font-medium">Written by</p>
+                <Link
+                  href={`/author/${post.author.slug}`}
+                  className="font-display font-extrabold text-base text-[#090D18] hover:text-[#E50914] transition-colors"
+                >
+                  {post.author.name}
+                </Link>
+                <p className="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">
+                  {post.author.bio}
+                </p>
+              </div>
+              <Link
+                href={`/author/${post.author.slug}`}
+                className="text-xs font-display font-bold text-[#E50914] hover:underline whitespace-nowrap shrink-0"
+              >
+                View all articles →
+              </Link>
             </div>
 
-            {/* Reading Progress */}
-            <ReadingProgress />
+            {/* Previous / Next Article Navigation */}
+            <nav
+              aria-label="Adjacent articles"
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8 pt-6 border-t border-gray-200"
+            >
+              {prev ? (
+                <Link
+                  href={`/post/${prev.slug}`}
+                  className="group p-4 rounded-xl border border-gray-200 hover:border-[#E50914] transition-colors"
+                >
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-gray-500 mb-1">
+                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                    Previous Story
+                  </span>
+                  <p className="font-display font-bold text-sm text-[#090D18] group-hover:text-[#E50914] line-clamp-2">
+                    {prev.title}
+                  </p>
+                </Link>
+              ) : (
+                <div className="p-4 rounded-xl border border-gray-100 text-xs text-gray-400">
+                  Start of archive
+                </div>
+              )}
+
+              {next ? (
+                <Link
+                  href={`/post/${next.slug}`}
+                  className="group p-4 rounded-xl border border-gray-200 hover:border-[#E50914] transition-colors sm:text-right"
+                >
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-gray-500 mb-1 sm:justify-end">
+                    Next Story
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                  <p className="font-display font-bold text-sm text-[#090D18] group-hover:text-[#E50914] line-clamp-2">
+                    {next.title}
+                  </p>
+                </Link>
+              ) : (
+                <div className="p-4 rounded-xl border border-gray-100 text-xs text-gray-400 sm:text-right">
+                  End of archive
+                </div>
+              )}
+            </nav>
+
+            {/* Related Stories */}
+            <section className="mt-10 pt-8 border-t border-gray-200">
+              <h2 className="font-display font-extrabold text-xl text-[#090D18] mb-5">
+                Related Stories
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {related.map((rel) => (
+                  <Link
+                    key={rel.id}
+                    href={`/post/${rel.slug}`}
+                    className="group flex flex-col bg-[#F8FAFC] border border-gray-200 rounded-xl overflow-hidden hover:border-gray-300 hover:shadow-twd-card transition-all"
+                  >
+                    <div className="aspect-[16/10] overflow-hidden bg-gray-200">
+                      <MediaImage
+                        src={rel.thumbnail || rel.featuredImage}
+                        alt={rel.title}
+                        fallbackTitle={rel.title}
+                        className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-105"
+                      />
+                    </div>
+                    <div className="p-3.5 flex-1 flex flex-col">
+                      <h3 className="font-display font-bold text-sm leading-snug text-[#090D18] group-hover:text-[#E50914] line-clamp-2 mb-2">
+                        {rel.title}
+                      </h3>
+                      <span className="text-xs text-gray-500 inline-flex items-center gap-1 mt-auto">
+                        <Clock className="w-3 h-3" aria-hidden="true" />
+                        {rel.timeAgo}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </section>
+
+            {/* Interactive Reader Comments */}
+            <ArticleComments postTitle={post.title} />
+          </article>
+
+          {/* RIGHT: STICKY SIDEBAR (4 cols) */}
+          <div className="lg:col-span-4 lg:sticky lg:top-20">
+            <NewsSidebar />
           </div>
         </div>
-      </section>
-
-      <Footer />
-    </main>
-  );
-}
-
-function ReadingProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      setProgress(scrolled);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  return (
-    <div className="reading-progress-container">
-      <div className="reading-progress-bar" style={{ width: `${progress}%` }}></div>
+      </div>
     </div>
   );
 }

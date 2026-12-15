@@ -55,14 +55,14 @@ export default function PopupNewsletter({ siteName }: { siteName: string }) {
         </button>
         <span className="eyebrow">Stay informed</span>
         <h2 className="font-display font-bold text-2xl mt-2">
-          Join {siteName}'s newsletter
+          Join {siteName}&apos;s newsletter
         </h2>
         <p className="text-sm text-ink/70 mt-2">
-          The day's essential stories, delivered before breakfast. No spam, unsubscribe anytime.
+          The day&apos;s essential stories, delivered before breakfast. No spam, unsubscribe anytime.
         </p>
 
         {status === 'done' ? (
-          <p className="text-sm mt-5 text-wire font-medium">You're in. Check your inbox to confirm.</p>
+          <p className="text-sm mt-5 text-wire font-medium">You&apos;re in. Check your inbox to confirm.</p>
         ) : (
           <form onSubmit={subscribe} className="mt-5 flex flex-col gap-3">
             <input

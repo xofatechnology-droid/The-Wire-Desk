@@ -31,18 +31,33 @@
 				<div class="top-bar-social">
 					<?php
 					$socials = array(
-						'twd_facebook'  => 'https://facebook.com/',
-						'twd_twitter'   => 'https://twitter.com/',
-						'twd_instagram' => 'https://instagram.com/',
-						'twd_linkedin'  => 'https://linkedin.com/',
-						'twd_youtube'   => 'https://youtube.com/',
+						'twd_youtube'   => array(
+							'label' => __( 'YouTube', 'twd' ),
+							'svg'   => '<path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>',
+						),
+						'twd_facebook'  => array(
+							'label' => __( 'Facebook', 'twd' ),
+							'svg'   => '<path fill="currentColor" d="M13.5 22v-8.8h3l.5-3.4h-3.5V7.6c0-1 .3-1.7 1.7-1.7h1.8V2.8c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.6v2.5H6.8v3.4h3V22h3.7z"/>',
+						),
+						'twd_twitter'   => array(
+							'label' => __( 'X (Twitter)', 'twd' ),
+							'svg'   => '<path fill="currentColor" d="M18.2 2.25h3.3l-7.2 8.26L22.8 21.75h-6.6l-5.2-6.8-5.9 6.8H1.8l7.7-8.83L1.2 2.25h6.8l4.7 6.2 5.5-6.2zm-1.1 17.5h1.8L6.9 4.1H5l12.1 15.65z"/>',
+						),
+						'twd_instagram' => array(
+							'label' => __( 'Instagram', 'twd' ),
+							'svg'   => '<path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1.1.4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1.1.4-2.2.4-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4a3.9 3.9 0 0 1-1.4-.9 3.9 3.9 0 0 1-.9-1.4c-.2-.4-.4-1.1-.4-2.2-.1-1.3-.1-1.6-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1.1-.4 2.2-.4 1.3-.1 1.6-.1 4.9-.1zm0 3.8a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 9.9a3.9 3.9 0 1 1 0-7.8 3.9 3.9 0 0 1 0 7.8zm6.2-11.4a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/>',
+						),
+						'twd_linkedin'  => array(
+							'label' => __( 'LinkedIn', 'twd' ),
+							'svg'   => '<path fill="currentColor" d="M6.9 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0zM3 8.5h3.8V21H3V8.5zm6.5 0h3.6v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-3.8v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9.5V8.5z"/>',
+						),
 					);
-					foreach ( $socials as $key => $default ) {
+					foreach ( $socials as $key => $info ) {
 						$url = twd_get_social( $key );
 						if ( $url ) :
 							?>
-							<a class="social-icon" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr( $key ); ?>">
-								<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-2 15l-5-5 1.4-1.4L10 14.2l3.7-3.7 1.4 1.4L10 17zM12 17c-2.2 0-4-1.8-4-4 0-2.2 1.8-4 4-4s4 1.8 4 4-1.8 4-4 4zm4-10c0-1.1-.9-2-2-2s-2 .9-2 2 0 2 2 2 2-.9 2-2m-7 1c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/></svg>
+							<a class="social-icon" href="<?php echo esc_url( $url ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $info['label'] ); ?>">
+								<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><?php echo $info['svg']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></svg>
 							</a>
 						<?php endif;
 					}

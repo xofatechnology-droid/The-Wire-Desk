@@ -20,6 +20,7 @@ define( 'TWD_THEME_DIR', get_template_directory() );
 require_once TWD_THEME_DIR . '/inc/theme-setup.php';
 require_once TWD_THEME_DIR . '/inc/customizer.php';
 require_once TWD_THEME_DIR . '/inc/theme-functions.php';
+require_once TWD_THEME_DIR . '/inc/demo-importer.php';
 
 /**
  * Initialize theme.
@@ -128,7 +129,7 @@ add_action( 'wp_enqueue_scripts', 'twd_assets' );
 
 function twd_assets() {
 	wp_enqueue_style( 'twd-style', get_stylesheet_uri(), array(), TWD_VERSION );
-	wp_enqueue_style( 'twd-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap', array(), TWD_VERSION );
+	wp_enqueue_style( 'twd-fonts', 'https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap', array(), TWD_VERSION );
 
 	wp_enqueue_script( 'twd-theme-js', TWD_THEME_URI . '/js/theme.js', array(), TWD_VERSION, true );
 
