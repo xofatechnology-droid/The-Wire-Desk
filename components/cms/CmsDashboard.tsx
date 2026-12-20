@@ -151,6 +151,7 @@ export function CmsDashboard({
   onSessionExpired,
   onSignOut,
 }: CmsDashboardProps) {
+  const isDemo = authUser.role === 'Demo Preview';
   const [activeTab, setActiveTab] = useState<TabKey>('articles');
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [profileOpen, setProfileOpen] = useState(false);
@@ -328,6 +329,51 @@ export function CmsDashboard({
   const handleSaveArticle = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formTitle.trim()) return;
+    if (isDemo) {
+      const nowIso = new Date().toISOString();
+      if (editingArticle) {
+        setArticles((prev) =>
+          prev.map((a) =>
+            a.id === editingArticle.id
+              ? {
+                  ...a,
+                  title: formTitle.trim(),
+                  excerpt: formExcerpt.trim() || a.excerpt,
+                  content: formContent.trim() || a.content,
+                  category: formCategory,
+                  authorId: formAuthorId,
+                  status: formStatus,
+                  thumbnail: formThumb,
+                  featuredImage: formThumb,
+                  isTopStory: formTopStory,
+                }
+              : a
+          )
+        );
+        notify('Preview updated locally (Demo Mode — live site unchanged)');
+      } else {
+        const previewArt: ApiArticle = {
+          id: `demo-${Date.now()}`,
+          slug: formTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'demo-article',
+          title: formTitle.trim(),
+          subtitle: formExcerpt.trim() || formTitle.trim(),
+          excerpt: formExcerpt.trim() || formTitle.trim(),
+          content: formContent.trim() || `<p>${formTitle.trim()}</p>`,
+          category: formCategory,
+          authorId: formAuthorId,
+          featuredImage: formThumb,
+          thumbnail: formThumb,
+          publishedAt: nowIso,
+          featured: formTopStory,
+          isTopStory: formTopStory,
+          status: formStatus,
+        };
+        setArticles((prev) => [previewArt, ...prev]);
+        notify('Preview article added locally (Demo Mode — live site unchanged)');
+      }
+      setEditorOpen(false);
+      return;
+    }
     setSavingArticle(true);
     try {
       const payload = {
@@ -366,6 +412,13 @@ export function CmsDashboard({
 
   const handleDeleteArticles = async (ids: string[]) => {
     if (ids.length === 0) return;
+    if (isDemo) {
+      const idSet = new Set(ids);
+      setArticles((prev) => prev.filter((a) => !idSet.has(a.id)));
+      setSelectedIds((prev) => prev.filter((id) => !idSet.has(id)));
+      notify(`Removed ${ids.length} article${ids.length > 1 ? 's' : ''} in local preview (Demo Mode)`);
+      return;
+    }
     const res = await authFetch(`/api/cms/articles?ids=${encodeURIComponent(ids.join(','))}`, {
       method: 'DELETE',
     });
@@ -417,6 +470,10 @@ export function CmsDashboard({
   };
 
   const handleSaveBrand = async () => {
+    if (isDemo) {
+      notify('Brand preview updated locally (Demo Mode — live site unchanged)');
+      return;
+    }
     setSavingBrand(true);
     try {
       const res = await authFetch('/api/cms/brand', {
@@ -437,6 +494,11 @@ export function CmsDashboard({
 
   const toggleCommentStatus = async (c: ApiComment) => {
     const next = c.status === 'Approved' ? 'Pending' : 'Approved';
+    if (isDemo) {
+      setComments((prev) => prev.map((item) => (item.id === c.id ? { ...item, status: next } : item)));
+      notify(`Preview comment marked ${next} (Demo Mode)`);
+      return;
+    }
     const res = await authFetch('/api/customers/comments', {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
@@ -449,6 +511,11 @@ export function CmsDashboard({
   };
 
   const deleteComment = async (id: string) => {
+    if (isDemo) {
+      setComments((prev) => prev.filter((c) => c.id !== id));
+      notify('Preview comment removed locally (Demo Mode)');
+      return;
+    }
     const res = await authFetch(`/api/customers/comments?id=${encodeURIComponent(id)}`, {
       method: 'DELETE',
     });
@@ -459,6 +526,11 @@ export function CmsDashboard({
   };
 
   const deleteSubscriber = async (id: string) => {
+    if (isDemo) {
+      setSubscribers((prev) => prev.filter((s) => s.id !== id));
+      notify('Sample subscriber removed locally (Demo Mode)');
+      return;
+    }
     const res = await authFetch(`/api/customers/subscribers?id=${encodeURIComponent(id)}`, {
       method: 'DELETE',
     });
@@ -619,6 +691,26 @@ export function CmsDashboard({
             </div>
           </div>
         </header>
+
+        {isDemo && (
+          <div className="bg-amber-50 border-b border-amber-200 px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-950">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex items-center px-2 py-0.5 rounded font-bold bg-amber-200/80 text-amber-950 uppercase tracking-wide text-[10px]">
+                Demo Preview
+              </span>
+              <span>
+                You are previewing the admin workspace in sandbox mode. Try editing articles or brand settings—changes stay local and will not alter live site data or expose private customer records.
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={onSignOut}
+              className="px-3 py-1 rounded-md bg-[#111827] hover:bg-black text-white font-semibold text-xs shrink-0 transition-colors"
+            >
+              Sign In as Admin
+            </button>
+          </div>
+        )}
 
         {/* WORKSPACE + RIGHT BRAND SETTINGS PANEL */}
         <div className="flex-1 p-4 sm:p-6 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">

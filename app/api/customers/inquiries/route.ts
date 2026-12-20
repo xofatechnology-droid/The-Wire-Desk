@@ -1,12 +1,27 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { extractBearerToken, verifySessionToken } from '@/lib/auth';
+import { extractBearerToken, isSuperAdmin, verifySessionToken } from '@/lib/auth';
 import { addInquiry, listInquiries } from '@/lib/customer-store';
+
+const DEMO_INQUIRIES = [
+  {
+    id: 'demo-inq-1',
+    type: 'advertise' as const,
+    name: 'Sample Media Partner',
+    email: 'partner.preview@example.com',
+    category: 'Homepage Sponsorship',
+    message: 'Sample advertising inquiry shown in Demo Preview mode. Live customer inquiries are hidden until administrator sign-in.',
+    submittedAt: '2026-01-20T11:00:00.000Z',
+  },
+];
 
 export async function GET(request: NextRequest) {
   const token = extractBearerToken(request.headers.get('authorization'));
   const user = verifySessionToken(token);
   if (!user) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+  if (!isSuperAdmin(user)) {
+    return NextResponse.json({ inquiries: DEMO_INQUIRIES, previewOnly: true });
   }
 
   return NextResponse.json({ inquiries: listInquiries() });

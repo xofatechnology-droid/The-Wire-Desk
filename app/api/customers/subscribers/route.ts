@@ -1,12 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { extractBearerToken, verifySessionToken } from '@/lib/auth';
+import { extractBearerToken, isSuperAdmin, verifySessionToken } from '@/lib/auth';
 import { addSubscriber, listSubscribers, removeSubscriber } from '@/lib/customer-store';
+
+const DEMO_SUBSCRIBERS = [
+  { id: 'demo-sub-1', email: 'reader.preview@example.com', subscribedAt: '2026-01-15T09:30:00.000Z', status: 'Active' as const },
+  { id: 'demo-sub-2', email: 'markets.digest@example.com', subscribedAt: '2026-01-18T14:15:00.000Z', status: 'Active' as const },
+];
 
 export async function GET(request: NextRequest) {
   const token = extractBearerToken(request.headers.get('authorization'));
   const user = verifySessionToken(token);
   if (!user) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+  if (!isSuperAdmin(user)) {
+    return NextResponse.json({ subscribers: DEMO_SUBSCRIBERS, previewOnly: true });
   }
 
   return NextResponse.json({ subscribers: listSubscribers() });
@@ -35,6 +43,9 @@ export async function DELETE(request: NextRequest) {
   const user = verifySessionToken(token);
   if (!user) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+  if (!isSuperAdmin(user)) {
+    return NextResponse.json({ error: 'Demo Preview mode is read-only.' }, { status: 403 });
   }
 
   const id = request.nextUrl.searchParams.get('id') || '';

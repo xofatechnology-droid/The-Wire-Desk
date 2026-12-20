@@ -3,7 +3,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
-import { extractBearerToken, verifySessionToken } from '@/lib/auth';
+import { extractBearerToken, isSuperAdmin, verifySessionToken } from '@/lib/auth';
 import type { SiteInfoConfig } from '@/lib/site-info';
 
 const SITE_INFO_PATH = path.resolve(process.cwd(), 'data', 'info', 'site.json');
@@ -48,6 +48,12 @@ export async function PUT(request: NextRequest) {
   const user = requireAdmin(request);
   if (!user) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+  if (!isSuperAdmin(user)) {
+    return NextResponse.json(
+      { error: 'Demo Preview mode is read-only. Sign in as an administrator to update brand settings.' },
+      { status: 403 }
+    );
   }
 
   const body = await request.json().catch(() => null);
