@@ -15,10 +15,12 @@ import {
   ArrowRight,
   Clock,
   Video,
+  Phone,
+  Mail,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { CATEGORIES, searchAllPosts } from '@/lib/data';
-import { MARKETPLACE_PRODUCT_URL, SITE_INFO } from '@/lib/site-info';
+import { MARKETPLACE_HOME_URL, MARKETPLACE_PRODUCT_URL, SITE_INFO } from '@/lib/site-info';
 
 const WEATHER_CITIES = [
   { city: 'Lagos', temp: '28°C', condition: 'Partly Sunny', icon: 'sun' },
@@ -40,7 +42,23 @@ export function Header() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [dateDisplay, setDateDisplay] = useState('Mon, Dec 14, 2026');
   const [timeDisplay, setTimeDisplay] = useState('WAT');
+  const [salesBarHeight, setSalesBarHeight] = useState(58);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const salesBarRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = salesBarRef.current;
+    if (!el) return;
+    const measure = () => setSalesBarHeight(el.getBoundingClientRect().height);
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    ro?.observe(el);
+    window.addEventListener('resize', measure, { passive: true });
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
 
   useEffect(() => {
     const updateClock = () => {
@@ -118,6 +136,50 @@ export function Header() {
 
   return (
     <header className="w-full bg-white shadow-sm relative z-40" id="site-header">
+      {/* 0. FLOATING XOFA MARKETPLACE & SALES CONTACT BAR */}
+      <div
+        ref={salesBarRef}
+        className="fixed top-0 left-0 right-0 z-[55] bg-[#111827]/95 backdrop-blur-md text-white border-b border-white/15 py-2.5 shadow-md"
+      >
+        <div className="twd-container flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-5">
+            <a
+              href={`tel:${SITE_INFO.contact.phone.replace(/[^\d+]/g, '')}`}
+              className="inline-flex items-center gap-2 text-base sm:text-[17px] font-normal text-white hover:text-[#ff6b72] transition-colors whitespace-nowrap"
+            >
+              <Phone className="w-[18px] h-[18px] text-[#E50914] shrink-0" aria-hidden="true" />
+              <span>{SITE_INFO.contact.phone}</span>
+            </a>
+            <span className="hidden sm:inline text-white/30" aria-hidden="true">|</span>
+            <a
+              href={`mailto:${SITE_INFO.contact.email}`}
+              className="inline-flex items-center gap-2 text-base sm:text-[17px] font-normal text-white hover:text-[#ff6b72] transition-colors whitespace-nowrap"
+            >
+              <Mail className="w-[18px] h-[18px] text-[#E50914] shrink-0" aria-hidden="true" />
+              <span>{SITE_INFO.contact.email}</span>
+            </a>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <a
+              href={MARKETPLACE_PRODUCT_URL}
+              className="wiredesk-get-template-cta"
+              title="Get The Wire Desk Template"
+            >
+              Get Template &rarr;
+            </a>
+            <a
+              href={MARKETPLACE_HOME_URL}
+              className="wiredesk-marketplace-backlink"
+              title="Back to XOFA Marketplace"
+            >
+              &larr; Back to Marketplace
+            </a>
+          </div>
+        </div>
+      </div>
+      <div style={{ height: salesBarHeight }} aria-hidden="true" />
+
       {/* 1. TOP UTILITY BAR */}
       <div className="bg-[#090D18] text-gray-200 text-xs border-b border-white/10">
         <div className="twd-container flex items-center justify-between h-9 gap-3">
@@ -177,16 +239,8 @@ export function Header() {
             </div>
           </div>
 
-          {/* Right: Marketplace Backlink, Utility Links & Social Media Icons */}
+          {/* Right: Utility Links & Social Media Icons */}
           <div className="flex items-center gap-3 sm:gap-4 shrink-0">
-            <a
-              href={MARKETPLACE_PRODUCT_URL}
-              className="wiredesk-marketplace-backlink !py-0.5 !px-2.5 !text-[11px]"
-              title="Back to XOFA Marketplace"
-            >
-              &larr; Marketplace
-            </a>
-
             <div className="hidden sm:flex items-center gap-2.5 text-gray-300">
               <Link href="/about-us" className="hover:text-white transition-colors whitespace-nowrap">
                 About Us
@@ -330,9 +384,10 @@ export function Header() {
 
       {/* 3. STICKY PRIMARY NAVIGATION BAR */}
       <div
+        style={scrolled ? { top: salesBarHeight } : undefined}
         className={`w-full transition-all duration-200 ${
           scrolled
-            ? 'fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md py-2 shadow-md'
+            ? 'fixed left-0 right-0 z-50 bg-white/95 backdrop-blur-md py-2 shadow-md'
             : 'pb-3 bg-white'
         }`}
       >

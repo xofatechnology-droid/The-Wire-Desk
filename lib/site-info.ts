@@ -64,4 +64,6 @@ export interface SiteInfoConfig {
 export const MARKETPLACE_PRODUCT_URL =
   'https://www.xofa-technology.com/product/xofa-wiredesk-008';
 
+export const MARKETPLACE_HOME_URL = 'https://www.xofa-technology.com';
+
 export const SITE_INFO: SiteInfoConfig = siteInfoData as SiteInfoConfig;

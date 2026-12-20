@@ -39,13 +39,18 @@ export function ReadingProgressBar() {
 
 export function ArticleShareButtons({ title, slug }: { title: string; slug: string }) {
   const [copied, setCopied] = useState(false);
+  const fallbackOrigin = (
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://thewiredesk.news.xofa-technology.com'
+  ).replace(/\/$/, '');
+  const [shareUrl, setShareUrl] = useState(`${fallbackOrigin}/post/${slug}`);
 
-  const getUrl = () =>
-    typeof window !== 'undefined' ? window.location.href : `https://the-wire-desk.example/post/${slug}`;
+  useEffect(() => {
+    setShareUrl(window.location.href);
+  }, [slug]);
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(getUrl());
+      await navigator.clipboard.writeText(shareUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -61,7 +66,7 @@ export function ArticleShareButtons({ title, slug }: { title: string; slug: stri
       </span>
 
       <a
-        href={`https://x.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(getUrl())}`}
+        href={`https://x.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(shareUrl)}`}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111827] hover:bg-[#090D18] text-white text-xs font-semibold transition-colors"
@@ -69,7 +74,7 @@ export function ArticleShareButtons({ title, slug }: { title: string; slug: stri
         X / Twitter
       </a>
       <a
-        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(getUrl())}`}
+        href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#1877F2] hover:bg-[#155EEF] text-white text-xs font-semibold transition-colors"
@@ -77,7 +82,7 @@ export function ArticleShareButtons({ title, slug }: { title: string; slug: stri
         Facebook
       </a>
       <a
-        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(getUrl())}`}
+        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
         target="_blank"
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0A66C2] hover:bg-[#084D94] text-white text-xs font-semibold transition-colors"
@@ -85,7 +90,7 @@ export function ArticleShareButtons({ title, slug }: { title: string; slug: stri
         LinkedIn
       </a>
       <a
-        href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(getUrl())}`}
+        href={`mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(shareUrl)}`}
         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-[#090D18] text-xs font-semibold transition-colors"
       >
         <Mail className="w-3.5 h-3.5" aria-hidden="true" />

@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { ArrowUp, Mail, MapPin, Phone, CheckCircle2 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { CATEGORIES } from '@/lib/data';
-import { MARKETPLACE_PRODUCT_URL, SITE_INFO } from '@/lib/site-info';
+import { MARKETPLACE_HOME_URL, MARKETPLACE_PRODUCT_URL, SITE_INFO } from '@/lib/site-info';
 
 export function Footer() {
   const [email, setEmail] = useState('');
@@ -37,7 +37,7 @@ export function Footer() {
 
   return (
     <footer className="bg-[#090D18] text-gray-300 mt-10 border-t border-white/10" id="site-footer">
-      <div className="twd-container py-10">
+      <div className="twd-container pt-10 pb-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
           {/* Column 1: Brand, Tagline & Description */}
           <div className="lg:col-span-4 lg:pr-6 lg:border-r lg:border-white/10">
@@ -183,20 +183,26 @@ export function Footer() {
                 </a>
               </div>
 
-              <div className="mt-4 space-y-1.5 text-xs text-gray-400">
+              <div className="mt-4 space-y-2 text-xs text-gray-400">
                 <p className="flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#E50914] shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#E50914] shrink-0" />
                   <span>{SITE_INFO.contact.summaryLocation}</span>
                 </p>
                 <p className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-[#E50914] shrink-0" />
-                  <a href={`mailto:${SITE_INFO.contact.email}`} className="hover:text-white transition-colors">
+                  <Mail className="w-[18px] h-[18px] text-[#E50914] shrink-0" />
+                  <a
+                    href={`mailto:${SITE_INFO.contact.email}`}
+                    className="text-base sm:text-[17px] font-normal text-white hover:text-[#ff6b72] transition-colors break-all"
+                  >
                     {SITE_INFO.contact.email}
                   </a>
                 </p>
                 <p className="flex items-center gap-2">
-                  <Phone className="w-3.5 h-3.5 text-[#E50914] shrink-0" />
-                  <a href={`tel:${SITE_INFO.contact.phone.replace(/[^\d+]/g, '')}`} className="hover:text-white transition-colors">
+                  <Phone className="w-[18px] h-[18px] text-[#E50914] shrink-0" />
+                  <a
+                    href={`tel:${SITE_INFO.contact.phone.replace(/[^\d+]/g, '')}`}
+                    className="text-base sm:text-[17px] font-normal text-white hover:text-[#ff6b72] transition-colors"
+                  >
                     {SITE_INFO.contact.phone}
                   </a>
                 </p>
@@ -205,8 +211,46 @@ export function Footer() {
           </div>
         </div>
 
+        {/* XOFA Marketplace & Sales Strip */}
+        <div className="border-y border-white/15 bg-[#111827]/90 rounded-xl px-5 py-4 mt-8 flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-5">
+            <a
+              href={`tel:${SITE_INFO.contact.phone.replace(/[^\d+]/g, '')}`}
+              className="inline-flex items-center gap-2 text-base sm:text-[17px] font-normal text-white hover:text-[#ff6b72] transition-colors whitespace-nowrap"
+            >
+              <Phone className="w-[18px] h-[18px] text-[#E50914] shrink-0" aria-hidden="true" />
+              <span>{SITE_INFO.contact.phone}</span>
+            </a>
+            <span className="hidden sm:inline text-white/30" aria-hidden="true">|</span>
+            <a
+              href={`mailto:${SITE_INFO.contact.email}`}
+              className="inline-flex items-center gap-2 text-base sm:text-[17px] font-normal text-white hover:text-[#ff6b72] transition-colors whitespace-nowrap"
+            >
+              <Mail className="w-[18px] h-[18px] text-[#E50914] shrink-0" aria-hidden="true" />
+              <span>{SITE_INFO.contact.email}</span>
+            </a>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={MARKETPLACE_PRODUCT_URL}
+              className="wiredesk-get-template-cta"
+              title="Get The Wire Desk Template"
+            >
+              Get Template &rarr;
+            </a>
+            <a
+              href={MARKETPLACE_HOME_URL}
+              className="wiredesk-marketplace-backlink"
+              title="Back to XOFA Marketplace"
+            >
+              &larr; Back to Marketplace
+            </a>
+          </div>
+        </div>
+
         {/* Bottom Copyright Bar + Back to Top */}
-        <div className="mt-8 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <div className="mt-6 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
           <div>
             <p>© {new Date().getFullYear()} {SITE_INFO.brand.siteTitle}. All rights reserved.</p>
             <p className="text-gray-500 mt-0.5">{SITE_INFO.brand.footerTagline}</p>
@@ -218,13 +262,6 @@ export function Footer() {
             <Link href="/terms-conditions" className="hover:text-white transition-colors">
               Terms of Use
             </Link>
-            <a
-              href={MARKETPLACE_PRODUCT_URL}
-              className="wiredesk-marketplace-backlink"
-              title="Back to XOFA Marketplace"
-            >
-              &larr; Back to Marketplace
-            </a>
             <button
               type="button"
               onClick={scrollToTop}
