@@ -4,7 +4,7 @@ import { SITE_URL_CONST } from '@/lib/seo';
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: ['/admin', '/crud', '/crud.png', '/api'] },
+      { userAgent: '*', allow: '/', disallow: ['/desk-portal', '/api'] },
     ],
     sitemap: `${SITE_URL_CONST}/sitemap.xml`,
   };

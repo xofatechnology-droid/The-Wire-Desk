@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useBrandSettings } from '@/components/BrandProvider';
+import { SITE_INFO } from '@/lib/site-info';
 
 interface BrandLogoProps {
   variant?: 'light' | 'dark';
@@ -9,7 +9,7 @@ interface BrandLogoProps {
 }
 
 export function BrandLogo({ variant = 'light', compact = false }: BrandLogoProps) {
-  const { brand } = useBrandSettings();
+  const brand = SITE_INFO.brand;
   const isDark = variant === 'dark';
 
   const titleParts = brand.siteTitle.trim().split('-');

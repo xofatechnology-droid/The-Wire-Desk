@@ -190,10 +190,6 @@ export function Header() {
               <Link href="/advertise" className="hover:text-white transition-colors whitespace-nowrap">
                 Advertise
               </Link>
-              <span className="text-gray-600" aria-hidden="true">|</span>
-              <Link href="/crud" className="hover:text-white text-[#F87171] font-semibold transition-colors whitespace-nowrap">
-                CMS
-              </Link>
             </div>
 
             <div className="flex items-center gap-2.5 text-gray-300">

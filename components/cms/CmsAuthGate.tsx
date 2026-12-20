@@ -14,7 +14,7 @@ import {
   Loader2,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
-import { CrudDashboard } from '@/components/crud/CrudDashboard';
+import { CmsDashboard } from '@/components/cms/CmsDashboard';
 
 export interface AuthenticatedAdmin {
   email: string;
@@ -28,8 +28,8 @@ interface AuthStatusResponse {
   emailHint: string | null;
 }
 
-export function CrudAuthGate() {
-  // Bearer token is stored strictly in React memory (never localStorage or sessionStorage)
+export function CmsAuthGate() {
+  // Signed session token is kept strictly in React memory (never localStorage or sessionStorage)
   const [token, setToken] = useState<string | null>(null);
   const [user, setUser] = useState<AuthenticatedAdmin | null>(null);
 
@@ -65,25 +65,6 @@ export function CrudAuthGate() {
     fetchStatus();
   }, [fetchStatus]);
 
-  const verifyServerSession = useCallback(async (): Promise<boolean> => {
-    if (!token) return false;
-    try {
-      const res = await fetch('/api/auth/me', {
-        headers: { Authorization: `Bearer ${token}` },
-        cache: 'no-store',
-      });
-      if (!res.ok) {
-        setToken(null);
-        setUser(null);
-        setError('Your session expired or was revoked. Please sign in again.');
-        return false;
-      }
-      return true;
-    } catch {
-      return false;
-    }
-  }, [token]);
-
   const handleSignOut = useCallback(async () => {
     if (token) {
       try {
@@ -92,7 +73,7 @@ export function CrudAuthGate() {
           headers: { Authorization: `Bearer ${token}` },
         });
       } catch {
-        // clear local session regardless
+        // Clear client session regardless
       }
     }
     setToken(null);
@@ -125,9 +106,7 @@ export function CrudAuthGate() {
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || 'Setup failed.');
-        if (res.status === 403) {
-          fetchStatus();
-        }
+        if (res.status === 403) fetchStatus();
         return;
       }
       setToken(data.token);
@@ -135,7 +114,7 @@ export function CrudAuthGate() {
       setPassword('');
       setConfirmPassword('');
     } catch {
-      setError('Network error while setting up admin account.');
+      setError('Network error while configuring administrator account.');
     } finally {
       setSubmitting(false);
     }
@@ -154,9 +133,7 @@ export function CrudAuthGate() {
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || 'Invalid credentials.');
-        if (res.status === 409) {
-          fetchStatus();
-        }
+        if (res.status === 409) fetchStatus();
         return;
       }
       setToken(data.token);
@@ -169,13 +146,17 @@ export function CrudAuthGate() {
     }
   };
 
-  // Authenticated state: render the full CMS & Brand Settings dashboard
   if (token && user) {
     return (
-      <CrudDashboard
+      <CmsDashboard
         authUser={user}
         authToken={token}
-        verifySession={verifyServerSession}
+        onSessionExpired={() => {
+          setToken(null);
+          setUser(null);
+          setError('Your session expired or was revoked. Please sign in again.');
+          fetchStatus();
+        }}
         onSignOut={handleSignOut}
       />
     );
@@ -185,7 +166,6 @@ export function CrudAuthGate() {
 
   return (
     <div className="min-h-screen bg-[#090D18] flex flex-col justify-between px-4 py-8 relative overflow-hidden">
-      {/* Subtle architectural radial glow */}
       <div
         className="pointer-events-none absolute inset-0 opacity-30"
         style={{
@@ -220,19 +200,19 @@ export function CrudAuthGate() {
                 </div>
                 <div>
                   <h1 className="font-display font-extrabold text-xl text-[#111827] leading-tight">
-                    {isSetup ? 'First-Run Admin Setup' : 'Newsroom CMS Sign In'}
+                    {isSetup ? 'First-Run Admin Setup' : 'Editorial Desk Sign In'}
                   </h1>
                   <p className="text-xs text-gray-500 mt-0.5">
                     {isSetup
-                      ? 'Claim your Super Administrator credentials to unlock the CMS'
-                      : 'Verify your identity to manage articles & brand settings'}
+                      ? 'Claim your administrator password to unlock the private CMS'
+                      : 'Sign in to manage articles, audience records & brand settings'}
                   </p>
                 </div>
               </div>
 
               {isSetup && (
                 <div className="mb-5 p-3.5 rounded-xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 leading-relaxed">
-                  <strong>One-time setup:</strong> Choose an admin email and strong password (8+ characters). This form locks automatically once claimed, or when <code className="font-mono font-semibold">ADMIN_PASSCODE</code> is configured in environment secrets.
+                  <strong>One-time setup:</strong> Create an administrator email and password (8+ characters). This setup locks permanently once claimed, or when <code className="font-mono font-semibold">ADMIN_PASSCODE</code> is set in environment secrets.
                 </div>
               )}
 
@@ -345,14 +325,14 @@ export function CrudAuthGate() {
                         ? 'Securing Account…'
                         : 'Verifying…'
                       : isSetup
-                      ? 'Create Admin & Enter CMS'
-                      : 'Sign In to CMS'}
+                      ? 'Create Admin & Enter Portal'
+                      : 'Sign In to Portal'}
                   </span>
                 </button>
               </form>
 
               <p className="text-[11px] text-gray-400 mt-5 text-center leading-relaxed">
-                Protected by server-verified signed sessions and salted password hashing. Sessions are kept in memory and automatically cleared when you sign out.
+                Protected by server-verified signed sessions and salted password hashing. Sessions stay in memory only and clear on sign out.
               </p>
             </>
           )}
@@ -360,7 +340,7 @@ export function CrudAuthGate() {
       </div>
 
       <p className="relative z-10 text-center text-xs text-gray-500 mt-6">
-        © 2025 The-Wire-Desk Newsroom CMS. All rights reserved.
+        © {new Date().getFullYear()} The-Wire-Desk Private Editorial Desk
       </p>
     </div>
   );

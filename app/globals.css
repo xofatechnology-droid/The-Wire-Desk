@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    --font-plus-jakarta: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-dm-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-jetbrains-mono: 'JetBrains Mono', ui-monospace, monospace;
     --twd-primary-red: #E50914;
     --twd-primary-red-dark: #B70C10;
     --twd-dark-navy: #111827;
