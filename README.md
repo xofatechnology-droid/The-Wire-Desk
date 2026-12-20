@@ -1,81 +1,98 @@
-# The Wire Desk — Production News Platform
+# The-Wire-Desk — Digital Newsroom & Editorial Platform
 
-Full-stack news publishing platform: Next.js 14 (App Router) + Supabase (Postgres, Auth, Storage) + Vercel.
+**Tagline:** *Real News. Clearer View.*
 
-## What's included
+The-Wire-Desk is a modern, full-stack digital journalism and media publishing platform built with **Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**. It combines a high-impact public newsroom with a private, password-protected Content Management System (`/desk-portal`) and a strict three-layer data architecture that keeps organization info, editorial content, and customer records completely separated from core application code.
 
-- **Public site**: hero slider, "developing" breaking-news ticker, sidebar (trending/newsletter/sections), category & tag pages, full-text search, single-article pages with related stories, share buttons.
-- **Admin panel** (`/admin`): dashboard, post editor (Markdown, drafts/publish, featured/breaking flags, categories, tags, cover image + inline YouTube/audio embeds), category manager, media library (Supabase Storage), site settings (branding, AdSense slot IDs, social links).
-- **SEO**: per-page metadata, Open Graph/Twitter cards, `NewsArticle` JSON-LD, dynamic `sitemap.xml`, `robots.txt`.
-- **Google AdSense**: script loader + `AdSlot` component wired into header/sidebar/in-article positions, plus `public/ads.txt`.
-- **Auth**: Supabase Auth email/password, protected `/admin/*` via middleware, row-level security in Postgres.
+---
 
-## 1. Supabase setup
+## Documentation Suite
 
-1. Create a project at [supabase.com](https://supabase.com).
-2. Go to **SQL Editor → New query**, paste the entire contents of `supabase/schema.sql`, and run it. This creates every table, RLS policy, the `increment_post_views` function, and a public `media` storage bucket.
-3. Go to **Authentication → Users → Add user** and create your first admin login (email + password). A `profiles` row is auto-created for them with `role = 'admin'` via a trigger.
-4. Go to **Project Settings → API** and copy:
-   - `Project URL` → `NEXT_PUBLIC_SUPABASE_URL`
-   - `anon public` key → `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-   - `service_role` key → `SUPABASE_SERVICE_ROLE_KEY` (server-only, never expose client-side)
+| Document | Audience | Contents |
+| :--- | :--- | :--- |
+| **[User & Editorial Guide](./docs/USER_GUIDE.md)** | Editors, Newsroom Managers, Administrators | Step-by-step instructions for browsing the site, accessing `/desk-portal`, using **Demo Preview**, publishing articles, managing brand identity, and moderating customer records. |
+| **[Technical & API Documentation](./docs/TECHNICAL_DOCUMENTATION.md)** | Engineers, DevOps, Security Reviewers | System architecture, separated data layers, complete route map, REST API specification, authentication & security model, and production deployment guide. |
+| **[Data Architecture Notes](./data/README.md)** | Developers & Operations | Folder layout and retention/git-ignore rules for `data/info/`, `data/content/`, and `data/customers/`. |
+| **[WordPress Theme Guide](./wp-theme/README.md)** | WordPress Administrators | Installation, customizer options, and setup guide for the companion WordPress theme in `/wp-theme`. |
 
-## 2. Local setup
+---
 
+## Key Capabilities
+
+### Public Newsroom Frontend
+- **Editorial Hero Slider & Latest News Sidebar** with photorealistic news photography, smooth slide transitions, and real-time timestamps.
+- **Category Icon Navigation & Section Hubs** covering Politics, Business, Technology, Health, World, Sports, Entertainment, and Lifestyle.
+- **Article Reading Experience** featuring reading progress bar, author bylines, social sharing, related stories, trending sidebar, and moderated reader comments.
+- **Full Editorial & Legal Pages**: Latest News, Top Stories, Trending News, Search, Author & Tag Archives, About Us, Contact Us, Advertise, Editorial Policy, Corrections Policy, Privacy Policy, and Terms & Conditions.
+- **SEO & Discovery**: Dynamic Open Graph & Twitter metadata, JSON-LD structured data, dynamic `sitemap.xml`, and `robots.txt`.
+
+### Private Editorial CMS (`/desk-portal`)
+- **Hidden & Unindexed**: Zero links on the public website; excluded from search engines via `robots: noindex, nofollow` and `robots.txt`.
+- **Two Access Modes**:
+  - **Administrator Access** (`Super Administrator`): First-run password claim or `ADMIN_PASSCODE` environment variable for full read/write publishing and customer data management.
+  - **Demo Login (Preview Admin)** (`Demo Preview`): One-click sandbox preview allowing stakeholders to explore the entire CMS UI without modifying live files or exposing real customer PII.
+- **Full Content & Brand Control**: Create/edit/preview/delete articles, toggle Top Stories, filter & export CSV, upload safe raster logos/favicons, and update brand title, tagline, and colors.
+- **Isolated Customer Data Console**: Moderate reader comments, manage newsletter subscribers, and review contact & advertising inquiries.
+
+### Three-Layer Separated Data Architecture
+All non-code data lives cleanly outside `app/`, `components/`, and `lib/`:
+- `data/info/site.json` — Brand identity, colors, bureau offices, contact details, and social channels.
+- `data/content/*.json` — Editorial catalog (`articles.json`, `categories.json`, `authors.json`, `media.json`).
+- `data/customers/runtime/*.json` — Live reader subscribers, comments, and inquiries (strictly git-ignored).
+
+---
+
+## Quick Start
+
+### Prerequisites
+- **Node.js 18.18+** (or Node.js 20 LTS)
+- **npm** or **Bun**
+
+### 1. Install Dependencies
 ```bash
 npm install
+```
+
+### 2. Configure Environment Variables
+```bash
 cp .env.example .env.local
-# fill in .env.local with the values from step 1
+```
+Edit `.env.local` as needed (see `.env.example` for descriptions):
+- Leave `ADMIN_PASSCODE` blank to use the one-time **First-Run Admin Setup** screen at `/desk-portal`, or set `ADMIN_PASSCODE` and `ADMIN_EMAIL` to enforce fixed server-side credentials.
+- Set `SESSION_SECRET` in production so signed sessions remain valid across server restarts.
+
+### 3. Run Locally
+```bash
 npm run dev
 ```
+- **Public Website:** `http://localhost:3000`
+- **Private Editorial CMS:** `http://localhost:3000/desk-portal`
 
-Visit `http://localhost:3000` for the site and `http://localhost:3000/admin/login` to sign in.
-
-## 3. Push to GitHub
-
+### 4. Production Build & Lint
 ```bash
-git init
-git add .
-git commit -m "Initial commit: production news platform"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
+npm run lint
+npm run build
+npm run start
 ```
 
-## 4. Deploy to Vercel
+---
 
-1. [vercel.com/new](https://vercel.com/new) → import the GitHub repo.
-2. Framework preset: **Next.js** (auto-detected).
-3. Add environment variables (same as `.env.local`, plus set `NEXT_PUBLIC_SITE_URL` to your final Vercel/custom domain).
-4. Deploy. Every push to `main` redeploys automatically.
+## Repository Layout
 
-## 5. Google AdSense
-
-1. Get approved at [adsense.google.com](https://adsense.google.com) and create ad units (header, sidebar, in-article) to get slot IDs.
-2. In `/admin/settings`, paste your `ca-pub-...` client ID and the three slot IDs.
-3. Edit `public/ads.txt` with the exact line AdSense gives you, commit, and redeploy (ads.txt must be served as a static file at your domain root — this repo already places it correctly).
-
-## 6. Publishing content
-
-- `/admin/posts/new` — write in Markdown. Drop `[youtube:VIDEO_ID_OR_FULL_URL]` or `[audio:https://file.mp3]` anywhere in the body to embed inline, in addition to the dedicated cover/YouTube/audio fields for the article header.
-- Mark a post **Featured** to put it in the homepage hero slider, or **Breaking** to put it in the developing ticker.
-- Categories and tags are managed from the sidebar; tags are created automatically if you type a new one into the post editor.
-
-## 7. Optional: instant revalidation
-
-Public pages use ISR (60s). For instant updates on publish, add a **Database Webhook** in Supabase (Database → Webhooks) on the `posts` table for INSERT/UPDATE/DELETE, pointing to:
-
+```text
+├── app/                     # Next.js App Router pages & REST API routes
+│   ├── api/
+│   │   ├── auth/            # Authentication & Demo Preview endpoints
+│   │   ├── cms/             # Authenticated editorial & brand CRUD routes
+│   │   ├── customers/       # Isolated reader comment, subscriber & inquiry routes
+│   │   └── revalidate/      # On-demand cache revalidation endpoint
+│   ├── desk-portal/         # Private, unindexed CMS portal
+│   └── ...                  # Public newsroom, archive, article & legal pages
+├── components/              # Modular React UI components
+│   └── cms/                 # Private CMS auth gate & dashboard workspace
+├── data/                    # Separated data layers (info, content, customers)
+├── docs/                    # User Guide & Technical Documentation
+├── lib/                     # Auth engine, data loaders, customer store, SEO & helpers
+├── public/                  # Static media & photorealistic editorial images
+└── wp-theme/                # Companion WordPress theme package
 ```
-https://your-domain.vercel.app/api/revalidate?secret=YOUR_REVALIDATE_SECRET
-```
-
-(`REVALIDATE_SECRET` must match the value in your Vercel environment variables.)
-
-## Architecture notes
-
-- `lib/supabase/client.ts` — browser client (Client Components, direct inserts like newsletter/uploads).
-- `lib/supabase/server.ts` — server client respecting the signed-in user's session + RLS.
-- `lib/supabase/admin.ts` — service-role client, server-only, bypasses RLS (not currently required anywhere but available for future admin tooling).
-- `lib/actions.ts` — all Server Actions used by the admin panel (`savePost`, `deletePost`, `saveCategory`, `saveSiteSettings`, media helpers, auth).
-- `middleware.ts` — redirects unauthenticated visitors away from `/admin/*` (except `/admin/login`).
-- Editorial content is Markdown rendered through `react-markdown` with a sanitize schema that additionally allow-lists `<iframe>`/`<audio>` so inline embeds render safely.

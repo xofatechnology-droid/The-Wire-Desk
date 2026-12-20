@@ -3,7 +3,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
-import { extractBearerToken, verifySessionToken } from '@/lib/auth';
+import { extractBearerToken, isSuperAdmin, verifySessionToken } from '@/lib/auth';
 import { sanitizeSafeUrl } from '@/lib/utils';
 
 const CONTENT_DIR = path.resolve(process.cwd(), 'data', 'content');
@@ -111,6 +111,12 @@ export async function POST(request: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
   }
+  if (!isSuperAdmin(user)) {
+    return NextResponse.json(
+      { error: 'Demo Preview mode is read-only. Sign in as an administrator to publish changes.' },
+      { status: 403 }
+    );
+  }
 
   const body = await request.json().catch(() => null);
   const title = typeof body?.title === 'string' ? body.title.trim().slice(0, 200) : '';
@@ -180,6 +186,12 @@ export async function PUT(request: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
   }
+  if (!isSuperAdmin(user)) {
+    return NextResponse.json(
+      { error: 'Demo Preview mode is read-only. Sign in as an administrator to save edits.' },
+      { status: 403 }
+    );
+  }
 
   const body = await request.json().catch(() => null);
   const id = typeof body?.id === 'string' ? body.id : '';
@@ -229,6 +241,12 @@ export async function DELETE(request: NextRequest) {
   const user = requireAdmin(request);
   if (!user) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+  if (!isSuperAdmin(user)) {
+    return NextResponse.json(
+      { error: 'Demo Preview mode is read-only. Sign in as an administrator to delete articles.' },
+      { status: 403 }
+    );
   }
 
   const idsParam = request.nextUrl.searchParams.get('ids') || request.nextUrl.searchParams.get('id') || '';

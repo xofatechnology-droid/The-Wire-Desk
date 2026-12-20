@@ -12,6 +12,7 @@ import {
   UserCheck,
   AlertCircle,
   Loader2,
+  PlayCircle,
 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { CmsDashboard } from '@/components/cms/CmsDashboard';
@@ -19,7 +20,7 @@ import { CmsDashboard } from '@/components/cms/CmsDashboard';
 export interface AuthenticatedAdmin {
   email: string;
   name: string;
-  role: 'Super Administrator';
+  role: 'Super Administrator' | 'Demo Preview';
 }
 
 interface AuthStatusResponse {
@@ -42,6 +43,7 @@ export function CmsAuthGate() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const fetchStatus = useCallback(async () => {
@@ -143,6 +145,27 @@ export function CmsAuthGate() {
       setError('Network error while signing in.');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setError(null);
+    setDemoLoading(true);
+    try {
+      const res = await fetch('/api/auth/demo', { method: 'POST' });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || 'Unable to start demo preview.');
+        return;
+      }
+      setToken(data.token);
+      setUser(data.user);
+      setPassword('');
+      setConfirmPassword('');
+    } catch {
+      setError('Network error while starting demo preview.');
+    } finally {
+      setDemoLoading(false);
     }
   };
 
@@ -315,7 +338,7 @@ export function CmsAuthGate() {
 
                 <button
                   type="submit"
-                  disabled={submitting}
+                  disabled={submitting || demoLoading}
                   className="w-full py-2.5 px-4 rounded-lg bg-[#E30613] hover:bg-[#B70C10] text-white font-semibold text-sm shadow-sm transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
                 >
                   {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
@@ -331,7 +354,33 @@ export function CmsAuthGate() {
                 </button>
               </form>
 
-              <p className="text-[11px] text-gray-400 mt-5 text-center leading-relaxed">
+              <div className="relative my-5">
+                <div className="absolute inset-0 flex items-center">
+                  <div className="w-full border-t border-gray-200" />
+                </div>
+                <div className="relative flex justify-center text-[11px] uppercase tracking-wider">
+                  <span className="bg-white px-2.5 text-gray-400 font-semibold">Or preview first</span>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleDemoLogin}
+                disabled={submitting || demoLoading}
+                className="w-full py-2.5 px-4 rounded-lg border border-gray-200 bg-gray-50 hover:bg-gray-100 text-[#111827] font-semibold text-sm transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+              >
+                {demoLoading ? (
+                  <Loader2 className="w-4 h-4 animate-spin text-[#E30613]" />
+                ) : (
+                  <PlayCircle className="w-4 h-4 text-[#E30613]" />
+                )}
+                <span>{demoLoading ? 'Opening Demo Workspace…' : 'Demo Login (Preview Admin)'}</span>
+              </button>
+              <p className="text-[11px] text-gray-500 mt-2 text-center">
+                Explore the full CMS layout in a safe sandbox. Live site files &amp; real customer records stay protected.
+              </p>
+
+              <p className="text-[11px] text-gray-400 mt-4 text-center leading-relaxed">
                 Protected by server-verified signed sessions and salted password hashing. Sessions stay in memory only and clear on sign out.
               </p>
             </>

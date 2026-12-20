@@ -1,9 +1,15 @@
 import crypto from 'crypto';
 
+export type AuthRole = 'Super Administrator' | 'Demo Preview';
+
 export interface AuthUser {
   email: string;
   name: string;
-  role: 'Super Administrator';
+  role: AuthRole;
+}
+
+export function isSuperAdmin(user: AuthUser | null | undefined): user is AuthUser {
+  return Boolean(user && user.role === 'Super Administrator');
 }
 
 interface ClaimedAdminRecord {
@@ -18,7 +24,7 @@ interface SessionPayload {
   jti: string;
   sub: string;
   name: string;
-  role: 'Super Administrator';
+  role: AuthRole;
   iat: number;
   exp: number;
 }
@@ -219,7 +225,9 @@ export function verifyCredentials(
   return { ok: true, token: issueSessionToken(user), user };
 }
 
-export function issueSessionToken(user: AuthUser): string {
+const DEMO_TTL_SECONDS = 2 * 60 * 60; // 2 hours
+
+export function issueSessionToken(user: AuthUser, ttlSeconds = SESSION_TTL_SECONDS): string {
   const store = getStore();
   const nowSec = Math.floor(Date.now() / 1000);
   const payload: SessionPayload = {
@@ -228,7 +236,7 @@ export function issueSessionToken(user: AuthUser): string {
     name: user.name,
     role: user.role,
     iat: nowSec,
-    exp: nowSec + SESSION_TTL_SECONDS,
+    exp: nowSec + ttlSeconds,
   };
 
   const encodedPayload = Buffer.from(JSON.stringify(payload), 'utf8').toString('base64url');
@@ -238,6 +246,15 @@ export function issueSessionToken(user: AuthUser): string {
     .digest('base64url');
 
   return `${encodedPayload}.${signature}`;
+}
+
+export function issueDemoSession(): { token: string; user: AuthUser } {
+  const user: AuthUser = {
+    email: 'demo@the-wire-desk.com',
+    name: 'Demo Editor',
+    role: 'Demo Preview',
+  };
+  return { token: issueSessionToken(user, DEMO_TTL_SECONDS), user };
 }
 
 function pruneRevokedTokens(): void {
@@ -282,10 +299,14 @@ export function verifySessionToken(token: string | null | undefined): AuthUser |
       return null;
     }
 
+    if (payload.role !== 'Super Administrator' && payload.role !== 'Demo Preview') {
+      return null;
+    }
+
     return {
       email: payload.sub,
       name: payload.name || 'Admin',
-      role: payload.role || 'Super Administrator',
+      role: payload.role,
     };
   } catch {
     return null;

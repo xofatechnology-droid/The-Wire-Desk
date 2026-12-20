@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { extractBearerToken, verifySessionToken } from '@/lib/auth';
+import { extractBearerToken, isSuperAdmin, verifySessionToken } from '@/lib/auth';
 import {
   addComment,
   deleteCommentRecord,
@@ -12,12 +12,13 @@ export async function GET(request: NextRequest) {
   const token = extractBearerToken(request.headers.get('authorization'));
   const adminUser = verifySessionToken(token);
 
-  // Authenticated staff receive the full moderation list (without exposing raw email addresses unnecessarily)
-  if (adminUser && request.nextUrl.searchParams.get('scope') === 'admin') {
+  // Authenticated Super Administrators receive the full moderation list (without exposing raw emails)
+  if (isSuperAdmin(adminUser) && request.nextUrl.searchParams.get('scope') === 'admin') {
     const comments = listAllComments().map(({ email: _email, ...rest }) => rest);
     return NextResponse.json({ comments });
   }
 
+  // Demo Preview sessions only receive already-public approved comments (never private pending submissions)
   const articleTitle = request.nextUrl.searchParams.get('articleTitle') || undefined;
   return NextResponse.json({ comments: listPublicComments(articleTitle) });
 }
@@ -44,6 +45,9 @@ export async function PATCH(request: NextRequest) {
   if (!user) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
   }
+  if (!isSuperAdmin(user)) {
+    return NextResponse.json({ error: 'Demo Preview mode is read-only.' }, { status: 403 });
+  }
 
   const body = await request.json().catch(() => null);
   const id = typeof body?.id === 'string' ? body.id : '';
@@ -61,6 +65,9 @@ export async function DELETE(request: NextRequest) {
   const user = verifySessionToken(token);
   if (!user) {
     return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
+  if (!isSuperAdmin(user)) {
+    return NextResponse.json({ error: 'Demo Preview mode is read-only.' }, { status: 403 });
   }
 
   const id = request.nextUrl.searchParams.get('id') || '';
