@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { ArrowUp, Mail, MapPin, Phone, CheckCircle2 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { CATEGORIES } from '@/lib/data';
-import { SITE_INFO } from '@/lib/site-info';
+import { MARKETPLACE_PRODUCT_URL, SITE_INFO } from '@/lib/site-info';
 
 export function Footer() {
   const [email, setEmail] = useState('');
@@ -93,6 +93,14 @@ export function Footer() {
               <li><Link href="/terms-conditions" className="hover:text-white transition-colors">Terms of Use</Link></li>
               <li><Link href="/editorial-policy" className="hover:text-white transition-colors">Editorial Policy</Link></li>
               <li><Link href="/corrections-policy" className="hover:text-white transition-colors">Corrections</Link></li>
+              <li>
+                <a
+                  href={MARKETPLACE_PRODUCT_URL}
+                  className="wiredesk-footer-mp-link hover:underline transition-colors"
+                >
+                  Marketplace
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -119,7 +127,7 @@ export function Footer() {
               <h2 className="font-display font-bold text-sm text-white mb-3">Follow Us</h2>
               <div className="flex items-center gap-2.5">
                 <a
-                  href="https://youtube.com"
+                  href={SITE_INFO.social.youtube}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="YouTube"
@@ -130,7 +138,7 @@ export function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="https://facebook.com"
+                  href={SITE_INFO.social.facebook}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
@@ -141,7 +149,7 @@ export function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="https://x.com"
+                  href={SITE_INFO.social.x}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="X"
@@ -152,7 +160,7 @@ export function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="https://instagram.com"
+                  href={SITE_INFO.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
@@ -163,7 +171,7 @@ export function Footer() {
                   </svg>
                 </a>
                 <a
-                  href="https://linkedin.com"
+                  href={SITE_INFO.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
@@ -182,11 +190,15 @@ export function Footer() {
                 </p>
                 <p className="flex items-center gap-2">
                   <Mail className="w-3.5 h-3.5 text-[#E50914] shrink-0" />
-                  <span>{SITE_INFO.contact.email}</span>
+                  <a href={`mailto:${SITE_INFO.contact.email}`} className="hover:text-white transition-colors">
+                    {SITE_INFO.contact.email}
+                  </a>
                 </p>
                 <p className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5 text-[#E50914] shrink-0" />
-                  <span>{SITE_INFO.contact.phone}</span>
+                  <a href={`tel:${SITE_INFO.contact.phone.replace(/[^\d+]/g, '')}`} className="hover:text-white transition-colors">
+                    {SITE_INFO.contact.phone}
+                  </a>
                 </p>
               </div>
             </div>
@@ -199,13 +211,20 @@ export function Footer() {
             <p>© {new Date().getFullYear()} {SITE_INFO.brand.siteTitle}. All rights reserved.</p>
             <p className="text-gray-500 mt-0.5">{SITE_INFO.brand.footerTagline}</p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <Link href="/privacy-policy" className="hover:text-white transition-colors">
               Privacy Policy
             </Link>
             <Link href="/terms-conditions" className="hover:text-white transition-colors">
               Terms of Use
             </Link>
+            <a
+              href={MARKETPLACE_PRODUCT_URL}
+              className="wiredesk-marketplace-backlink"
+              title="Back to XOFA Marketplace"
+            >
+              &larr; Back to Marketplace
+            </a>
             <button
               type="button"
               onClick={scrollToTop}

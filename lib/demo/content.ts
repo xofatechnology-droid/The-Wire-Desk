@@ -17,8 +17,8 @@ const img = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=c
 export const demoSettings = {
   site_name: 'The Wire Desk',
   tagline: 'Reporting, without the noise.',
-  contact_email: 'hello@xofa-technology.com',
-  contact_phone: '+234 (0) 704 997 8001',
+  contact_email: 'sales@xofa-technology.com',
+  contact_phone: '+2347049978001',
   contact_address: 'Abuja Innovation Hub, Wuse, Abuja, Nigeria',
   social_twitter: 'https://twitter.com/xofatech',
   social_facebook: null as string | null,

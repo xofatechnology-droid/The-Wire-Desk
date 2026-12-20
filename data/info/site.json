@@ -27,18 +27,18 @@
     "border": "#E5E7EB"
   },
   "contact": {
-    "email": "newsroom@the-wire-desk.example",
-    "phone": "+234 (0) 800-WIRE-DESK",
+    "email": "sales@xofa-technology.com",
+    "phone": "+2347049978001",
     "deskHours": "Editorial Desk: Monday – Sunday, 06:00 – 23:00 WAT",
-    "summaryLocation": "15 Awolowo Road, Ikoyi, Lagos · Abuja Bureau",
+    "summaryLocation": "Abuja Innovation Hub, Wuse, Abuja, Nigeria",
     "bureaus": [
       {
-        "name": "Lagos Headquarters",
-        "address": "15 Awolowo Road, Ikoyi, Lagos, Nigeria"
+        "name": "Abuja Headquarters",
+        "address": "Abuja Innovation Hub, Wuse, Abuja, Nigeria"
       },
       {
-        "name": "Abuja Bureau",
-        "address": "Plot 42 Diplomatic Drive, Central Business District, Abuja"
+        "name": "Lagos Bureau",
+        "address": "Victoria Island, Lagos, Nigeria"
       }
     ],
     "departments": [
@@ -51,9 +51,9 @@
   "social": {
     "youtube": "https://youtube.com",
     "facebook": "https://facebook.com",
-    "x": "https://x.com",
-    "instagram": "https://instagram.com",
-    "linkedin": "https://linkedin.com"
+    "x": "https://twitter.com/xofatech",
+    "instagram": "https://instagram.com/xofatech",
+    "linkedin": "https://linkedin.com/company/xofa-technology"
   },
   "about": {
     "headline": "Independent Digital Journalism Built for Clarity and Trust",

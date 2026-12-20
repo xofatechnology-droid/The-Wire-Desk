@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from '@/components/BrandLogo';
 import { CATEGORIES, searchAllPosts } from '@/lib/data';
+import { MARKETPLACE_PRODUCT_URL, SITE_INFO } from '@/lib/site-info';
 
 const WEATHER_CITIES = [
   { city: 'Lagos', temp: '28°C', condition: 'Partly Sunny', icon: 'sun' },
@@ -176,8 +177,16 @@ export function Header() {
             </div>
           </div>
 
-          {/* Right: Utility Links & Social Media Icons */}
+          {/* Right: Marketplace Backlink, Utility Links & Social Media Icons */}
           <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <a
+              href={MARKETPLACE_PRODUCT_URL}
+              className="wiredesk-marketplace-backlink !py-0.5 !px-2.5 !text-[11px]"
+              title="Back to XOFA Marketplace"
+            >
+              &larr; Marketplace
+            </a>
+
             <div className="hidden sm:flex items-center gap-2.5 text-gray-300">
               <Link href="/about-us" className="hover:text-white transition-colors whitespace-nowrap">
                 About Us
@@ -194,7 +203,7 @@ export function Header() {
 
             <div className="flex items-center gap-2.5 text-gray-300">
               <a
-                href="https://youtube.com"
+                href={SITE_INFO.social.youtube}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
@@ -205,7 +214,7 @@ export function Header() {
                 </svg>
               </a>
               <a
-                href="https://facebook.com"
+                href={SITE_INFO.social.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -216,7 +225,7 @@ export function Header() {
                 </svg>
               </a>
               <a
-                href="https://x.com"
+                href={SITE_INFO.social.x}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X"
@@ -227,7 +236,7 @@ export function Header() {
                 </svg>
               </a>
               <a
-                href="https://instagram.com"
+                href={SITE_INFO.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
@@ -238,7 +247,7 @@ export function Header() {
                 </svg>
               </a>
               <a
-                href="https://linkedin.com"
+                href={SITE_INFO.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"

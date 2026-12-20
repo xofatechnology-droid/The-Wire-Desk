@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { SiteChrome } from '@/components/SiteChrome';
+import { DemoShieldWatermark } from '@/components/DemoShieldWatermark';
 
 export const metadata: Metadata = {
   title: {
@@ -43,6 +44,7 @@ export default function RootLayout({
       </head>
       <body className="bg-[#F3F4F6] text-[#090D18] font-body antialiased selection:bg-[#E50914] selection:text-white">
         <SiteChrome>{children}</SiteChrome>
+        <DemoShieldWatermark />
       </body>
     </html>
   );

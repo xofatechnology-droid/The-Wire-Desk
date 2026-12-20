@@ -13,8 +13,8 @@ begin;
 update public.site_settings set
   site_name = 'The Wire Desk',
   tagline = 'Reporting, without the noise.',
-  contact_email = 'hello@xofa-technology.com',
-  contact_phone = '+234 (0) 704 997 8001',
+  contact_email = 'sales@xofa-technology.com',
+  contact_phone = '+2347049978001',
   contact_address = 'Abuja Innovation Hub, Wuse, Abuja, Nigeria',
   social_twitter = 'https://twitter.com/xofatech',
   social_facebook = null,

@@ -190,11 +190,15 @@ export default function ContactUsPage() {
                 ))}
                 <p className="flex items-center gap-3">
                   <Phone className="w-4 h-4 text-[#E50914] shrink-0" />
-                  <span>{SITE_INFO.contact.phone}</span>
+                  <a href={`tel:${SITE_INFO.contact.phone.replace(/[^\d+]/g, '')}`} className="hover:text-[#E50914] transition-colors">
+                    {SITE_INFO.contact.phone}
+                  </a>
                 </p>
                 <p className="flex items-center gap-3">
                   <Mail className="w-4 h-4 text-[#E50914] shrink-0" />
-                  <span>{SITE_INFO.contact.email}</span>
+                  <a href={`mailto:${SITE_INFO.contact.email}`} className="hover:text-[#E50914] transition-colors">
+                    {SITE_INFO.contact.email}
+                  </a>
                 </p>
                 <p className="flex items-center gap-3">
                   <Clock className="w-4 h-4 text-[#E50914] shrink-0" />
